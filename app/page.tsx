@@ -2,13 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play, Star, Sparkles, Armchair } from "lucide-react";
 import { getMovies, GENRES } from "@/lib/tmdb";
-import {
-  assignHalls,
-  watchDays,
-  getShowtimesForMovie,
-  isSlotInPast,
-  dateLabel,
-} from "@/lib/schedule";
+import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast, dateLabel } from "@/lib/schedule";
 import { MovieBrowser } from "@/components/movie-browser";
 import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
@@ -18,11 +12,7 @@ export default async function Home() {
   const halls = assignHalls(movies);
   const days = watchDays();
   const items = movies.map((movie) => {
-    const next = days
-      .flatMap((date) =>
-        getShowtimesForMovie(movie.id, halls[movie.id], date, movies),
-      )
-      .find((s) => !isSlotInPast(s.date, s.time));
+    const next = days.flatMap((date) => getShowtimesForMovie(movie.id, halls[movie.id], date, movies)).find((s) => !isSlotInPast(s.date, s.time));
     return {
       movie,
       hall: halls[movie.id],
@@ -31,9 +21,7 @@ export default async function Home() {
         .filter(Boolean)
         .slice(0, 2)
         .join(" · "),
-      nextSlot: next
-        ? `${next.date === days[0] ? "Today" : dateLabel(next.date)} · ${next.time}`
-        : "More screenings soon",
+      nextSlot: next ? `${next.date === days[0] ? "Today" : dateLabel(next.date)} · ${next.time}` : "More screenings soon",
     };
   });
   return (
@@ -57,14 +45,10 @@ export default async function Home() {
               <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
               The spotlight · Now in cinemas
             </p>
-            <h1 className="max-w-2xl text-5xl font-black leading-[1.05] tracking-tighter sm:text-7xl">
-              {hero.title}
-            </h1>
+            <h1 className="max-w-2xl text-5xl font-black leading-[1.05] tracking-tighter sm:text-7xl">{hero.title}</h1>
             <div className="mt-5 flex items-center gap-3 text-sm text-zinc-300">
               <Star size={15} className="fill-amber-400 text-amber-400" />
-              <span className="font-semibold text-white">
-                {hero.vote_average.toFixed(1)}
-              </span>
+              <span className="font-semibold text-white">{hero.vote_average.toFixed(1)}</span>
               <span className="text-zinc-600">|</span>
               <span>
                 {hero.genre_ids
@@ -73,25 +57,14 @@ export default async function Home() {
                   .join(" · ")}
               </span>
             </div>
-            <p className="mt-5 line-clamp-3 max-w-lg text-sm leading-7 text-zinc-300">
-              {hero.overview}
-            </p>
+            <p className="mt-5 line-clamp-3 max-w-lg text-sm leading-7 text-zinc-300">{hero.overview}</p>
             <div className="mt-8 flex gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="h-12 bg-red-600 px-7 text-white hover:bg-red-700"
-              >
+              <Button asChild size="lg" className="h-12 bg-red-600 px-7 text-white hover:bg-red-700">
                 <Link href={`/movie/${hero.id}`}>
                   <Armchair size={18} /> Get tickets <ArrowRight size={16} />
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-              >
+              <Button asChild size="lg" variant="outline" className="h-12 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
                 <Link href={`/movie/${hero.id}`}>
                   <Play size={16} /> Explore movie
                 </Link>
@@ -112,20 +85,12 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-amber-500/15 bg-amber-500/5 p-8">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-500">
-              A little extra comfort
-            </p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-500">A little extra comfort</p>
             <h2 className="text-2xl font-semibold">Make your night golden.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Discover VIP seats in every hall. The best seat is the one you
-              choose.
-            </p>
+            <p className="mt-2 text-sm text-muted-foreground">Discover VIP seats in every hall. The best seat is the one you choose.</p>
           </div>
           <span className="text-3xl font-bold text-amber-500">
-            $14{" "}
-            <span className="text-xs font-normal text-muted-foreground">
-              / VIP seat
-            </span>
+            $14 <span className="text-xs font-normal text-muted-foreground">/ VIP seat</span>
           </span>
         </div>
       </section>
