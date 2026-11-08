@@ -1,0 +1,19 @@
+"use client";
+export default function GlobalError({
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
+  return (
+    <html lang="en">
+      <body className="bg-zinc-950 p-10 text-center text-white">
+        <h1 className="text-3xl font-bold">A brief intermission</h1>
+        <p className="my-5">CineSeat couldn’t load. Please try again.</p>
+        <button onClick={reset} className="rounded-lg bg-red-600 px-6 py-3">
+          Try again
+        </button>
+      </body>
+    </html>
+  );
+}

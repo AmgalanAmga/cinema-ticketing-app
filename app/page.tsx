@@ -1,69 +1,134 @@
 import Image from "next/image";
-
-export default function Home() {
+import Link from "next/link";
+import { ArrowRight, Play, Star, Sparkles, Armchair } from "lucide-react";
+import { getMovies, GENRES } from "@/lib/tmdb";
+import {
+  assignHalls,
+  watchDays,
+  getShowtimesForMovie,
+  isSlotInPast,
+  dateLabel,
+} from "@/lib/schedule";
+import { MovieBrowser } from "@/components/movie-browser";
+import { Button } from "@/components/ui/button";
+export const dynamic = "force-dynamic";
+export default async function Home() {
+  const movies = await getMovies();
+  const hero = movies[0];
+  const halls = assignHalls(movies);
+  const days = watchDays();
+  const items = movies.map((movie) => {
+    const next = days
+      .flatMap((date) =>
+        getShowtimesForMovie(movie.id, halls[movie.id], date, movies),
+      )
+      .find((s) => !isSlotInPast(s.date, s.time));
+    return {
+      movie,
+      hall: halls[movie.id],
+      genre: movie.genre_ids
+        .map((id) => GENRES[id])
+        .filter(Boolean)
+        .slice(0, 2)
+        .join(" · "),
+      nextSlot: next
+        ? `${next.date === days[0] ? "Today" : dateLabel(next.date)} · ${next.time}`
+        : "More screenings soon",
+    };
+  });
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      {hero && (
+        <section className="relative isolate min-h-[560px] overflow-hidden bg-zinc-950 text-white md:min-h-[640px]">
+          {hero.backdrop_path && (
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={`https://image.tmdb.org/t/p/original${hero.backdrop_path}`}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-top opacity-65"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
+          <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 sm:px-8 md:pt-28">
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.2em]">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+              The spotlight · Now in cinemas
+            </p>
+            <h1 className="max-w-2xl text-5xl font-black leading-[1.05] tracking-tighter sm:text-7xl">
+              {hero.title}
+            </h1>
+            <div className="mt-5 flex items-center gap-3 text-sm text-zinc-300">
+              <Star size={15} className="fill-amber-400 text-amber-400" />
+              <span className="font-semibold text-white">
+                {hero.vote_average.toFixed(1)}
+              </span>
+              <span className="text-zinc-600">|</span>
+              <span>
+                {hero.genre_ids
+                  .slice(0, 3)
+                  .map((id) => GENRES[id])
+                  .join(" · ")}
+              </span>
+            </div>
+            <p className="mt-5 line-clamp-3 max-w-lg text-sm leading-7 text-zinc-300">
+              {hero.overview}
+            </p>
+            <div className="mt-8 flex gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="h-12 bg-red-600 px-7 text-white hover:bg-red-700"
+              >
+                <Link href={`/movie/${hero.id}`}>
+                  <Armchair size={18} /> Get tickets <ArrowRight size={16} />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              >
+                <Link href={`/movie/${hero.id}`}>
+                  <Play size={16} /> Explore movie
+                </Link>
+              </Button>
+            </div>
+            <div className="mt-10 flex items-center gap-2 text-xs text-zinc-400">
+              <Sparkles size={14} className="text-amber-400" />
+              Big stories deserve a bigger screen.
+            </div>
+          </div>
+          <div className="absolute bottom-6 right-8 hidden items-center gap-3 text-[10px] uppercase tracking-widest text-white/50 md:flex">
+            <span className="h-px w-10 bg-red-500" />
+            Your seat. Your story.
+          </div>
+        </section>
+      )}
+      <MovieBrowser items={items} />
+      <section className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-amber-500/15 bg-amber-500/5 p-8">
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-500">
+              A little extra comfort
+            </p>
+            <h2 className="text-2xl font-semibold">Make your night golden.</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Discover VIP seats in every hall. The best seat is the one you
+              choose.
+            </p>
+          </div>
+          <span className="text-3xl font-bold text-amber-500">
+            $14{" "}
+            <span className="text-xs font-normal text-muted-foreground">
+              / VIP seat
+            </span>
+          </span>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
