@@ -116,3 +116,15 @@ npm test        # Behavioral tests, including concurrent local booking
 npm run lint
 npm run build
 ```
+
+## Parallel routes on the movie page
+
+`/movie/[id]` combines two independent sections in `app/movie/[id]/layout.tsx`:
+
+- `page.tsx` is the implicit `children` slot: details, cast, and trailer.
+- `@booking/page.tsx` is the `booking` slot: showtimes, seats, and checkout. The `@booking` folder does not add a URL segment.
+- Each slot has its own `loading.tsx` and `error.tsx`. A failed details request leaves booking usable; a booking render failure leaves details visible. Both depend on the catalog, so a catalog outage can affect both.
+- Retry refreshes server output and resets the error boundary. Seat availability and checkout request errors continue to use their existing inline handling.
+- Both slots validate movie IDs through the request-cached `lib/movie-page.ts`. Invalid or unlisted movies return not-found UI. Each `default.tsx` also returns not-found for unmatched routes.
+
+To manually check isolation, temporarily throw an error inside either slot page after validating the movie, then open a valid movie URL. Only that section should show its retry card. Remove the throw and click Try again. Also check a direct URL reload, navigation between two movies, and an invalid movie ID.
