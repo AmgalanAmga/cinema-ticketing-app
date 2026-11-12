@@ -3,22 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight, Star, Clock3, Film } from "lucide-react";
 import { HallBadge } from "./hall-badge";
 import type { HallId, Movie } from "@/lib/types";
-export function MovieCard({
-  movie,
-  hall,
-  genre,
-  nextSlot,
-}: {
-  movie: Movie;
-  hall: HallId;
-  genre: string;
-  nextSlot: string;
-}) {
+export function MovieCard({ movie, hall, genre, nextSlot }: { movie: Movie; hall: HallId; genre: string; nextSlot: string }) {
   return (
-    <Link
-      href={`/movie/${movie.id}`}
-      className="group block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-    >
+    <Link href={`/movie/${movie.id}`} className="group block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-red-500">
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-muted shadow-xl">
         {movie.poster_path ? (
           <Image
@@ -43,9 +30,7 @@ export function MovieCard({
           <ArrowUpRight size={18} />
         </span>
       </div>
-      <p className="mt-4 truncate text-base font-semibold group-hover:text-red-500">
-        {movie.title}
-      </p>
+      <p className="mt-4 truncate text-base font-semibold group-hover:text-red-500">{movie.title}</p>
       <p className="mt-1 text-xs text-muted-foreground">{genre}</p>
       <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
         <Clock3 size={12} />

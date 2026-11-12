@@ -14,11 +14,7 @@ export async function GET(request: Request) {
         time: z.string().regex(/^\d{2}:\d{2}$/),
       })
       .parse(query);
-    if (!isValidShowtime(movieId, date, time, await getMovies()))
-      return json(
-        { error: "This screening is unavailable or has already started." },
-        400,
-      );
+    if (!isValidShowtime(movieId, date, time, await getMovies())) return json({ error: "This screening is unavailable or has already started." }, 400);
     return json({ bookedSeats: await getBookedSeats(movieId, date, time) });
   } catch (error) {
     return apiError(error);

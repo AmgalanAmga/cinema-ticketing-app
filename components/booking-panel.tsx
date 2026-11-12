@@ -12,13 +12,7 @@ import { ShowtimePicker, type Slot } from "./showtime-picker";
 import { SeatMap } from "./seat-map";
 import { Checkout } from "./checkout";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 export function BookingPanel({
   movieId,
   title,
@@ -52,21 +46,16 @@ export function BookingPanel({
   useEffect(() => {
     if (availability.data) {
       const taken = availability.data.bookedSeats;
-      if (useSeatStore.getState().selected.some((s) => taken.includes(s)))
-        toast.info(
-          "A selected seat was just booked. Your selection has been updated.",
-        );
+      if (useSeatStore.getState().selected.some((s) => taken.includes(s))) toast.info("A selected seat was just booked. Your selection has been updated.");
       removeTaken(taken);
     }
   }, [availability.data, removeTaken]);
   const slots = schedule[date].map((s) => ({
     ...s,
-    started:
-      now === null ? s.started : isSlotInPast(date, s.time, now, timezone),
+    started: now === null ? s.started : isSlotInPast(date, s.time, now, timezone),
   }));
   const started = slots.find((s) => s.time === time)?.started;
-  const ready =
-    !!time && !started && !availability.isPending && !availability.isError;
+  const ready = !!time && !started && !availability.isPending && !availability.isError;
   function selectSeat(id: string) {
     if (selected.length === 8 && !selected.includes(id)) {
       toast.info("You can choose up to 8 seats per booking.");
@@ -94,9 +83,7 @@ export function BookingPanel({
             </span>
           ))
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Your perfect seats are waiting.
-          </p>
+          <p className="text-sm text-muted-foreground">Your perfect seats are waiting.</p>
         )}
       </div>
       <div className="flex items-center justify-between border-t pt-4">
@@ -107,28 +94,18 @@ export function BookingPanel({
           {money(total)}
         </strong>
       </div>
-      <Button
-        className="h-12 w-full bg-red-600 text-white hover:bg-red-700"
-        disabled={!ready || seats.length === 0}
-        onClick={() => setCheckout(true)}
-      >
+      <Button className="h-12 w-full bg-red-600 text-white hover:bg-red-700" disabled={!ready || seats.length === 0} onClick={() => setCheckout(true)}>
         Continue <ArrowRight size={16} />
       </Button>
-      <p className="text-center text-[10px] text-muted-foreground">
-        Seats are reserved when you confirm your booking.
-      </p>
+      <p className="text-center text-[10px] text-muted-foreground">Seats are reserved when you confirm your booking.</p>
     </div>
   );
   return (
     <section id="booking" className="scroll-mt-24">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/10 text-xs font-semibold text-red-500">
-          01
-        </span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/10 text-xs font-semibold text-red-500">01</span>
         <h2 className="text-xl font-semibold">Pick your moment</h2>
-        <span className="ml-auto text-xs text-muted-foreground">
-          {timezone}
-        </span>
+        <span className="ml-auto text-xs text-muted-foreground">{timezone}</span>
       </div>
       <ShowtimePicker
         days={days}
@@ -144,63 +121,40 @@ export function BookingPanel({
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
           <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/10 text-xs font-semibold text-red-500">
-              02
-            </span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/10 text-xs font-semibold text-red-500">02</span>
             <h2 className="text-xl font-semibold">Find your favorite seat</h2>
-            <span className="ml-auto text-xs text-muted-foreground">
-              Hall {hall}
-            </span>
+            <span className="ml-auto text-xs text-muted-foreground">Hall {hall}</span>
           </div>
           {!time ? (
             <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed text-center">
               <Armchair className="mb-4 text-muted-foreground" size={32} />
               <p className="font-medium">First, choose your showtime.</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Then make yourself comfortable.
-              </p>
+              <p className="mt-2 text-sm text-muted-foreground">Then make yourself comfortable.</p>
             </div>
           ) : availability.isPending ? (
-            <div className="flex min-h-72 animate-pulse items-center justify-center rounded-2xl bg-muted text-sm">
-              Finding the best seats…
-            </div>
+            <div className="flex min-h-72 animate-pulse items-center justify-center rounded-2xl bg-muted text-sm">Finding the best seats…</div>
           ) : availability.isError || started ? (
             <div className="rounded-2xl border p-10 text-center">
               <p role="alert" className="text-sm text-red-500">
-                {started
-                  ? "This screening has started. Choose another time."
-                  : availability.error?.message}
+                {started ? "This screening has started. Choose another time." : availability.error?.message}
               </p>
-              <Button
-                variant="outline"
-                className="mt-4"
-                onClick={() => availability.refetch()}
-              >
+              <Button variant="outline" className="mt-4" onClick={() => availability.refetch()}>
                 <RefreshCw size={14} />
                 Try again
               </Button>
             </div>
           ) : (
-            <SeatMap
-              hall={hall}
-              selected={selected}
-              taken={availability.data?.bookedSeats || []}
-              onToggle={selectSeat}
-            />
+            <SeatMap hall={hall} selected={selected} taken={availability.data?.bookedSeats || []} onToggle={selectSeat} />
           )}
         </div>
         <aside className="hidden lg:block">
-          <div className="sticky top-28 rounded-2xl border bg-card p-6">
-            {summary}
-          </div>
+          <div className="sticky top-28 rounded-2xl border bg-card p-6">{summary}</div>
         </aside>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-background/95 px-5 py-4 backdrop-blur lg:hidden">
         <div aria-live="polite">
           <strong>{money(total)}</strong>
-          <p className="text-xs text-muted-foreground">
-            {seats.length} seats selected
-          </p>
+          <p className="text-xs text-muted-foreground">{seats.length} seats selected</p>
         </div>
         <Sheet>
           <SheetTrigger asChild>

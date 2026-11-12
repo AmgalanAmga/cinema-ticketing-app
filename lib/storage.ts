@@ -1,11 +1,5 @@
 import "server-only";
-import {
-  put,
-  head,
-  del,
-  BlobNotFoundError,
-  BlobPreconditionFailedError,
-} from "@vercel/blob";
+import { put, head, del, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 import { mkdir, readFile, writeFile, rename, unlink } from "node:fs/promises";
 import path from "node:path";
 import { nanoid } from "nanoid";
@@ -26,10 +20,7 @@ export class StorageBusyError extends Error {
   }
 }
 const local = !process.env.BLOB_READ_WRITE_TOKEN;
-if (local)
-  console.warn(
-    "CineSeat: no Blob token; using local data/ JSON files. Local storage is for one development server only.",
-  );
+if (local) console.warn("CineSeat: no Blob token; using local data/ JSON files. Local storage is for one development server only.");
 const localPath = (name: string) => path.join(process.cwd(), "data", name);
 
 async function readJSON<T>(name: string, fallback: T): Promise<Snapshot<T>> {
@@ -40,8 +31,7 @@ async function readJSON<T>(name: string, fallback: T): Promise<Snapshot<T>> {
         exists: true,
       };
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT")
-        return { data: fallback, exists: false };
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return { data: fallback, exists: false };
       throw error;
     }
   }
@@ -60,25 +50,16 @@ async function readJSON<T>(name: string, fallback: T): Promise<Snapshot<T>> {
       },
       cache: "no-store",
     });
-    if (!response.ok)
-      throw new Error("Could not read private booking storage.");
+    if (!response.ok) throw new Error("Could not read private booking storage.");
     const etag = response.headers.get("etag");
-    if (!etag)
-      throw new Error(
-        "Booking storage did not return an ETag; refusing an unsafe update.",
-      );
+    if (!etag) throw new Error("Booking storage did not return an ETag; refusing an unsafe update.");
     return { data: await response.json(), etag, exists: true };
   } catch (error) {
-    if (error instanceof BlobNotFoundError)
-      return { data: fallback, exists: false };
+    if (error instanceof BlobNotFoundError) return { data: fallback, exists: false };
     throw error;
   }
 }
-async function saveJSON<T>(
-  name: string,
-  data: T,
-  snapshot?: Snapshot<unknown>,
-) {
+async function saveJSON<T>(name: string, data: T, snapshot?: Snapshot<unknown>) {
   if (local) {
     const file = localPath(name);
     await mkdir(path.dirname(file), { recursive: true });
@@ -99,10 +80,7 @@ async function saveJSON<T>(
   });
 }
 function retryable(error: unknown) {
-  return (
-    error instanceof BlobPreconditionFailedError ||
-    (error instanceof Error && /already exists/i.test(error.message))
-  );
+  return error instanceof BlobPreconditionFailedError || (error instanceof Error && /already exists/i.test(error.message));
 }
 async function updateJSON<T>(name: string, fallback: T, change: (old: T) => T) {
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -124,27 +102,16 @@ function serialized<T>(task: () => Promise<T>): Promise<T> {
   queue = result.catch(() => undefined);
   return result;
 }
-const seatPath = (movieId: number, date: string, time: string) =>
-  `showtimes/${movieId}/${date}/${time}.json`;
-export async function getBookedSeats(
-  movieId: number,
-  date: string,
-  time: string,
-) {
-  return (
-    await readJSON<SeatFile>(seatPath(movieId, date, time), { bookedSeats: [] })
-  ).data.bookedSeats;
+const seatPath = (movieId: number, date: string, time: string) => `showtimes/${movieId}/${date}/${time}.json`;
+export async function getBookedSeats(movieId: number, date: string, time: string) {
+  return (await readJSON<SeatFile>(seatPath(movieId, date, time), { bookedSeats: [] })).data.bookedSeats;
 }
 async function updatePhone(ticket: Ticket) {
-  await updateJSON<{ ticketIds: string[] }>(
-    `phones/${normalizePhone(ticket.phone)}.json`,
-    { ticketIds: [] },
-    (old) => ({ ticketIds: [...new Set([...old.ticketIds, ticket.ticketId])] }),
-  );
+  await updateJSON<{ ticketIds: string[] }>(`phones/${normalizePhone(ticket.phone)}.json`, { ticketIds: [] }, (old) => ({
+    ticketIds: [...new Set([...old.ticketIds, ticket.ticketId])],
+  }));
 }
-export async function createBooking(
-  data: Omit<Ticket, "ticketId" | "status" | "createdAt">,
-) {
+export async function createBooking(data: Omit<Ticket, "ticketId" | "status" | "createdAt">) {
   return serialized(async () => {
     const name = seatPath(data.movieId, data.date, data.time);
     const ticket: Ticket = {
@@ -157,13 +124,11 @@ export async function createBooking(
     const ticketPath = `tickets/${ticket.ticketId}.json`;
     // Follow the data flow: check seats -> save ticket -> reserve seats -> update phone index.
     const initial = await readJSON<SeatFile>(name, { bookedSeats: [] });
-    if (data.seats.some((s) => initial.data.bookedSeats.includes(s.id)))
-      throw new SeatConflictError();
+    if (data.seats.some((s) => initial.data.bookedSeats.includes(s.id))) throw new SeatConflictError();
     await saveJSON(ticketPath, ticket);
     try {
       await updateJSON<SeatFile>(name, { bookedSeats: [] }, (old) => {
-        if (data.seats.some((s) => old.bookedSeats.includes(s.id)))
-          throw new SeatConflictError();
+        if (data.seats.some((s) => old.bookedSeats.includes(s.id))) throw new SeatConflictError();
         return {
           bookedSeats: [...old.bookedSeats, ...data.seats.map((s) => s.id)],
           ticketIds: [...(old.ticketIds || []), ticket.ticketId],
@@ -187,48 +152,30 @@ export async function createBooking(
     }
     // A phone-index failure must NOT tell the customer their committed booking failed.
     // The ticket URL remains valid. Operational reconciliation can repair the index.
-    await updatePhone(ticket).catch(() =>
-      console.error(
-        "CineSeat: phone index needs repair for a committed ticket.",
-      ),
-    );
+    await updatePhone(ticket).catch(() => console.error("CineSeat: phone index needs repair for a committed ticket."));
     return ticket;
   });
 }
 export async function getTicket(ticketId: string): Promise<Ticket | null> {
-  const ticket = (
-    await readJSON<Ticket | null>(`tickets/${ticketId}.json`, null)
-  ).data;
+  const ticket = (await readJSON<Ticket | null>(`tickets/${ticketId}.json`, null)).data;
   if (!ticket) return null;
   // A prepared ticket is not valid until its seats are committed in the showtime file.
-  const seats = (
-    await readJSON<SeatFile>(
-      seatPath(ticket.movieId, ticket.date, ticket.time),
-      { bookedSeats: [] },
-    )
-  ).data;
+  const seats = (await readJSON<SeatFile>(seatPath(ticket.movieId, ticket.date, ticket.time), { bookedSeats: [] })).data;
   if (!seats.ticketIds?.includes(ticketId)) return null;
   return ticket;
 }
 export async function getTicketsByPhone(phone: string) {
-  const index = await readJSON<{ ticketIds: string[] }>(
-    `phones/${normalizePhone(phone)}.json`,
-    { ticketIds: [] },
-  );
+  const index = await readJSON<{ ticketIds: string[] }>(`phones/${normalizePhone(phone)}.json`, { ticketIds: [] });
   const tickets = await Promise.all(index.data.ticketIds.map(getTicket));
-  return tickets
-    .filter((t): t is Ticket => t !== null)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return tickets.filter((t): t is Ticket => t !== null).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 export async function markCheckedIn(ticketId: string) {
   return serialized(async () => {
     const ticket = await getTicket(ticketId);
     if (!ticket) throw new Error("Ticket not found.");
     await updateJSON<Ticket>(`tickets/${ticketId}.json`, ticket, (old) => {
-      if (old.status === "used")
-        throw new Error("This ticket has already been checked in.");
-      if (slotEnd(old.date, old.time) <= Date.now())
-        throw new Error("This ticket has expired.");
+      if (old.status === "used") throw new Error("This ticket has already been checked in.");
+      if (slotEnd(old.date, old.time) <= Date.now()) throw new Error("This ticket has expired.");
       return { ...old, status: "used" };
     });
     return { ...ticket, status: "used" as const };

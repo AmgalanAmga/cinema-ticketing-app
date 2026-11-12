@@ -1,10 +1,5 @@
 "use client";
-export default function GlobalError({
-  reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) {
+export default function GlobalError({ reset }: { error: Error; reset: () => void }) {
   return (
     <html lang="en">
       <body className="bg-zinc-950 p-10 text-center text-white">

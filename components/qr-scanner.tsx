@@ -23,18 +23,13 @@ export function QrScanner() {
     setError("");
     setBusy(true);
     if (!window.isSecureContext) {
-      setError(
-        "Camera access requires HTTPS or localhost. Open the secure app URL on your phone.",
-      );
+      setError("Camera access requires HTTPS or localhost. Open the secure app URL on your phone.");
       setBusy(false);
       return;
     }
     try {
       const cameras = await Html5Qrcode.getCameras();
-      if (!cameras.length)
-        throw new Error(
-          "No camera found. Open this page on a device with a camera.",
-        );
+      if (!cameras.length) throw new Error("No camera found. Open this page on a device with a camera.");
       const reader = new Html5Qrcode("qr-reader");
       scanner.current = reader;
       let navigating = false;
@@ -45,13 +40,9 @@ export function QrScanner() {
           if (navigating) return;
           try {
             const url = new URL(text);
-            const configured = new URL(
-              process.env.NEXT_PUBLIC_APP_URL || window.location.origin,
-            );
+            const configured = new URL(process.env.NEXT_PUBLIC_APP_URL || window.location.origin);
             if (
-              ![configured.origin, window.location.origin].includes(
-                url.origin,
-              ) ||
+              ![configured.origin, window.location.origin].includes(url.origin) ||
               url.username ||
               url.password ||
               !/^\/ticket\/[A-Za-z0-9_-]{21}\/details$/.test(url.pathname) ||
@@ -65,9 +56,7 @@ export function QrScanner() {
               .then(() => router.push(url.pathname))
               .catch(() => router.push(url.pathname));
           } catch {
-            setError(
-              "This is not a CineSeat ticket QR. Please scan a ticket from this app.",
-            );
+            setError("This is not a CineSeat ticket QR. Please scan a ticket from this app.");
           }
         },
         () => {},
@@ -117,17 +106,12 @@ export function QrScanner() {
           {error}
         </p>
       )}
-      <Button
-        onClick={active ? stop : start}
-        disabled={busy}
-        className="mt-5 h-12 w-full bg-red-600 text-white hover:bg-red-700"
-      >
+      <Button onClick={active ? stop : start} disabled={busy} className="mt-5 h-12 w-full bg-red-600 text-white hover:bg-red-700">
         <Camera size={17} />
         {busy ? "Starting camera…" : active ? "Stop camera" : "Enable camera"}
       </Button>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
-        Camera access requires HTTPS or localhost. Scan only CineSeat tickets.
-        The camera stops after a successful scan.
+        Camera access requires HTTPS or localhost. Scan only CineSeat tickets. The camera stops after a successful scan.
       </p>
     </div>
   );
