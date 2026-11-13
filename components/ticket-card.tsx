@@ -87,7 +87,7 @@ export function TicketCard({ ticket, url }: { ticket: Ticket; url: string }) {
             ].map(([label, value]) => (
               <div key={label}>
                 <p className="text-[9px] uppercase tracking-widest text-zinc-500">{label}</p>
-                <p className="mt-1 break-words text-sm font-medium">{value}</p>
+                <p className="mt-1 wrap-words text-sm font-medium">{value}</p>
               </div>
             ))}
           </div>
