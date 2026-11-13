@@ -2,6 +2,7 @@
 import { Play } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+
 export function Trailer({ videoKey, title }: { videoKey: string; title: string }) {
   return (
     <Dialog>
