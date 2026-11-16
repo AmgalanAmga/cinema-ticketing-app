@@ -8,9 +8,9 @@ import { getHallSeats } from "@/lib/halls.config";
 import { isSlotInPast } from "@/lib/schedule";
 import { money } from "@/lib/pricing";
 import type { HallId } from "@/lib/types";
-import { ShowtimePicker, type Slot } from "./showtime-picker";
-import { SeatMap } from "./seat-map";
-import { Checkout } from "./checkout";
+import { ShowtimePicker, type Slot } from "./ShowtimePicker";
+import { SeatMap } from "./SeatMap";
+import { Checkout } from "./Checkout";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 export function BookingPanel({

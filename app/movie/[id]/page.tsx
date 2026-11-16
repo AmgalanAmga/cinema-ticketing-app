@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, Clock3, Star } from "lucide-react";
 import { getMovie } from "@/lib/tmdb";
 import { getBookableMovie } from "@/lib/movie-page";
-import { HallBadge } from "@/components/hall-badge";
-import { Trailer } from "@/components/trailer";
+import { HallBadge } from "@/components/HallBadge";
+import { Trailer } from "@/components/Trailer";
 export const dynamic = "force-dynamic";
 export default async function MoviePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

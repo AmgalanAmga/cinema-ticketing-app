@@ -1,4 +1,4 @@
-import { TicketCard } from "@/components/ticket-card";
+import { TicketCard } from "@/components/TicketCard";
 import { loadTicket } from "@/lib/ticket-page";
 export const dynamic = "force-dynamic";
 export const metadata = {

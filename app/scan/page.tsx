@@ -1,4 +1,4 @@
-import { ScannerLoader } from "@/components/scanner-loader";
+import { ScannerLoader } from "@/components/ScannerLoader";
 export const metadata = { title: "Scan a ticket" };
 export default function ScanPage() {
   return (

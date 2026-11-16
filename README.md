@@ -76,10 +76,10 @@ Phone-only lookup is intentionally simple for this lesson; knowing a number is n
 3. `lib/schedule.ts`: movie assignment, seven dates, five three-hour slots, and timezone conversion.
 4. `lib/tmdb.ts`: server-only, hourly-cached TMDB requests.
 5. `stores/seat-store.ts` and `hooks/use-seats.ts`: selection state and 10-second seat polling.
-6. `components/booking-panel.tsx`: combine showtime, seats, summary, and checkout.
+6. `components/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
 7. `app/api/bookings/route.ts`: validate input and calculate the authoritative price.
 8. `lib/storage.ts`: read and write JSON, handle conflicts.
-9. `components/ticket-card.tsx` and `components/qr-scanner.tsx`: QR, export, share, and scan.
+9. `components/TicketCard.tsx` and `components/QrScanner.tsx`: QR, export, share, and scan.
 
 shadcn components were generated with `npx shadcn@latest init` and `npx shadcn@latest add`. They use the Radix Nova preset. Styling is Tailwind utilities and generated theme variables in `app/globals.css` only.
 
