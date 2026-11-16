@@ -2,7 +2,9 @@ import { getTicket } from "@/lib/storage";
 import { ticketIdSchema, maskPhone } from "@/lib/validation";
 import { apiError, json } from "@/lib/api";
 export const dynamic = "force-dynamic";
-export async function GET(_: Request, { params }: { params: Promise<{ ticketId: string }> }) {
+type GETType = { params: Promise<{ ticketId: string }> };
+
+export async function GET(_: Request, { params }: GETType) {
   try {
     const { ticketId } = await params;
     ticketIdSchema.parse(ticketId);

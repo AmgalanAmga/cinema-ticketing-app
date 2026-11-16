@@ -8,7 +8,9 @@ export const metadata = {
   title: "Ticket details",
   robots: { index: false, follow: false },
 };
-export default async function Details({ params }: { params: Promise<{ ticketId: string }> }) {
+type DetailsType = { params: Promise<{ ticketId: string }> };
+
+export default async function Details({ params }: DetailsType) {
   const { ticketId } = await params;
   const ticket = await loadTicket(ticketId);
   const status = ticket.status === "used" ? "Already used" : hasSlotEnded(ticket.date, ticket.time) ? "Expired" : "Valid";

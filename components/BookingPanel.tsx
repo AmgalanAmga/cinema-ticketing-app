@@ -13,6 +13,15 @@ import { SeatMap } from "./SeatMap";
 import { Checkout } from "./Checkout";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+type BookingPanelType = {
+  movieId: number;
+  title: string;
+  hall: HallId;
+  days: string[];
+  schedule: Record<string, Slot[]>;
+  timezone: string;
+};
+
 export function BookingPanel({
   movieId,
   title,
@@ -20,14 +29,7 @@ export function BookingPanel({
   days,
   schedule,
   timezone,
-}: {
-  movieId: number;
-  title: string;
-  hall: HallId;
-  days: string[];
-  schedule: Record<string, Slot[]>;
-  timezone: string;
-}) {
+}: BookingPanelType) {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [checkout, setCheckout] = useState(false);

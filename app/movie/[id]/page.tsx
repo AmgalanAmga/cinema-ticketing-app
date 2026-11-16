@@ -6,7 +6,9 @@ import { getBookableMovie } from "@/lib/movie-page";
 import { HallBadge } from "@/components/HallBadge";
 import { Trailer } from "@/components/Trailer";
 export const dynamic = "force-dynamic";
-export default async function MoviePage({ params }: { params: Promise<{ id: string }> }) {
+type MoviePageType = { params: Promise<{ id: string }> };
+
+export default async function MoviePage({ params }: MoviePageType) {
   const { id } = await params;
   const { movie: catalogMovie, hall } = await getBookableMovie(id);
   const movie = await getMovie(catalogMovie.id);

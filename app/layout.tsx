@@ -13,11 +13,13 @@ export const metadata: Metadata = {
   description:
     "The big screen. Your perfect seat. Discover movies and reserve your next cinema experience.",
 };
+type RootLayoutType = {
+  children: React.ReactNode;
+};
+
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: RootLayoutType) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body

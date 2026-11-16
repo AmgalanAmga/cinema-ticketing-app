@@ -47,14 +47,16 @@ function DialogOverlay({
   );
 }
 
+type DialogContentType = React.ComponentProps<typeof DialogPrimitive.Content> & {
+  showCloseButton?: boolean;
+};
+
 function DialogContent({
   className,
   children,
   showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  showCloseButton?: boolean;
-}) {
+}: DialogContentType) {
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -94,14 +96,16 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+type DialogFooterType = React.ComponentProps<"div"> & {
+  showCloseButton?: boolean;
+};
+
 function DialogFooter({
   className,
   showCloseButton = false,
   children,
   ...props
-}: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean;
-}) {
+}: DialogFooterType) {
   return (
     <div
       data-slot="dialog-footer"

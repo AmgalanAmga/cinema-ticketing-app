@@ -4,7 +4,9 @@ import { watchDays, getShowtimesForMovie, isSlotInPast, TIMEZONE } from "@/lib/s
 
 export const dynamic = "force-dynamic";
 
-export default async function BookingPage({ params }: { params: Promise<{ id: string }> }) {
+type BookingPageType = { params: Promise<{ id: string }> };
+
+export default async function BookingPage({ params }: BookingPageType) {
   const { id } = await params;
   // Booking only needs the catalog, not the details/trailer request.
   const { movie, movies, hall } = await getBookableMovie(id);

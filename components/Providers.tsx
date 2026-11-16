@@ -3,7 +3,9 @@ import { useState } from "react";
 import { ThemeProvider } from "next-themes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
-export function Providers({ children }: { children: React.ReactNode }) {
+type ProvidersType = { children: React.ReactNode };
+
+export function Providers({ children }: ProvidersType) {
   const [client] = useState(
     () => new QueryClient({ defaultOptions: { queries: { retry: 1 } } }),
   );

@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 import { money } from "@/lib/pricing";
 import { dateLabel } from "@/lib/schedule";
 import type { Ticket } from "@/lib/types";
-export function TicketCard({ ticket, url }: { ticket: Ticket; url: string }) {
+type TicketCardType = { ticket: Ticket; url: string };
+
+export function TicketCard({ ticket, url }: TicketCardType) {
   const card = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
   async function download() {

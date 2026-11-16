@@ -5,7 +5,9 @@ import { ticketIdSchema } from "@/lib/validation";
 import { slotEnd } from "@/lib/schedule";
 import { apiError, json, rateLimited, sameOrigin } from "@/lib/api";
 export const dynamic = "force-dynamic";
-export async function PATCH(request: Request, { params }: { params: Promise<{ ticketId: string }> }) {
+type PATCHType = { params: Promise<{ ticketId: string }> };
+
+export async function PATCH(request: Request, { params }: PATCHType) {
   try {
     if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
     if (rateLimited(request, "staff", 5)) return json({ error: "Too many attempts. Wait one minute." }, 429);

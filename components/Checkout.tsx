@@ -19,6 +19,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 type Fields = z.infer<typeof checkoutSchema>;
+type CheckoutType = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  movieId: number;
+  title: string;
+  date: string;
+  time: string;
+  seats: SeatInfo[];
+  onConflict: () => void;
+  onSuccess: () => void;
+};
+
 export function Checkout({
   open,
   onOpenChange,
@@ -29,17 +41,7 @@ export function Checkout({
   seats,
   onConflict,
   onSuccess,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  movieId: number;
-  title: string;
-  date: string;
-  time: string;
-  seats: SeatInfo[];
-  onConflict: () => void;
-  onSuccess: () => void;
-}) {
+}: CheckoutType) {
   const router = useRouter();
   const {
     register,

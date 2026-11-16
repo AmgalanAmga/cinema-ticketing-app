@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { MovieCard } from "./MovieCard";
 import type { HallId, Movie } from "@/lib/types";
 type Item = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
-export function MovieBrowser({ items }: { items: Item[] }) {
+type MovieBrowserType = { items: Item[] };
+
+export function MovieBrowser({ items }: MovieBrowserType) {
   const [search, setSearch] = useState("");
   const [hall, setHall] = useState("all");
   const filtered = items.filter(

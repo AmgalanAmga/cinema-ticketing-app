@@ -5,7 +5,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-export function CheckIn({ ticketId, disabled }: { ticketId: string; disabled: boolean }) {
+type CheckInType = { ticketId: string; disabled: boolean };
+
+export function CheckIn({ ticketId, disabled }: CheckInType) {
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
   const router = useRouter();

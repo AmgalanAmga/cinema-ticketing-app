@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight, Star, Clock3, Film } from "lucide-react";
 import { HallBadge } from "./HallBadge";
 import type { HallId, Movie } from "@/lib/types";
-export function MovieCard({ movie, hall, genre, nextSlot }: { movie: Movie; hall: HallId; genre: string; nextSlot: string }) {
+type MovieCardType = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
+
+export function MovieCard({ movie, hall, genre, nextSlot }: MovieCardType) {
   return (
     <Link href={`/movie/${movie.id}`} className="group block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-red-500">
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-muted shadow-xl">

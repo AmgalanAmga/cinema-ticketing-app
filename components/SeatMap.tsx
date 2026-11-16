@@ -2,7 +2,9 @@
 import { HALLS, getHallSeats } from "@/lib/halls.config";
 import type { HallId } from "@/lib/types";
 import { Seat } from "./Seat";
-export function SeatMap({ hall, selected, taken, onToggle }: { hall: HallId; selected: string[]; taken: string[]; onToggle: (id: string) => void }) {
+type SeatMapType = { hall: HallId; selected: string[]; taken: string[]; onToggle: (id: string) => void };
+
+export function SeatMap({ hall, selected, taken, onToggle }: SeatMapType) {
   const config = HALLS[hall];
   const seats = getHallSeats(hall);
   return (

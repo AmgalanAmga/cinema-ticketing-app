@@ -4,15 +4,17 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
 
+type MovieSectionErrorType = {
+  title: string;
+  description: string;
+  reset: () => void;
+};
+
 export function MovieSectionError({
   title,
   description,
   reset,
-}: {
-  title: string;
-  description: string;
-  reset: () => void;
-}) {
+}: MovieSectionErrorType) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   function retry() {

@@ -2,7 +2,9 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { SeatInfo } from "@/lib/types";
-export function Seat({ seat, selected, taken, onClick }: { seat: SeatInfo; selected: boolean; taken: boolean; onClick: () => void }) {
+type SeatType = { seat: SeatInfo; selected: boolean; taken: boolean; onClick: () => void };
+
+export function Seat({ seat, selected, taken, onClick }: SeatType) {
   return (
     <motion.button
       type="button"

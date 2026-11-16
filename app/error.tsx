@@ -1,6 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
-export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
+type ErrorPageType = { error: Error; reset: () => void };
+
+export default function ErrorPage({ reset }: ErrorPageType) {
   return (
     <div className="mx-auto max-w-lg px-6 py-24 text-center">
       <p className="text-xs uppercase tracking-widest text-red-500">A brief intermission</p>

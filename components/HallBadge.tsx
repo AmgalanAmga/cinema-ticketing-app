@@ -1,6 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import type { HallId } from "@/lib/types";
-export function HallBadge({ hall }: { hall: HallId }) {
+type HallBadgeType = { hall: HallId };
+
+export function HallBadge({ hall }: HallBadgeType) {
   return (
     <Badge
       variant="outline"

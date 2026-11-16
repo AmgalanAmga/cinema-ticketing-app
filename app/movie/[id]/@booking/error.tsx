@@ -1,17 +1,8 @@
 "use client";
 import { MovieSectionError } from "@/components/MovieSectionError";
 
-export default function Error({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  return (
-    <MovieSectionError
-      title="Booking is temporarily unavailable."
-      description="We couldn’t load the booking section. Please try again."
-      reset={reset}
-    />
-  );
+type ErrorType = { error: Error & { digest?: string }; reset: () => void };
+
+export default function Error({ reset }: ErrorType) {
+  return <MovieSectionError title="Booking is temporarily unavailable." description="We couldn’t load the booking section. Please try again." reset={reset} />;
 }

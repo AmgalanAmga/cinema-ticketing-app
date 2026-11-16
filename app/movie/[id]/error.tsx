@@ -1,12 +1,14 @@
 "use client";
 import { MovieSectionError } from "@/components/MovieSectionError";
 
-export default function Error({
-  reset,
-}: {
+type ErrorType = {
   error: Error & { digest?: string };
   reset: () => void;
-}) {
+};
+
+export default function Error({
+  reset,
+}: ErrorType) {
   return (
     <MovieSectionError
       title="Movie details are temporarily unavailable."
