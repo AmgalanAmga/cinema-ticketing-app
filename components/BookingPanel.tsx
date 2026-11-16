@@ -22,14 +22,7 @@ type BookingPanelType = {
   timezone: string;
 };
 
-export function BookingPanel({
-  movieId,
-  title,
-  hall,
-  days,
-  schedule,
-  timezone,
-}: BookingPanelType) {
+export function BookingPanel({ movieId, title, hall, days, schedule, timezone }: BookingPanelType) {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [checkout, setCheckout] = useState(false);

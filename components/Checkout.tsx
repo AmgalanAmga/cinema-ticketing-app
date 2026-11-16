@@ -8,13 +8,7 @@ import { Loader2, ShieldCheck } from "lucide-react";
 import { checkoutSchema } from "@/lib/validation";
 import { money } from "@/lib/pricing";
 import type { SeatInfo } from "@/lib/types";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,17 +25,7 @@ type CheckoutType = {
   onSuccess: () => void;
 };
 
-export function Checkout({
-  open,
-  onOpenChange,
-  movieId,
-  title,
-  date,
-  time,
-  seats,
-  onConflict,
-  onSuccess,
-}: CheckoutType) {
+export function Checkout({ open, onOpenChange, movieId, title, date, time, seats, onConflict, onSuccess }: CheckoutType) {
   const router = useRouter();
   const {
     register,
@@ -77,10 +61,7 @@ export function Checkout({
       toast.success("Your movie night is booked!");
       router.push(`/ticket/${data.ticketId}`);
     } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : "Connection lost. Please try again.";
+      const message = error instanceof Error ? error.message : "Connection lost. Please try again.";
       setError("root", { message });
       toast.error(message);
     }
@@ -95,10 +76,7 @@ export function Checkout({
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-2xl">You’re almost there.</DialogTitle>
-          <DialogDescription>
-            Add your details to reserve these seats. No payment is collected in
-            this learning app.
-          </DialogDescription>
+          <DialogDescription>Add your details to reserve these seats. No payment is collected in this learning app.</DialogDescription>
         </DialogHeader>
         <div className="rounded-xl border bg-muted/30 p-4">
           <p className="font-semibold">{title}</p>
@@ -139,9 +117,7 @@ export function Checkout({
             <div key={field.key} className="space-y-2">
               <Label htmlFor={field.key}>
                 {field.label}
-                {field.key !== "email" && (
-                  <span className="text-red-500"> *</span>
-                )}
+                {field.key !== "email" && <span className="text-red-500"> *</span>}
               </Label>
               <Input
                 id={field.key}
@@ -153,14 +129,8 @@ export function Checkout({
                 aria-describedby={`${field.key}-help`}
                 className="h-11"
               />
-              <p
-                id={`${field.key}-help`}
-                className={`text-xs ${errors[field.key] ? "text-red-500" : "text-muted-foreground"}`}
-              >
-                {errors[field.key]?.message ||
-                  (field.key === "phone"
-                    ? "8 Mongolian digits, or include your country code."
-                    : "")}
+              <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-red-500" : "text-muted-foreground"}`}>
+                {errors[field.key]?.message || (field.key === "phone" ? "8 Mongolian digits, or include your country code." : "")}
               </p>
             </div>
           ))}
@@ -169,22 +139,11 @@ export function Checkout({
               {errors.root.message}
             </p>
           )}
-          <Button
-            disabled={isSubmitting || seats.length === 0}
-            className="h-12 w-full bg-red-600 text-white hover:bg-red-700"
-          >
-            {isSubmitting ? (
-              <Loader2 className="animate-spin" />
-            ) : (
-              <ShieldCheck />
-            )}
-            {isSubmitting
-              ? "Reserving your seats…"
-              : `Confirm booking · ${money(seats.reduce((sum, s) => sum + s.price, 0))}`}
+          <Button disabled={isSubmitting || seats.length === 0} className="h-12 w-full bg-red-600 text-white hover:bg-red-700">
+            {isSubmitting ? <Loader2 className="animate-spin" /> : <ShieldCheck />}
+            {isSubmitting ? "Reserving your seats…" : `Confirm booking · ${money(seats.reduce((sum, s) => sum + s.price, 0))}`}
           </Button>
-          <p className="text-center text-[10px] text-muted-foreground">
-            Keep your ticket link private. Your QR code is your entry pass.
-          </p>
+          <p className="text-center text-[10px] text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>
         </form>
       </DialogContent>
     </Dialog>
