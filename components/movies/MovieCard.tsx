@@ -1,12 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Star, Clock3, Film } from "lucide-react";
+import Image from "next/image";
 import { HallBadge } from "./HallBadge";
+import { ArrowUpRight, Star, Clock3, Film } from "lucide-react";
+
 type MovieCardType = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
 
 export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {
   return (
-    <Link href={`/movie/${movie.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card pb-4 shadow-sm transition hover:border-primary/60 hover:shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+    <Link
+      href={`/movie/${movie.id}`}
+      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card pb-4 shadow-sm transition hover:border-primary/60 hover:shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
       <div className="relative aspect-2/3 overflow-hidden bg-muted">
         {movie.poster_path ? (
           <Image

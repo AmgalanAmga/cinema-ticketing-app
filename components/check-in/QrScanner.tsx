@@ -1,10 +1,12 @@
 "use client";
+
+import { useQrScanner } from "./useQrScanner";
 import { Camera, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useQrScanner } from "./useQrScanner";
 
 export const QrScanner = () => {
   const { active, busy, error, start, stop } = useQrScanner();
+
   return (
     <div className="rounded-2xl border bg-card p-6">
       <div className="relative min-h-72 overflow-hidden rounded-xl bg-black">
@@ -21,17 +23,12 @@ export const QrScanner = () => {
           {error}
         </p>
       )}
-      <Button
-        onClick={active ? stop : start}
-        disabled={busy}
-        className="mt-5 h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90"
-      >
+      <Button onClick={active ? stop : start} disabled={busy} className="mt-5 h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90">
         <Camera size={17} />
         {busy ? "Starting camera…" : active ? "Stop camera" : "Enable camera"}
       </Button>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
-        Camera access requires HTTPS or localhost. Scan only CineSeat tickets.
-        The camera stops after a successful scan.
+        Camera access requires HTTPS or localhost. Scan only CineSeat tickets. The camera stops after a successful scan.
       </p>
     </div>
   );

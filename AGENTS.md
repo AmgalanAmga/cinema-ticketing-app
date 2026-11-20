@@ -5,3 +5,5 @@ Always use arrow functions when writing or rewriting JavaScript and TypeScript f
 Use built-in Tailwind utility values for sizing, typography, spacing, colors, and layout. Avoid arbitrary bracketed values and custom utility classes.
 
 Declare component props in a separate named type, such as `ShowtimePickerType`, above the component. Use that type on the destructured parameter. Keep shared UI primitives in components/ui outside feature refactors.
+
+Define callbacks as named arrow functions before passing them to JSX props or other functions.

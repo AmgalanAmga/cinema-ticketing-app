@@ -8,6 +8,8 @@ type TicketLookupFormProps = { onResults: (tickets: Ticket[] | null) => void };
 
 export const TicketLookupForm = ({ onResults }: TicketLookupFormProps) => {
   const { phone, setPhone, busy, error, search } = useTicketLookup(onResults);
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+    setPhone(e.target.value);
   return (
     <form
       onSubmit={search}
@@ -21,7 +23,7 @@ export const TicketLookupForm = ({ onResults }: TicketLookupFormProps) => {
         inputMode="numeric"
         pattern="[0-9]{8}"
         value={phone}
-        onChange={(e) => setPhone(e.target.value)}
+        onChange={handlePhoneChange}
         placeholder="99112233"
         className="h-12"
         required

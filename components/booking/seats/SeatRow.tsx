@@ -35,6 +35,7 @@ export const SeatRow = ({
       {Array.from({ length: config.columns }, (_, c) => {
         const id = `${row}${c + 1}`;
         const seat = seats.find((s) => s.id === id);
+        const toggleSeat = () => onToggle(id);
         return (
           <div
             key={id}
@@ -45,7 +46,7 @@ export const SeatRow = ({
                 seat={seat}
                 selected={selected.includes(id)}
                 taken={taken.includes(id)}
-                onClick={() => onToggle(id)}
+                onClick={toggleSeat}
               />
             ) : (
               <div className="h-8 w-8" />

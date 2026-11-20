@@ -1,26 +1,30 @@
 "use client";
+
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { MovieCard } from "./MovieCard";
 import { HallFilter } from "./HallFilter";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
 type Item = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
+
 type MovieBrowserType = { items: Item[] };
 
 export const MovieBrowser = ({ items }: MovieBrowserType) => {
-  const [search, setSearch] = useState("");
   const [hall, setHall] = useState("all");
-  const filtered = items.filter(
-    (i) =>
-      i.movie.title.toLowerCase().includes(search.trim().toLowerCase()) &&
-      (hall === "all" || i.hall === hall),
-  );
+  const [search, setSearch] = useState("");
+  const filtered = items.filter((i) => i.movie.title.toLowerCase().includes(search.trim().toLowerCase()) && (hall === "all" || i.hall === hall));
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => setSearch(e.target.value);
+
+  const clearFilters = () => {
+    setHall("all");
+    setSearch("");
+  };
+
   return (
-    <section
-      id="now-showing"
-      className="mx-auto max-w-7xl scroll-mt-24 px-5 py-12 sm:px-8"
-    >
+    <section id="now-showing" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-12 sm:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl font-medium tracking-tight">
@@ -30,20 +34,15 @@ export const MovieBrowser = ({ items }: MovieBrowserType) => {
             </span>
           </h2>
         </div>
+
         <div className="relative w-full sm:w-72">
-          <Search
-            className="absolute left-3 top-3 text-muted-foreground"
-            size={17}
-          />
-          <Input
-            placeholder="Find your next movie…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="h-11 rounded-full bg-muted/40 pl-10"
-          />
+          <Search className="absolute left-3 top-3 text-muted-foreground" size={17} />
+          <Input placeholder="Find your next movie…" value={search} onChange={handleSearchChange} className="h-11 rounded-full bg-muted/40 pl-10" />
         </div>
       </div>
+
       <HallFilter hall={hall} onChange={setHall} />
+
       {filtered.length ? (
         <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
           {filtered.map((i) => (
@@ -53,16 +52,8 @@ export const MovieBrowser = ({ items }: MovieBrowserType) => {
       ) : (
         <div className="rounded-2xl border border-dashed py-20 text-center">
           <p className="text-lg font-semibold">No movies found</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Try a different title or hall.
-          </p>
-          <Button
-            variant="link"
-            onClick={() => {
-              setHall("all");
-              setSearch("");
-            }}
-          >
+          <p className="mt-2 text-sm text-muted-foreground">Try a different title or hall.</p>
+          <Button variant="link" onClick={clearFilters}>
             Clear filters
           </Button>
         </div>

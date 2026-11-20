@@ -78,7 +78,6 @@ const SheetContent = ({
               size="icon-sm"
             >
               <XIcon />
-              <span className="sr-only">Close</span>
             </Button>
           </SheetPrimitive.Close>
         )}

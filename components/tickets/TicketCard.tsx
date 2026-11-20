@@ -1,15 +1,18 @@
 "use client";
-import { useRef, useState } from "react";
-import { toPng } from "html-to-image";
-import { Download, Share2, Loader2 } from "lucide-react";
+
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { toPng } from "html-to-image";
+import { useRef, useState } from "react";
 import { TicketPass } from "./TicketPass";
+import { Button } from "@/components/ui/button";
+import { Download, Share2, Loader2 } from "lucide-react";
+
 type TicketCardType = { ticket: Ticket; url: string };
 
 export const TicketCard = ({ ticket, url }: TicketCardType) => {
   const card = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
+
   const download = async () => {
     if (!card.current) return;
     setSaving(true);
@@ -24,13 +27,12 @@ export const TicketCard = ({ ticket, url }: TicketCardType) => {
       link.href = data;
       link.click();
     } catch {
-      toast.error(
-        "Could not save the image. Please try again or share the ticket link.",
-      );
+      toast.error("Could not save the image. Please try again or share the ticket link.");
     } finally {
       setSaving(false);
     }
   };
+
   const share = async () => {
     try {
       if (navigator.share)
@@ -43,30 +45,18 @@ export const TicketCard = ({ ticket, url }: TicketCardType) => {
         toast.success("Ticket link copied. Share only with your guests.");
       }
     } catch (error) {
-      if ((error as Error).name !== "AbortError")
-        toast.error("Sharing is unavailable. Copy the URL from your browser.");
+      if ((error as Error).name !== "AbortError") toast.error("Sharing is unavailable. Copy the URL from your browser.");
     }
   };
 
   return (
     <div className="mx-auto max-w-md">
-      <div
-        ref={card}
-        className="overflow-hidden rounded-3xl bg-zinc-900 text-white shadow-2xl"
-      >
+      <div ref={card} className="overflow-hidden rounded-3xl bg-zinc-900 text-white shadow-2xl">
         <TicketPass ticket={ticket} url={url} />
       </div>
       <div className="mt-6 flex gap-3">
-        <Button
-          onClick={download}
-          disabled={saving}
-          className="h-12 flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
-        >
-          {saving ? (
-            <Loader2 className="animate-spin" />
-          ) : (
-            <Download size={16} />
-          )}
+        <Button onClick={download} disabled={saving} className="h-12 flex-1 bg-primary text-primary-foreground hover:bg-primary/90">
+          {saving ? <Loader2 className="animate-spin" /> : <Download size={16} />}
           Download ticket
         </Button>
         <Button onClick={share} variant="outline" className="h-12">
@@ -74,9 +64,7 @@ export const TicketCard = ({ ticket, url }: TicketCardType) => {
           Share
         </Button>
       </div>
-      <p className="mt-4 text-center text-xs text-muted-foreground">
-        Keep this QR private — it allows entry for your entire group.
-      </p>
+      <p className="mt-4 text-center text-xs text-muted-foreground">Keep this QR private — it allows entry for your entire group.</p>
     </div>
   );
 };

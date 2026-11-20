@@ -12,27 +12,39 @@ type ShowtimePickerType = {
   onTime: (t: string) => void;
 };
 
-export const ShowtimePicker = ({ days, date, time, slots, onDate, onTime }: ShowtimePickerType) => {
+export const ShowtimePicker = ({
+  days,
+  date,
+  time,
+  slots,
+  onDate,
+  onTime,
+}: ShowtimePickerType) => {
   return (
     <div>
       <BookingDatePicker days={days} date={date} onDate={onDate} />
       <div className="flex flex-wrap gap-3">
-        {slots.map((slot) => (
-          <Button
-            key={slot.time}
-            disabled={slot.started}
-            variant="outline"
-            onClick={() => onTime(slot.time)}
-            className={`h-12 ${time === slot.time ? "border-primary bg-primary/10 text-accent-ink" : ""}`}
-          >
-            {slot.time} – {slot.endTime}
-            {slot.time === "22:00" && <span className="text-xs">+1 day</span>}
-            {slot.started && <span className="text-xs">Started</span>}
-          </Button>
-        ))}
+        {slots.map((slot) => {
+          const selectTime = () => onTime(slot.time);
+          return (
+            <Button
+              key={slot.time}
+              disabled={slot.started}
+              variant="outline"
+              onClick={selectTime}
+              className={`h-12 ${time === slot.time ? "border-primary bg-primary/10 text-accent-ink" : ""}`}
+            >
+              {slot.time} – {slot.endTime}
+              {slot.time === "22:00" && <span className="text-xs">+1 day</span>}
+              {slot.started && <span className="text-xs">Started</span>}
+            </Button>
+          );
+        })}
       </div>
       {slots.length === 0 && (
-        <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">Not showing this day. Try another date for your movie night.</p>
+        <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">
+          Not showing this day. Try another date for your movie night.
+        </p>
       )}
     </div>
   );

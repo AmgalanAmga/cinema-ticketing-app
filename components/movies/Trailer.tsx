@@ -1,7 +1,8 @@
 "use client";
+
 import { Play } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 type TrailerType = { videoKey: string; title: string };
 
@@ -13,6 +14,7 @@ export const Trailer = ({ videoKey, title }: TrailerType) => {
           <Play size={16} /> Watch trailer
         </Button>
       </DialogTrigger>
+      
       <DialogContent className="sm:max-w-4xl">
         <DialogTitle>{title} · Official trailer</DialogTitle>
         <iframe

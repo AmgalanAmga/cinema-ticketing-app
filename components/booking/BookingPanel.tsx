@@ -35,6 +35,7 @@ export const BookingPanel = ({
     total,
     clear,
   } = useBookingSelection({ movieId, hall, days, schedule, timezone });
+  const openCheckout = () => setCheckout(true);
   const summary = (
     <BookingSummary
       date={date}
@@ -43,9 +44,18 @@ export const BookingPanel = ({
       seats={seats}
       total={total}
       ready={ready}
-      onContinue={() => setCheckout(true)}
+      onContinue={openCheckout}
     />
   );
+  const changeDate = (d: string) => {
+    setDate(d);
+    setTime("");
+  };
+  const retryAvailability = () => availability.refetch();
+  const handleSeatConflict = () => {
+    clear();
+    availability.refetch();
+  };
   return (
     <section id="booking" className="scroll-mt-24">
       <div className="mb-6 flex items-center gap-3">
@@ -62,10 +72,7 @@ export const BookingPanel = ({
         date={date}
         time={time}
         slots={slots}
-        onDate={(d) => {
-          setDate(d);
-          setTime("");
-        }}
+        onDate={changeDate}
         onTime={setTime}
       />
       <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">
@@ -101,7 +108,7 @@ export const BookingPanel = ({
               <Button
                 variant="outline"
                 className="mt-4"
-                onClick={() => availability.refetch()}
+                onClick={retryAvailability}
               >
                 <RefreshCw size={14} />
                 Try again
@@ -133,10 +140,7 @@ export const BookingPanel = ({
         date={date}
         time={time}
         seats={seats}
-        onConflict={() => {
-          clear();
-          availability.refetch();
-        }}
+        onConflict={handleSeatConflict}
         onSuccess={clear}
       />
     </section>

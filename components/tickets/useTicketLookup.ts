@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { phoneSchema } from "@/lib/validation";
-export const useTicketLookup = (
-  onResults: (tickets: Ticket[] | null) => void,
-) => {
+
+export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) => {
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,10 +17,7 @@ export const useTicketLookup = (
     setBusy(true);
     onResults(null);
     try {
-      const response = await fetch(
-        `/api/bookings?phone=${encodeURIComponent(phone)}`,
-        { cache: "no-store" },
-      );
+      const response = await fetch(`/api/bookings?phone=${encodeURIComponent(phone)}`, { cache: "no-store" });
 
       const data = await response.json();
 

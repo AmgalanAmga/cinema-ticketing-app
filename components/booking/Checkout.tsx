@@ -1,11 +1,27 @@
 "use client";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { money } from "@/lib/pricing";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useCheckout, type CheckoutType } from "./useCheckout";
 import { CheckoutFields } from "./CheckoutFields";
-export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats, onConflict, onSuccess }: CheckoutType) => {
+export const Checkout = ({
+  open,
+  onOpenChange,
+  movieId,
+  title,
+  date,
+  time,
+  seats,
+  onConflict,
+  onSuccess,
+}: CheckoutType) => {
   const { register, handleSubmit, errors, isSubmitting, submit } = useCheckout({
     movieId,
     date,
@@ -15,17 +31,18 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
     onSuccess,
     onOpenChange,
   });
+  const changeOpenState = (value: boolean) => {
+    if (!isSubmitting) onOpenChange(value);
+  };
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(value) => {
-        if (!isSubmitting) onOpenChange(value);
-      }}
-    >
+    <Dialog open={open} onOpenChange={changeOpenState}>
       <DialogContent className="max-h-9/10 overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-2xl">You’re almost there.</DialogTitle>
-          <DialogDescription>Add your details to reserve these seats. No payment is collected in this learning app.</DialogDescription>
+          <DialogDescription>
+            Add your details to reserve these seats. No payment is collected in
+            this learning app.
+          </DialogDescription>
         </DialogHeader>
         <div className="rounded-xl border bg-muted/30 p-4">
           <p className="font-semibold">{title}</p>
@@ -44,11 +61,22 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
               {errors.root.message}
             </p>
           )}
-          <Button disabled={isSubmitting || seats.length === 0} className="h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90">
-            {isSubmitting ? <Loader2 className="animate-spin" /> : <ShieldCheck />}
-            {isSubmitting ? "Reserving your seats…" : `Confirm booking · ${money(seats.reduce((sum, s) => sum + s.price, 0))}`}
+          <Button
+            disabled={isSubmitting || seats.length === 0}
+            className="h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            {isSubmitting ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <ShieldCheck />
+            )}
+            {isSubmitting
+              ? "Reserving your seats…"
+              : `Confirm booking · ${money(seats.reduce((sum, s) => sum + s.price, 0))}`}
           </Button>
-          <p className="text-center text-xs text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>
+          <p className="text-center text-xs text-muted-foreground">
+            Keep your ticket link private. Your QR code is your entry pass.
+          </p>
         </form>
       </DialogContent>
     </Dialog>
