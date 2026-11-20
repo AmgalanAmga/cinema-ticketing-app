@@ -1,5 +1,4 @@
 import { Badge } from "@/components/ui/badge";
-import type { HallId } from "@/lib/types";
 type HallBadgeType = { hall: HallId };
 
 export const HallBadge = ({ hall }: HallBadgeType) => {

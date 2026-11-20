@@ -1,5 +1,4 @@
 import { PRICES } from "./pricing";
-import type { HallId, SeatInfo } from "./types";
 export const HALLS = {
   A: {
     rows: 8,

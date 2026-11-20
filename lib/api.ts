@@ -1,11 +1,13 @@
-import { NextResponse } from "next/server";
 import { ZodError } from "zod";
+import { NextResponse } from "next/server";
 import { SeatConflictError, StorageBusyError } from "./storage";
+
 export const json = (data: unknown, status = 200) =>
   NextResponse.json(data, {
     status,
     headers: { "Cache-Control": "no-store, private" },
   });
+
 export const apiError = (error: unknown) => {
   if (error instanceof ZodError) return json({ error: error.issues[0]?.message || "Check your input." }, 400);
   if (error instanceof SyntaxError) return json({ error: "Invalid JSON request." }, 400);

@@ -1,7 +1,6 @@
 import { timingSafeEqual, createHash } from "node:crypto";
 import { z } from "zod";
 import { getTicket, markCheckedIn } from "@/lib/storage";
-import { ticketIdSchema } from "@/lib/validation";
 import { slotEnd } from "@/lib/schedule";
 import { apiError, json, rateLimited, sameOrigin } from "@/lib/api";
 export const dynamic = "force-dynamic";
@@ -17,7 +16,6 @@ export const PATCH = async (request: Request, { params }: PATCHType) => {
     const hash = (value: string) => createHash("sha256").update(value).digest();
     if (!timingSafeEqual(hash(pin), hash(secret))) return json({ error: "Incorrect staff PIN." }, 403);
     const { ticketId } = await params;
-    ticketIdSchema.parse(ticketId);
     const ticket = await getTicket(ticketId);
     if (!ticket) return json({ error: "Ticket not found." }, 404);
     if (ticket.status === "used") return json({ error: "This ticket has already been checked in." }, 409);

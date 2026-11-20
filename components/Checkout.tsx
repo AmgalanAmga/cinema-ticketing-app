@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { checkoutSchema } from "@/lib/validation";
 import { money } from "@/lib/pricing";
-import type { SeatInfo } from "@/lib/types";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,7 +33,7 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
     setError,
   } = useForm<Fields>({
     resolver: zodResolver(checkoutSchema),
-    defaultValues: { name: "", phone: "", email: "" },
+    defaultValues: { name: "", phone: "" },
   });
   const submit = async (values: Fields) => {
     try {
@@ -101,28 +100,23 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
               {
                 key: "phone",
                 label: "Phone number",
-                placeholder: "+976 9911 2233",
+                placeholder: "99112233",
                 type: "tel",
-                complete: "tel",
-              },
-              {
-                key: "email",
-                label: "Email (optional)",
-                placeholder: "you@example.com",
-                type: "email",
-                complete: "email",
+                complete: "tel-national",
               },
             ] as const
           ).map((field) => (
             <div key={field.key} className="space-y-2">
               <Label htmlFor={field.key}>
                 {field.label}
-                {field.key !== "email" && <span className="text-accent-ink"> *</span>}
+                <span className="text-accent-ink"> *</span>
               </Label>
               <Input
                 id={field.key}
                 {...register(field.key)}
                 type={field.type}
+                inputMode={field.key === "phone" ? "numeric" : undefined}
+                pattern={field.key === "phone" ? "[0-9]{8}" : undefined}
                 autoComplete={field.complete}
                 placeholder={field.placeholder}
                 aria-invalid={!!errors[field.key]}
@@ -130,7 +124,7 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
                 className="h-11"
               />
               <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-accent-ink" : "text-muted-foreground"}`}>
-                {errors[field.key]?.message || (field.key === "phone" ? "8 Mongolian digits, or include your country code." : "")}
+                {errors[field.key]?.message || (field.key === "phone" ? "Enter your 8-digit phone number." : "")}
               </p>
             </div>
           ))}

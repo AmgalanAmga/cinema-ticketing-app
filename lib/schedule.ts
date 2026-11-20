@@ -1,5 +1,4 @@
 import { hallIds } from "./halls.config";
-import type { HallId, Movie } from "./types";
 export const SLOT_CONFIG = { startHour: 10, lengthHours: 3, count: 5 };
 export const TIMEZONE = process.env.CINEMA_TIMEZONE || "Asia/Ulaanbaatar";
 export const localDate = (now = new Date(), timezone = TIMEZONE) => {

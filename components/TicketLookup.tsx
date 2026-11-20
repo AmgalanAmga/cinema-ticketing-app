@@ -1,15 +1,14 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Ticket, ArrowRight, Search } from "lucide-react";
+import { Ticket as TicketIcon, ArrowRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { phoneSchema } from "@/lib/validation";
-import type { Ticket as Booking } from "@/lib/types";
 export const TicketLookup = () => {
   const [phone, setPhone] = useState("");
-  const [tickets, setTickets] = useState<Booking[] | null>(null);
+  const [tickets, setTickets] = useState<Ticket[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const search = async (event: React.FormEvent) => {
@@ -35,7 +34,7 @@ export const TicketLookup = () => {
   };
   return (
     <div className="mx-auto max-w-xl px-5 py-16">
-      <Ticket size={36} className="mb-6 text-accent-ink" />
+      <TicketIcon size={36} className="mb-6 text-accent-ink" />
       <h1 className="mt-2 text-4xl font-bold tracking-tight">My tickets</h1>
       <p className="mb-8 mt-3 text-sm leading-6 text-muted-foreground">
         Find your bookings with the phone number you used at checkout.
@@ -45,14 +44,16 @@ export const TicketLookup = () => {
         <Input
           id="lookup-phone"
           type="tel"
-          autoComplete="tel"
+          autoComplete="tel-national"
+          inputMode="numeric"
+          pattern="[0-9]{8}"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          placeholder="+976 9911 2233"
+          placeholder="99112233"
           className="h-12"
           required
         />
-        <p className="text-xs text-muted-foreground">Include your country code, or enter 8 Mongolian digits.</p>
+        <p className="text-xs text-muted-foreground">Enter your 8-digit phone number.</p>
         <Button disabled={busy} className="h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90">
           <Search size={16} />
           {busy ? "Finding your tickets…" : "Find my tickets"}

@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { money } from "@/lib/pricing";
 import { dateLabel } from "@/lib/schedule";
-import type { Ticket } from "@/lib/types";
 type TicketCardType = { ticket: Ticket; url: string };
 
 export const TicketCard = ({ ticket, url }: TicketCardType) => {

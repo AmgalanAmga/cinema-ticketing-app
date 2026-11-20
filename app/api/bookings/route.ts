@@ -1,7 +1,8 @@
 import { getMovies } from "@/lib/tmdb";
 import { assignHalls, isValidShowtime, endTime } from "@/lib/schedule";
 import { getHallSeats } from "@/lib/halls.config";
-import { bookingSchema, phoneSchema, maskPhone } from "@/lib/validation";
+import { publicTicket } from "@/lib/public-ticket";
+import { bookingSchema, phoneSchema } from "@/lib/validation";
 import { createBooking, getTicketsByPhone } from "@/lib/storage";
 import { apiError, json, rateLimited, sameOrigin } from "@/lib/api";
 export const dynamic = "force-dynamic";
@@ -10,6 +11,7 @@ export const POST = async (request: Request) => {
     if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
     if (rateLimited(request, "book", 10)) return json({ error: "Please wait a minute before trying again." }, 429);
     const data = bookingSchema.parse(await request.json());
+    if (data.seats.length < 1 || data.seats.length > 8) return json({ error: "Choose between 1 and 8 seats." }, 400);
     const movies = await getMovies();
     if (!isValidShowtime(data.movieId, data.date, data.time, movies))
       return json(
@@ -27,7 +29,6 @@ export const POST = async (request: Request) => {
     const ticket = await createBooking({
       name: data.name,
       phone: data.phone,
-      email: data.email,
       movieId: movie.id,
       movieTitle: movie.title,
       poster: movie.poster_path,
@@ -49,11 +50,7 @@ export const GET = async (request: Request) => {
     const phone = phoneSchema.parse(new URL(request.url).searchParams.get("phone"));
     const tickets = await getTicketsByPhone(phone);
     return json({
-      tickets: tickets.map((t) => ({
-        ...t,
-        phone: maskPhone(t.phone),
-        email: undefined,
-      })),
+      tickets: tickets.map(publicTicket),
     });
   } catch (error) {
     return apiError(error);

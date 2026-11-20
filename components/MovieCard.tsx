@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Star, Clock3, Film } from "lucide-react";
 import { HallBadge } from "./HallBadge";
-import type { HallId, Movie } from "@/lib/types";
 type MovieCardType = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
 
 export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {

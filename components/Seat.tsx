@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import type { SeatInfo } from "@/lib/types";
 type SeatType = { seat: SeatInfo; selected: boolean; taken: boolean; onClick: () => void };
 
 export const Seat = ({ seat, selected, taken, onClick }: SeatType) => {

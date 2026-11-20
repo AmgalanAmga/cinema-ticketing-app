@@ -1,6 +1,5 @@
 "use client";
 import { HALLS, getHallSeats } from "@/lib/halls.config";
-import type { HallId } from "@/lib/types";
 import { Seat } from "./Seat";
 type SeatMapType = { hall: HallId; selected: string[]; taken: string[]; onToggle: (id: string) => void };
 

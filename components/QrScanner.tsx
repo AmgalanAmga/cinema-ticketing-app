@@ -45,7 +45,7 @@ export const QrScanner = () => {
               ![configured.origin, window.location.origin].includes(url.origin) ||
               url.username ||
               url.password ||
-              !/^\/ticket\/[A-Za-z0-9_-]{21}\/details$/.test(url.pathname) ||
+              !/^\/ticket\/[A-Za-z0-9_-]{1,128}\/details$/.test(url.pathname) ||
               url.search ||
               url.hash
             )

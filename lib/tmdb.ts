@@ -1,6 +1,5 @@
 import "server-only";
 import { cache } from "react";
-import type { Movie, MovieDetail } from "./types";
 const request = async <T>(path: string): Promise<T> => {
   if (!process.env.TMDB_API_KEY) throw new Error("Add TMDB_API_KEY to .env.local to load the movie catalog.");
   const response = await fetch(`https://api.themoviedb.org/3${path}${path.includes("?") ? "&" : "?"}api_key=${process.env.TMDB_API_KEY}`, {

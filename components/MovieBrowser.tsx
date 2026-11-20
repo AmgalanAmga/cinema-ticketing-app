@@ -5,7 +5,6 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { MovieCard } from "./MovieCard";
-import type { HallId, Movie } from "@/lib/types";
 type Item = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
 type MovieBrowserType = { items: Item[] };
 

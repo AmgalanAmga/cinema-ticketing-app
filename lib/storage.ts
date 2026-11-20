@@ -2,10 +2,8 @@ import "server-only";
 import { put, head, del, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 import { mkdir, readFile, writeFile, rename, unlink } from "node:fs/promises";
 import path from "node:path";
-import { nanoid } from "nanoid";
-import { normalizePhone } from "./validation";
+import { randomUUID } from "node:crypto";
 import { slotEnd } from "./schedule";
-import type { Ticket } from "./types";
 
 type SeatFile = { bookedSeats: string[]; ticketIds?: string[] };
 type Snapshot<T> = { data: T; etag?: string; exists: boolean };
@@ -63,7 +61,7 @@ const saveJSON = async <T>(name: string, data: T, snapshot?: Snapshot<unknown>) 
   if (local) {
     const file = localPath(name);
     await mkdir(path.dirname(file), { recursive: true });
-    const temp = `${file}.${nanoid()}.tmp`;
+    const temp = `${file}.${randomUUID()}.tmp`;
     await writeFile(temp, JSON.stringify(data, null, 2));
     await rename(temp, file);
     return;
@@ -106,8 +104,11 @@ const seatPath = (movieId: number, date: string, time: string) => `showtimes/${m
 export const getBookedSeats = async (movieId: number, date: string, time: string) => {
   return (await readJSON<SeatFile>(seatPath(movieId, date, time), { bookedSeats: [] })).data.bookedSeats;
 };
+// Keep the existing Mongolian phone index so older tickets remain searchable.
+const phoneIndexPath = (phone: string) => `phones/976${phone}.json`;
+
 const updatePhone = async (ticket: Ticket) => {
-  await updateJSON<{ ticketIds: string[] }>(`phones/${normalizePhone(ticket.phone)}.json`, { ticketIds: [] }, (old) => ({
+  await updateJSON<{ ticketIds: string[] }>(phoneIndexPath(ticket.phone), { ticketIds: [] }, (old) => ({
     ticketIds: [...new Set([...old.ticketIds, ticket.ticketId])],
   }));
 };
@@ -116,8 +117,7 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
     const name = seatPath(data.movieId, data.date, data.time);
     const ticket: Ticket = {
       ...data,
-      phone: normalizePhone(data.phone),
-      ticketId: nanoid(),
+      ticketId: randomUUID(),
       status: "valid",
       createdAt: new Date().toISOString(),
     };
@@ -157,6 +157,7 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
   });
 };
 export const getTicket = async (ticketId: string): Promise<Ticket | null> => {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(ticketId)) return null;
   const ticket = (await readJSON<Ticket | null>(`tickets/${ticketId}.json`, null)).data;
   if (!ticket) return null;
   // A prepared ticket is not valid until its seats are committed in the showtime file.
@@ -165,7 +166,7 @@ export const getTicket = async (ticketId: string): Promise<Ticket | null> => {
   return ticket;
 };
 export const getTicketsByPhone = async (phone: string) => {
-  const index = await readJSON<{ ticketIds: string[] }>(`phones/${normalizePhone(phone)}.json`, { ticketIds: [] });
+  const index = await readJSON<{ ticketIds: string[] }>(phoneIndexPath(phone), { ticketIds: [] });
   const tickets = await Promise.all(index.data.ticketIds.map(getTicket));
   return tickets.filter((t): t is Ticket => t !== null).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 };
