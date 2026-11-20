@@ -5,7 +5,7 @@ import { HallBadge } from "./HallBadge";
 import type { HallId, Movie } from "@/lib/types";
 type MovieCardType = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
 
-export function MovieCard({ movie, hall, genre, nextSlot }: MovieCardType) {
+export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {
   return (
     <Link href={`/movie/${movie.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card pb-4 shadow-sm transition-[border-color,box-shadow] hover:border-primary/60 hover:shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
       <div className="relative aspect-[2/3] overflow-hidden bg-muted">
@@ -40,4 +40,4 @@ export function MovieCard({ movie, hall, genre, nextSlot }: MovieCardType) {
       </p>
     </Link>
   );
-}
+};

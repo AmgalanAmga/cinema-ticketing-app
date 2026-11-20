@@ -1,7 +1,7 @@
 "use client";
 type GlobalErrorType = { error: Error; reset: () => void };
 
-export default function GlobalError({ reset }: GlobalErrorType) {
+const GlobalError = ({ reset }: GlobalErrorType) => {
   return (
     <html lang="en">
       <body className="bg-zinc-950 p-10 text-center text-white">
@@ -13,4 +13,6 @@ export default function GlobalError({ reset }: GlobalErrorType) {
       </body>
     </html>
   );
-}
+};
+
+export default GlobalError;

@@ -4,7 +4,7 @@ import type { HallId } from "@/lib/types";
 import { Seat } from "./Seat";
 type SeatMapType = { hall: HallId; selected: string[]; taken: string[]; onToggle: (id: string) => void };
 
-export function SeatMap({ hall, selected, taken, onToggle }: SeatMapType) {
+export const SeatMap = ({ hall, selected, taken, onToggle }: SeatMapType) => {
   const config = HALLS[hall];
   const seats = getHallSeats(hall);
   return (
@@ -70,4 +70,4 @@ export function SeatMap({ hall, selected, taken, onToggle }: SeatMapType) {
       </p>
     </div>
   );
-}
+};

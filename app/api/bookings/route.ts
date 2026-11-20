@@ -5,7 +5,7 @@ import { bookingSchema, phoneSchema, maskPhone } from "@/lib/validation";
 import { createBooking, getTicketsByPhone } from "@/lib/storage";
 import { apiError, json, rateLimited, sameOrigin } from "@/lib/api";
 export const dynamic = "force-dynamic";
-export async function POST(request: Request) {
+export const POST = async (request: Request) => {
   try {
     if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
     if (rateLimited(request, "book", 10)) return json({ error: "Please wait a minute before trying again." }, 429);
@@ -42,8 +42,8 @@ export async function POST(request: Request) {
   } catch (error) {
     return apiError(error);
   }
-}
-export async function GET(request: Request) {
+};
+export const GET = async (request: Request) => {
   try {
     if (rateLimited(request, "lookup", 6)) return json({ error: "Too many lookups. Try again in a minute." }, 429);
     const phone = phoneSchema.parse(new URL(request.url).searchParams.get("phone"));
@@ -58,4 +58,4 @@ export async function GET(request: Request) {
   } catch (error) {
     return apiError(error);
   }
-}
+};

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { SeatInfo } from "@/lib/types";
 type SeatType = { seat: SeatInfo; selected: boolean; taken: boolean; onClick: () => void };
 
-export function Seat({ seat, selected, taken, onClick }: SeatType) {
+export const Seat = ({ seat, selected, taken, onClick }: SeatType) => {
   return (
     <motion.button
       type="button"
@@ -27,4 +27,4 @@ export function Seat({ seat, selected, taken, onClick }: SeatType) {
       {taken ? "×" : seat.id.slice(1)}
     </motion.button>
   );
-}
+};

@@ -7,11 +7,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 type CheckInType = { ticketId: string; disabled: boolean };
 
-export function CheckIn({ ticketId, disabled }: CheckInType) {
+export const CheckIn = ({ ticketId, disabled }: CheckInType) => {
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
   const router = useRouter();
-  async function submit(event: React.FormEvent) {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setBusy(true);
     try {
@@ -30,7 +30,7 @@ export function CheckIn({ ticketId, disabled }: CheckInType) {
     } finally {
       setBusy(false);
     }
-  }
+  };
   return (
     <form onSubmit={submit} className="mt-8 space-y-3 border-t pt-6">
       <Label htmlFor="pin">Staff access</Label>
@@ -50,4 +50,4 @@ export function CheckIn({ ticketId, disabled }: CheckInType) {
       <p className="text-xs text-muted-foreground">For cinema staff only. Check-in admits all seats on this ticket.</p>
     </form>
   );
-}
+};

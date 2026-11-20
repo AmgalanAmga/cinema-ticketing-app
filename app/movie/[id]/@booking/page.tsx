@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 type BookingPageType = { params: Promise<{ id: string }> };
 
-export default async function BookingPage({ params }: BookingPageType) {
+const BookingPage = async ({ params }: BookingPageType) => {
   const { id } = await params;
   // Booking only needs the catalog, not the details/trailer request.
   const { movie, movies, hall } = await getBookableMovie(id);
@@ -21,4 +21,6 @@ export default async function BookingPage({ params }: BookingPageType) {
     ]),
   );
   return <BookingPanel key={movie.id} movieId={movie.id} title={movie.title} hall={hall} days={days} schedule={schedule} timezone={TIMEZONE} />;
-}
+};
+
+export default BookingPage;

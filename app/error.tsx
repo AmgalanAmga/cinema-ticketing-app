@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 type ErrorPageType = { error: Error; reset: () => void };
 
-export default function ErrorPage({ reset }: ErrorPageType) {
+const ErrorPage = ({ reset }: ErrorPageType) => {
   return (
     <div className="mx-auto max-w-lg px-6 py-24 text-center">
       <p className="text-xs uppercase tracking-widest text-accent-ink">A brief intermission</p>
@@ -13,4 +13,6 @@ export default function ErrorPage({ reset }: ErrorPageType) {
       <Button onClick={reset}>Try again</Button>
     </div>
   );
-}
+};
+
+export default ErrorPage;

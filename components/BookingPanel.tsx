@@ -22,7 +22,7 @@ type BookingPanelType = {
   timezone: string;
 };
 
-export function BookingPanel({ movieId, title, hall, days, schedule, timezone }: BookingPanelType) {
+export const BookingPanel = ({ movieId, title, hall, days, schedule, timezone }: BookingPanelType) => {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [checkout, setCheckout] = useState(false);
@@ -51,13 +51,13 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
   }));
   const started = slots.find((s) => s.time === time)?.started;
   const ready = !!time && !started && !availability.isPending && !availability.isError;
-  function selectSeat(id: string) {
+  const selectSeat = (id: string) => {
     if (selected.length === 8 && !selected.includes(id)) {
       toast.info("You can choose up to 8 seats per booking.");
       return;
     }
     toggle(id);
-  }
+  };
   const summary = (
     <div className="space-y-5">
       <div className="flex items-center gap-2 text-sm font-semibold">
@@ -181,4 +181,4 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
       />
     </section>
   );
-}
+};

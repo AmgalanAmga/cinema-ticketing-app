@@ -4,6 +4,6 @@ const Scanner = dynamic(() => import("./QrScanner").then((m) => m.QrScanner), {
   ssr: false,
   loading: () => <div className="h-80 animate-pulse rounded-xl bg-muted" />,
 });
-export function ScannerLoader() {
+export const ScannerLoader = () => {
   return <Scanner />;
-}
+};

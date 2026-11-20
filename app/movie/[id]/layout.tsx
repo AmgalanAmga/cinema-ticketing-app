@@ -7,14 +7,16 @@ type MovieLayoutType = {
   booking: ReactNode;
 };
 
-export default function MovieLayout({
+const MovieLayout = ({
   children,
   booking,
-}: MovieLayoutType) {
+}: MovieLayoutType) => {
   return (
     <div className="pb-20 lg:pb-0">
       {children}
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">{booking}</div>
     </div>
   );
-}
+};
+
+export default MovieLayout;

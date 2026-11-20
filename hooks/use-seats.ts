@@ -1,6 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-export function useSeats(movieId: number, date: string, time: string) {
+export const useSeats = (movieId: number, date: string, time: string) => {
   return useQuery<{ bookedSeats: string[] }>({
     queryKey: ["seats", movieId, date, time],
     enabled: !!time,
@@ -17,4 +17,4 @@ export function useSeats(movieId: number, date: string, time: string) {
     refetchInterval: 10000,
     refetchOnWindowFocus: true,
   });
-}
+};

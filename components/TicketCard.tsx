@@ -11,10 +11,10 @@ import { dateLabel } from "@/lib/schedule";
 import type { Ticket } from "@/lib/types";
 type TicketCardType = { ticket: Ticket; url: string };
 
-export function TicketCard({ ticket, url }: TicketCardType) {
+export const TicketCard = ({ ticket, url }: TicketCardType) => {
   const card = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
-  async function download() {
+  const download = async () => {
     if (!card.current) return;
     setSaving(true);
     try {
@@ -32,8 +32,8 @@ export function TicketCard({ ticket, url }: TicketCardType) {
     } finally {
       setSaving(false);
     }
-  }
-  async function share() {
+  };
+  const share = async () => {
     try {
       if (navigator.share)
         await navigator.share({
@@ -47,7 +47,7 @@ export function TicketCard({ ticket, url }: TicketCardType) {
     } catch (error) {
       if ((error as Error).name !== "AbortError") toast.error("Sharing is unavailable. Copy the URL from your browser.");
     }
-  }
+  };
 
   return (
     <div className="mx-auto max-w-md">
@@ -119,4 +119,4 @@ export function TicketCard({ ticket, url }: TicketCardType) {
       <p className="mt-4 text-center text-xs text-muted-foreground">Keep this QR private — it allows entry for your entire group.</p>
     </div>
   );
-}
+};

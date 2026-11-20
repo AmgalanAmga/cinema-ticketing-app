@@ -1,6 +1,6 @@
 import { ScannerLoader } from "@/components/ScannerLoader";
 export const metadata = { title: "Scan a ticket" };
-export default function ScanPage() {
+const ScanPage = () => {
   return (
     <div className="mx-auto max-w-lg px-5 py-14">
       <p className="text-[10px] uppercase tracking-[.2em] text-accent-ink">Cinema entrance</p>
@@ -9,4 +9,6 @@ export default function ScanPage() {
       <ScannerLoader />
     </div>
   );
-}
+};
+
+export default ScanPage;

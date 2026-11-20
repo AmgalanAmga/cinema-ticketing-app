@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function Loading() {
+const Loading = () => {
   return (
     <section
       role="status"
@@ -13,4 +13,6 @@ export default function Loading() {
       <Skeleton className="h-64 w-full rounded-2xl" />
     </section>
   );
-}
+};
+
+export default Loading;

@@ -11,14 +11,14 @@ type ShowtimePickerType = {
   onTime: (t: string) => void;
 };
 
-export function ShowtimePicker({
+export const ShowtimePicker = ({
   days,
   date,
   time,
   slots,
   onDate,
   onTime,
-}: ShowtimePickerType) {
+}: ShowtimePickerType) => {
   return (
     <div>
       <div className="mb-5 flex gap-2 overflow-x-auto pb-2" aria-label="Watch date">
@@ -56,4 +56,4 @@ export function ShowtimePicker({
       )}
     </div>
   );
-}
+};

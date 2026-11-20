@@ -4,7 +4,7 @@ import { apiError, json } from "@/lib/api";
 export const dynamic = "force-dynamic";
 type GETType = { params: Promise<{ ticketId: string }> };
 
-export async function GET(_: Request, { params }: GETType) {
+export const GET = async (_: Request, { params }: GETType) => {
   try {
     const { ticketId } = await params;
     ticketIdSchema.parse(ticketId);
@@ -13,4 +13,4 @@ export async function GET(_: Request, { params }: GETType) {
   } catch (error) {
     return apiError(error);
   }
-}
+};

@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-export default function Loading() {
+const Loading = () => {
   return (
     <div
       className="mx-auto max-w-7xl space-y-8 px-6 py-10"
@@ -14,4 +14,6 @@ export default function Loading() {
       </div>
     </div>
   );
-}
+};
+
+export default Loading;

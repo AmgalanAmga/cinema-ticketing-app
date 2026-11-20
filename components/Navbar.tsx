@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Clapperboard, Moon, Sun, ScanLine, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-export function Navbar() {
+export const Navbar = () => {
   const path = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   return (
@@ -55,4 +55,4 @@ export function Navbar() {
       </nav>
     </header>
   );
-}
+};

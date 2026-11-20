@@ -23,7 +23,7 @@ const local = !process.env.BLOB_READ_WRITE_TOKEN;
 if (local) console.warn("CineSeat: no Blob token; using local data/ JSON files. Local storage is for one development server only.");
 const localPath = (name: string) => path.join(process.cwd(), "data", name);
 
-async function readJSON<T>(name: string, fallback: T): Promise<Snapshot<T>> {
+const readJSON = async <T>(name: string, fallback: T): Promise<Snapshot<T>> => {
   if (local) {
     try {
       return {
@@ -58,8 +58,8 @@ async function readJSON<T>(name: string, fallback: T): Promise<Snapshot<T>> {
     if (error instanceof BlobNotFoundError) return { data: fallback, exists: false };
     throw error;
   }
-}
-async function saveJSON<T>(name: string, data: T, snapshot?: Snapshot<unknown>) {
+};
+const saveJSON = async <T>(name: string, data: T, snapshot?: Snapshot<unknown>) => {
   if (local) {
     const file = localPath(name);
     await mkdir(path.dirname(file), { recursive: true });
@@ -78,11 +78,11 @@ async function saveJSON<T>(name: string, data: T, snapshot?: Snapshot<unknown>) 
     cacheControlMaxAge: 0,
     contentType: "application/json",
   });
-}
-function retryable(error: unknown) {
+};
+const retryable = (error: unknown) => {
   return error instanceof BlobPreconditionFailedError || (error instanceof Error && /already exists/i.test(error.message));
-}
-async function updateJSON<T>(name: string, fallback: T, change: (old: T) => T) {
+};
+const updateJSON = async <T>(name: string, fallback: T, change: (old: T) => T) => {
   for (let attempt = 0; attempt < 5; attempt++) {
     const old = await readJSON(name, fallback);
     try {
@@ -93,25 +93,25 @@ async function updateJSON<T>(name: string, fallback: T, change: (old: T) => T) {
     }
   }
   throw new StorageBusyError();
-}
+};
 // Queue local writes: fs has no multi-file transaction. This is NOT a multi-server lock.
 let queue: Promise<unknown> = Promise.resolve();
-function serialized<T>(task: () => Promise<T>): Promise<T> {
+const serialized = <T>(task: () => Promise<T>): Promise<T> => {
   if (!local) return task();
   const result = queue.then(task);
   queue = result.catch(() => undefined);
   return result;
-}
+};
 const seatPath = (movieId: number, date: string, time: string) => `showtimes/${movieId}/${date}/${time}.json`;
-export async function getBookedSeats(movieId: number, date: string, time: string) {
+export const getBookedSeats = async (movieId: number, date: string, time: string) => {
   return (await readJSON<SeatFile>(seatPath(movieId, date, time), { bookedSeats: [] })).data.bookedSeats;
-}
-async function updatePhone(ticket: Ticket) {
+};
+const updatePhone = async (ticket: Ticket) => {
   await updateJSON<{ ticketIds: string[] }>(`phones/${normalizePhone(ticket.phone)}.json`, { ticketIds: [] }, (old) => ({
     ticketIds: [...new Set([...old.ticketIds, ticket.ticketId])],
   }));
-}
-export async function createBooking(data: Omit<Ticket, "ticketId" | "status" | "createdAt">) {
+};
+export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "createdAt">) => {
   return serialized(async () => {
     const name = seatPath(data.movieId, data.date, data.time);
     const ticket: Ticket = {
@@ -155,21 +155,21 @@ export async function createBooking(data: Omit<Ticket, "ticketId" | "status" | "
     await updatePhone(ticket).catch(() => console.error("CineSeat: phone index needs repair for a committed ticket."));
     return ticket;
   });
-}
-export async function getTicket(ticketId: string): Promise<Ticket | null> {
+};
+export const getTicket = async (ticketId: string): Promise<Ticket | null> => {
   const ticket = (await readJSON<Ticket | null>(`tickets/${ticketId}.json`, null)).data;
   if (!ticket) return null;
   // A prepared ticket is not valid until its seats are committed in the showtime file.
   const seats = (await readJSON<SeatFile>(seatPath(ticket.movieId, ticket.date, ticket.time), { bookedSeats: [] })).data;
   if (!seats.ticketIds?.includes(ticketId)) return null;
   return ticket;
-}
-export async function getTicketsByPhone(phone: string) {
+};
+export const getTicketsByPhone = async (phone: string) => {
   const index = await readJSON<{ ticketIds: string[] }>(`phones/${normalizePhone(phone)}.json`, { ticketIds: [] });
   const tickets = await Promise.all(index.data.ticketIds.map(getTicket));
   return tickets.filter((t): t is Ticket => t !== null).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-}
-export async function markCheckedIn(ticketId: string) {
+};
+export const markCheckedIn = async (ticketId: string) => {
   return serialized(async () => {
     const ticket = await getTicket(ticketId);
     if (!ticket) throw new Error("Ticket not found.");
@@ -180,4 +180,4 @@ export async function markCheckedIn(ticketId: string) {
     });
     return { ...ticket, status: "used" as const };
   });
-}
+};

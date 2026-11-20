@@ -45,13 +45,13 @@ type ButtonType = React.ComponentProps<"button"> &
     asChild?: boolean;
   };
 
-function Button({
+const Button = ({
   className,
   variant = "default",
   size = "default",
   asChild = false,
   ...props
-}: ButtonType) {
+}: ButtonType) => {
   const Comp = asChild ? Slot.Root : "button";
 
   return (
@@ -63,6 +63,6 @@ function Button({
       {...props}
     />
   );
-}
+};
 
 export { Button, buttonVariants };

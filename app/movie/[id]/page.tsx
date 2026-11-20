@@ -8,7 +8,7 @@ import { Trailer } from "@/components/Trailer";
 export const dynamic = "force-dynamic";
 type MoviePageType = { params: Promise<{ id: string }> };
 
-export default async function MoviePage({ params }: MoviePageType) {
+const MoviePage = async ({ params }: MoviePageType) => {
   const { id } = await params;
   const { movie: catalogMovie, hall } = await getBookableMovie(id);
   const movie = await getMovie(catalogMovie.id);
@@ -54,4 +54,6 @@ export default async function MoviePage({ params }: MoviePageType) {
       </div>
     </section>
   );
-}
+};
+
+export default MoviePage;

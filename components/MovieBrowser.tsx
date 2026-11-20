@@ -9,7 +9,7 @@ import type { HallId, Movie } from "@/lib/types";
 type Item = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
 type MovieBrowserType = { items: Item[] };
 
-export function MovieBrowser({ items }: MovieBrowserType) {
+export const MovieBrowser = ({ items }: MovieBrowserType) => {
   const [search, setSearch] = useState("");
   const [hall, setHall] = useState("all");
   const filtered = items.filter(
@@ -89,4 +89,4 @@ export function MovieBrowser({ items }: MovieBrowserType) {
       )}
     </section>
   );
-}
+};

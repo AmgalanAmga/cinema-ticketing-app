@@ -4,7 +4,7 @@ import { getMovies } from "@/lib/tmdb";
 import { isValidShowtime } from "@/lib/schedule";
 import { apiError, json } from "@/lib/api";
 export const dynamic = "force-dynamic";
-export async function GET(request: Request) {
+export const GET = async (request: Request) => {
   try {
     const query = Object.fromEntries(new URL(request.url).searchParams);
     const { movieId, date, time } = z
@@ -19,4 +19,4 @@ export async function GET(request: Request) {
   } catch (error) {
     return apiError(error);
   }
-}
+};

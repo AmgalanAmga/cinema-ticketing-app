@@ -41,7 +41,7 @@ export const HALLS = {
   }
 >;
 export const hallIds = Object.keys(HALLS) as HallId[];
-export function getHallSeats(hall: HallId): SeatInfo[] {
+export const getHallSeats = (hall: HallId): SeatInfo[] => {
   const config = HALLS[hall];
   return Array.from({ length: config.rows }, (_, row) =>
     Array.from({ length: config.columns }, (_, column) => {
@@ -56,4 +56,4 @@ export function getHallSeats(hall: HallId): SeatInfo[] {
   )
     .flat()
     .filter((seat) => !(config.removed as readonly string[]).includes(seat.id));
-}
+};

@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import type { HallId } from "@/lib/types";
 type HallBadgeType = { hall: HallId };
 
-export function HallBadge({ hall }: HallBadgeType) {
+export const HallBadge = ({ hall }: HallBadgeType) => {
   return (
     <Badge
       variant="outline"
@@ -11,4 +11,4 @@ export function HallBadge({ hall }: HallBadgeType) {
       HALL {hall}
     </Badge>
   );
-}
+};

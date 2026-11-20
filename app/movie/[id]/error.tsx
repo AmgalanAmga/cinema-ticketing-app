@@ -6,9 +6,9 @@ type ErrorType = {
   reset: () => void;
 };
 
-export default function Error({
+const Error = ({
   reset,
-}: ErrorType) {
+}: ErrorType) => {
   return (
     <MovieSectionError
       title="Movie details are temporarily unavailable."
@@ -16,4 +16,6 @@ export default function Error({
       reset={reset}
     />
   );
-}
+};
+
+export default Error;

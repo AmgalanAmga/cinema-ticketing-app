@@ -6,7 +6,7 @@ import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast, dateLabel }
 import { MovieBrowser } from "@/components/MovieBrowser";
 import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
-export default async function Home() {
+const Home = async () => {
   const movies = await getMovies();
   const hero = movies[0];
   const halls = assignHalls(movies);
@@ -77,4 +77,6 @@ export default async function Home() {
 
     </>
   );
-}
+};
+
+export default Home;

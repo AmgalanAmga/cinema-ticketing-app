@@ -14,9 +14,9 @@ type RootLayoutType = {
   children: React.ReactNode;
 };
 
-export default function RootLayout({
+const RootLayout = ({
   children,
-}: RootLayoutType) {
+}: RootLayoutType) => {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
@@ -36,4 +36,6 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 type TrailerType = { videoKey: string; title: string };
 
-export function Trailer({ videoKey, title }: TrailerType) {
+export const Trailer = ({ videoKey, title }: TrailerType) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -25,4 +25,4 @@ export function Trailer({ videoKey, title }: TrailerType) {
       </DialogContent>
     </Dialog>
   );
-}
+};

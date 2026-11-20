@@ -1,8 +1,8 @@
 import { z } from "zod";
-export function normalizePhone(value: string) {
+export const normalizePhone = (value: string) => {
   const digits = value.replace(/\D/g, "");
   return digits.length === 8 ? "976" + digits : digits;
-}
+};
 export const phoneSchema = z
   .string()
   .trim()

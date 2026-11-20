@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Html5Qrcode } from "html5-qrcode";
 import { Camera, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
-export function QrScanner() {
+export const QrScanner = () => {
   const router = useRouter();
   const scanner = useRef<Html5Qrcode | null>(null);
   const [active, setActive] = useState(false);
@@ -19,7 +19,7 @@ export function QrScanner() {
       if (current?.isScanning) void current.stop().catch(() => undefined);
     };
   }, []);
-  async function start() {
+  const start = async () => {
     setError("");
     setBusy(true);
     if (!window.isSecureContext) {
@@ -78,8 +78,8 @@ export function QrScanner() {
     } finally {
       if (mounted.current) setBusy(false);
     }
-  }
-  async function stop() {
+  };
+  const stop = async () => {
     setBusy(true);
     try {
       if (scanner.current?.isScanning) await scanner.current.stop();
@@ -89,7 +89,7 @@ export function QrScanner() {
     } finally {
       setBusy(false);
     }
-  }
+  };
   return (
     <div className="rounded-2xl border bg-card p-6">
       <div className="relative min-h-72 overflow-hidden rounded-xl bg-black">
@@ -115,4 +115,4 @@ export function QrScanner() {
       </p>
     </div>
   );
-}
+};

@@ -10,20 +10,20 @@ type MovieSectionErrorType = {
   reset: () => void;
 };
 
-export function MovieSectionError({
+export const MovieSectionError = ({
   title,
   description,
   reset,
-}: MovieSectionErrorType) {
+}: MovieSectionErrorType) => {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  function retry() {
+  const retry = () => {
     // Fetch fresh server output as well as resetting the client error boundary.
     startTransition(() => {
       router.refresh();
       reset();
     });
-  }
+  };
   return (
     <section
       role="alert"
@@ -43,4 +43,4 @@ export function MovieSectionError({
       </div>
     </section>
   );
-}
+};

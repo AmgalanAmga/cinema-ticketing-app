@@ -7,7 +7,7 @@ import { apiError, json, rateLimited, sameOrigin } from "@/lib/api";
 export const dynamic = "force-dynamic";
 type PATCHType = { params: Promise<{ ticketId: string }> };
 
-export async function PATCH(request: Request, { params }: PATCHType) {
+export const PATCH = async (request: Request, { params }: PATCHType) => {
   try {
     if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
     if (rateLimited(request, "staff", 5)) return json({ error: "Too many attempts. Wait one minute." }, 429);
@@ -32,4 +32,4 @@ export async function PATCH(request: Request, { params }: PATCHType) {
   } catch (error) {
     return apiError(error);
   }
-}
+};

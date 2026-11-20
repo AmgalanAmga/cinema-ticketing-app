@@ -25,7 +25,7 @@ type CheckoutType = {
   onSuccess: () => void;
 };
 
-export function Checkout({ open, onOpenChange, movieId, title, date, time, seats, onConflict, onSuccess }: CheckoutType) {
+export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats, onConflict, onSuccess }: CheckoutType) => {
   const router = useRouter();
   const {
     register,
@@ -36,7 +36,7 @@ export function Checkout({ open, onOpenChange, movieId, title, date, time, seats
     resolver: zodResolver(checkoutSchema),
     defaultValues: { name: "", phone: "", email: "" },
   });
-  async function submit(values: Fields) {
+  const submit = async (values: Fields) => {
     try {
       const response = await fetch("/api/bookings", {
         method: "POST",
@@ -65,7 +65,7 @@ export function Checkout({ open, onOpenChange, movieId, title, date, time, seats
       setError("root", { message });
       toast.error(message);
     }
-  }
+  };
   return (
     <Dialog
       open={open}
@@ -148,4 +148,4 @@ export function Checkout({ open, onOpenChange, movieId, title, date, time, seats
       </DialogContent>
     </Dialog>
   );
-}
+};

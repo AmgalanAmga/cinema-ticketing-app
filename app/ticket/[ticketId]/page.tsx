@@ -7,7 +7,7 @@ export const metadata = {
 };
 type TicketPageType = { params: Promise<{ ticketId: string }> };
 
-export default async function TicketPage({ params }: TicketPageType) {
+const TicketPage = async ({ params }: TicketPageType) => {
   const { ticketId } = await params;
   const ticket = await loadTicket(ticketId);
   const base = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
@@ -21,4 +21,6 @@ export default async function TicketPage({ params }: TicketPageType) {
       <TicketCard ticket={ticket} url={`${base}/ticket/${ticketId}/details`} />
     </div>
   );
-}
+};
+
+export default TicketPage;

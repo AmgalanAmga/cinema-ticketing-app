@@ -7,12 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { phoneSchema } from "@/lib/validation";
 import type { Ticket as Booking } from "@/lib/types";
-export function TicketLookup() {
+export const TicketLookup = () => {
   const [phone, setPhone] = useState("");
   const [tickets, setTickets] = useState<Booking[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  async function search(event: React.FormEvent) {
+  const search = async (event: React.FormEvent) => {
     event.preventDefault();
     setError("");
     const parsed = phoneSchema.safeParse(phone);
@@ -32,7 +32,7 @@ export function TicketLookup() {
     } finally {
       setBusy(false);
     }
-  }
+  };
   return (
     <div className="mx-auto max-w-xl px-5 py-16">
       <Ticket size={36} className="mb-6 text-accent-ink" />
@@ -89,4 +89,4 @@ export function TicketLookup() {
       </div>
     </div>
   );
-}
+};

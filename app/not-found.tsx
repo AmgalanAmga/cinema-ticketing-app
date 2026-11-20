@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-export default function NotFound() {
+const NotFound = () => {
   return (
     <div className="px-6 py-28 text-center">
       <p className="text-7xl font-black text-accent-ink">404</p>
@@ -13,4 +13,6 @@ export default function NotFound() {
       </Button>
     </div>
   );
-}
+};
+
+export default NotFound;

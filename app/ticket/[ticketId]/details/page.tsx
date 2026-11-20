@@ -10,7 +10,7 @@ export const metadata = {
 };
 type DetailsType = { params: Promise<{ ticketId: string }> };
 
-export default async function Details({ params }: DetailsType) {
+const Details = async ({ params }: DetailsType) => {
   const { ticketId } = await params;
   const ticket = await loadTicket(ticketId);
   const status = ticket.status === "used" ? "Already used" : hasSlotEnded(ticket.date, ticket.time) ? "Expired" : "Valid";
@@ -47,4 +47,6 @@ export default async function Details({ params }: DetailsType) {
       </Link>
     </div>
   );
-}
+};
+
+export default Details;
