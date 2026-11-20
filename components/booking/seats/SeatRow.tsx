@@ -22,10 +22,9 @@ export const SeatRow = ({
   return (
     <div
       role="group"
-      aria-label={`Row ${row}, ${isVipRow ? "VIP" : "standard"}`}
       className={`flex items-center justify-center gap-2 rounded-lg px-2 py-1 ${isVipRow ? "bg-amber-500/10" : ""} ${config.staggered && rowIndex % 2 ? "translate-x-3" : ""}`}
     >
-      <span className="flex w-8 flex-col items-center text-[10px] text-muted-foreground">
+      <span className="flex w-8 flex-col items-center text-xs text-muted-foreground">
         {row}
         {isVipRow && (
           <span className="font-bold text-amber-800 dark:text-amber-300">
@@ -54,7 +53,7 @@ export const SeatRow = ({
           </div>
         );
       })}
-      <span className="ml-4 w-3 text-[10px] text-muted-foreground">{row}</span>
+      <span className="ml-4 w-3 text-xs text-muted-foreground">{row}</span>
     </div>
   );
 };

@@ -49,7 +49,7 @@ export const BookingSummary = ({
       <span className="text-sm text-muted-foreground">
         {seats.length} {seats.length === 1 ? "seat" : "seats"}
       </span>
-      <strong className="text-2xl" aria-live="polite">
+      <strong className="text-2xl">
         {money(total)}
       </strong>
     </div>
@@ -60,7 +60,7 @@ export const BookingSummary = ({
     >
       Continue <ArrowRight size={16} />
     </Button>
-    <p className="text-center text-[10px] text-muted-foreground">
+    <p className="text-center text-xs text-muted-foreground">
       Seats are reserved when you confirm your booking.
     </p>
   </div>

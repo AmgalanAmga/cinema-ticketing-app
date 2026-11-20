@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
-import { hallIds } from "@/lib/halls.config";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { MovieCard } from "./MovieCard";
+import { HallFilter } from "./HallFilter";
 type Item = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
 type MovieBrowserType = { items: Item[] };
 
@@ -36,7 +36,6 @@ export const MovieBrowser = ({ items }: MovieBrowserType) => {
             size={17}
           />
           <Input
-            aria-label="Search movies"
             placeholder="Find your next movie…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -44,25 +43,7 @@ export const MovieBrowser = ({ items }: MovieBrowserType) => {
           />
         </div>
       </div>
-      <div className="mb-7 flex flex-wrap items-center gap-2 border-b pb-5">
-        <SlidersHorizontal size={16} className="mr-2 text-muted-foreground" />
-        {["all", ...hallIds].map((h) => (
-          <Button
-            key={h}
-            aria-pressed={hall === h}
-            size="sm"
-            variant={hall === h ? "default" : "outline"}
-            onClick={() => setHall(h)}
-            className={
-              hall === h
-                ? "rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
-                : "rounded-full"
-            }
-          >
-            {h === "all" ? "All halls" : `Hall ${h}`}
-          </Button>
-        ))}
-      </div>
+      <HallFilter hall={hall} onChange={setHall} />
       {filtered.length ? (
         <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
           {filtered.map((i) => (

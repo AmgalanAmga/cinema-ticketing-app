@@ -10,10 +10,8 @@ export const Seat = ({ seat, selected, taken, onClick }: SeatType) => {
       whileTap={{ scale: 0.88 }}
       disabled={taken}
       onClick={onClick}
-      aria-pressed={selected}
-      aria-label={`Row ${seat.id[0]} seat ${seat.id.slice(1)}, ${seat.type === "vip" ? "VIP" : "standard"}, ${taken ? "taken" : selected ? "selected" : "available"}`}
       className={cn(
-        "h-8 w-8 shrink-0 rounded-t-lg rounded-b border-b-[3px] text-[10px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+        "h-8 w-8 shrink-0 rounded-t-lg rounded-b border-b-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
         taken
           ? "cursor-not-allowed border-zinc-700 bg-zinc-800/50 text-zinc-600"
           : selected

@@ -21,10 +21,10 @@ export const SeatMap = ({ hall, selected, taken, onToggle }: SeatMapType) => {
           buttons[Math.max(0, Math.min(buttons.length - 1, index + delta))]?.focus();
         }}
       >
-        <div className="mx-auto w-max min-w-[400px]">
+        <div className="mx-auto w-max min-w-100">
           <div className="mx-auto mb-10 w-4/5">
-            <div className="h-8 rounded-t-[50%] border-t-2 border-primary/60 bg-gradient-to-b from-primary/10 to-transparent" />
-            <p className="text-center text-[9px] uppercase tracking-[.5em] text-muted-foreground">Screen this way</p>
+            <div className="h-8 rounded-t-full border-t-2 border-primary/60 bg-gradient-to-b from-primary/10 to-transparent" />
+            <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">Screen this way</p>
           </div>
           <div className="space-y-3">
             {Array.from({ length: config.rows }, (_, rowIndex) => (

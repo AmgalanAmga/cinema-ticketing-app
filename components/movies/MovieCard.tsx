@@ -6,8 +6,8 @@ type MovieCardType = { movie: Movie; hall: HallId; genre: string; nextSlot: stri
 
 export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {
   return (
-    <Link href={`/movie/${movie.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card pb-4 shadow-sm transition-[border-color,box-shadow] hover:border-primary/60 hover:shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <div className="relative aspect-[2/3] overflow-hidden bg-muted">
+    <Link href={`/movie/${movie.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card pb-4 shadow-sm transition hover:border-primary/60 hover:shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <div className="relative aspect-2/3 overflow-hidden bg-muted">
         {movie.poster_path ? (
           <Image
             src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
@@ -33,7 +33,7 @@ export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {
       </div>
       <p className="mx-3 mt-3 leading-snug text-base font-semibold group-hover:text-accent-ink">{movie.title}</p>
       <p className="mx-3 mb-3 mt-1 text-xs text-muted-foreground">{genre}</p>
-      <p className="mx-3 mt-auto flex border-t border-dashed pt-3 items-center gap-1.5 text-[11px] text-muted-foreground">
+      <p className="mx-3 mt-auto flex border-t border-dashed pt-3 items-center gap-1.5 text-xs text-muted-foreground">
         <Clock3 size={14} className="shrink-0 text-accent-ink" />
         {nextSlot}
       </p>

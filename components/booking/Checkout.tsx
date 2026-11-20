@@ -1,70 +1,20 @@
 "use client";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 import { Loader2, ShieldCheck } from "lucide-react";
-import { checkoutSchema } from "@/lib/validation";
 import { money } from "@/lib/pricing";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-type Fields = z.infer<typeof checkoutSchema>;
-type CheckoutType = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  movieId: number;
-  title: string;
-  date: string;
-  time: string;
-  seats: SeatInfo[];
-  onConflict: () => void;
-  onSuccess: () => void;
-};
-
+import { useCheckout, type CheckoutType } from "./useCheckout";
+import { CheckoutFields } from "./CheckoutFields";
 export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats, onConflict, onSuccess }: CheckoutType) => {
-  const router = useRouter();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    setError,
-  } = useForm<Fields>({
-    resolver: zodResolver(checkoutSchema),
-    defaultValues: { name: "", phone: "" },
+  const { register, handleSubmit, errors, isSubmitting, submit } = useCheckout({
+    movieId,
+    date,
+    time,
+    seats,
+    onConflict,
+    onSuccess,
+    onOpenChange,
   });
-  const submit = async (values: Fields) => {
-    try {
-      const response = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          movieId,
-          date,
-          time,
-          seats: seats.map((s) => s.id),
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        if (response.status === 409) {
-          onConflict();
-          onOpenChange(false);
-        }
-        throw new Error(data.error || "Could not create your booking.");
-      }
-      onSuccess();
-      toast.success("Your movie night is booked!");
-      router.push(`/ticket/${data.ticketId}`);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Connection lost. Please try again.";
-      setError("root", { message });
-      toast.error(message);
-    }
-  };
   return (
     <Dialog
       open={open}
@@ -72,7 +22,7 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
         if (!isSubmitting) onOpenChange(value);
       }}
     >
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-9/10 overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-2xl">You’re almost there.</DialogTitle>
           <DialogDescription>Add your details to reserve these seats. No payment is collected in this learning app.</DialogDescription>
@@ -88,46 +38,7 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
           </div>
         </div>
         <form onSubmit={handleSubmit(submit)} className="space-y-4">
-          {(
-            [
-              {
-                key: "name",
-                label: "Full name",
-                placeholder: "Your full name",
-                type: "text",
-                complete: "name",
-              },
-              {
-                key: "phone",
-                label: "Phone number",
-                placeholder: "99112233",
-                type: "tel",
-                complete: "tel-national",
-              },
-            ] as const
-          ).map((field) => (
-            <div key={field.key} className="space-y-2">
-              <Label htmlFor={field.key}>
-                {field.label}
-                <span className="text-accent-ink"> *</span>
-              </Label>
-              <Input
-                id={field.key}
-                {...register(field.key)}
-                type={field.type}
-                inputMode={field.key === "phone" ? "numeric" : undefined}
-                pattern={field.key === "phone" ? "[0-9]{8}" : undefined}
-                autoComplete={field.complete}
-                placeholder={field.placeholder}
-                aria-invalid={!!errors[field.key]}
-                aria-describedby={`${field.key}-help`}
-                className="h-11"
-              />
-              <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-accent-ink" : "text-muted-foreground"}`}>
-                {errors[field.key]?.message || (field.key === "phone" ? "Enter your 8-digit phone number." : "")}
-              </p>
-            </div>
-          ))}
+          <CheckoutFields register={register} errors={errors} />
           {errors.root && (
             <p role="alert" className="text-sm text-accent-ink">
               {errors.root.message}
@@ -137,7 +48,7 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
             {isSubmitting ? <Loader2 className="animate-spin" /> : <ShieldCheck />}
             {isSubmitting ? "Reserving your seats…" : `Confirm booking · ${money(seats.reduce((sum, s) => sum + s.price, 0))}`}
           </Button>
-          <p className="text-center text-[10px] text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>
+          <p className="text-center text-xs text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>
         </form>
       </DialogContent>
     </Dialog>

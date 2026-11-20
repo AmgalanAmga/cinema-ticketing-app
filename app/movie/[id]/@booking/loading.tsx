@@ -4,7 +4,6 @@ const Loading = () => {
   return (
     <section
       role="status"
-      aria-label="Loading booking"
       className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8"
     >
       <span className="sr-only">Loading booking…</span>
