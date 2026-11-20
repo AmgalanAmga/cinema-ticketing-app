@@ -8,32 +8,29 @@ export function Navbar() {
   const path = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl">
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
         aria-label="Main navigation"
       >
         <Link
           href="/"
           className="flex items-center gap-2 text-2xl font-black tracking-tight"
         >
-          <span className="rounded-lg bg-red-600 p-2 text-white">
+          <span className="rounded-lg bg-primary p-2 text-primary-foreground">
             <Clapperboard size={22} />
           </span>
-          Cine<span className="text-red-500">Seat</span>
-          <span className="ml-3 hidden text-[10px] font-medium uppercase tracking-[.22em] text-muted-foreground lg:block">
-            Make it a movie night
-          </span>
+          <span>Cine<span className="text-accent-ink">Seat</span></span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-4">
           <Link
             href="/"
-            className={`hidden text-sm sm:block ${path === "/" ? "text-red-500" : "text-muted-foreground"}`}
+            className={`hidden text-sm sm:block ${path === "/" ? "text-accent-ink" : "text-muted-foreground"}`}
           >
             Now showing
           </Link>
           <Button variant="ghost" asChild>
-            <Link href="/tickets">
+            <Link href="/tickets" aria-label="My tickets" aria-current={path === "/tickets" ? "page" : undefined} className={path === "/tickets" ? "bg-accent text-accent-ink" : undefined}>
               <Ticket size={17} />
               <span className="hidden sm:inline">My tickets</span>
             </Link>

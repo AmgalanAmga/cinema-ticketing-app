@@ -5,7 +5,7 @@ type ErrorPageType = { error: Error; reset: () => void };
 export default function ErrorPage({ reset }: ErrorPageType) {
   return (
     <div className="mx-auto max-w-lg px-6 py-24 text-center">
-      <p className="text-xs uppercase tracking-widest text-red-500">A brief intermission</p>
+      <p className="text-xs uppercase tracking-widest text-accent-ink">A brief intermission</p>
       <h1 className="mt-4 text-3xl font-bold">Something interrupted the show.</h1>
       <p className="my-6 text-sm leading-6 text-muted-foreground">
         We couldn’t load this page. Check your connection and try again. If this continues, check the server’s TMDB and Blob configuration.

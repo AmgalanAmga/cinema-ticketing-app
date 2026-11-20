@@ -102,11 +102,11 @@ export function QrScanner() {
         )}
       </div>
       {error && (
-        <p role="alert" className="mt-4 text-sm text-red-500">
+        <p role="alert" className="mt-4 text-sm text-accent-ink">
           {error}
         </p>
       )}
-      <Button onClick={active ? stop : start} disabled={busy} className="mt-5 h-12 w-full bg-red-600 text-white hover:bg-red-700">
+      <Button onClick={active ? stop : start} disabled={busy} className="mt-5 h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90">
         <Camera size={17} />
         {busy ? "Starting camera…" : active ? "Stop camera" : "Enable camera"}
       </Button>

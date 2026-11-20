@@ -117,7 +117,7 @@ export function Checkout({ open, onOpenChange, movieId, title, date, time, seats
             <div key={field.key} className="space-y-2">
               <Label htmlFor={field.key}>
                 {field.label}
-                {field.key !== "email" && <span className="text-red-500"> *</span>}
+                {field.key !== "email" && <span className="text-accent-ink"> *</span>}
               </Label>
               <Input
                 id={field.key}
@@ -129,17 +129,17 @@ export function Checkout({ open, onOpenChange, movieId, title, date, time, seats
                 aria-describedby={`${field.key}-help`}
                 className="h-11"
               />
-              <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-red-500" : "text-muted-foreground"}`}>
+              <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-accent-ink" : "text-muted-foreground"}`}>
                 {errors[field.key]?.message || (field.key === "phone" ? "8 Mongolian digits, or include your country code." : "")}
               </p>
             </div>
           ))}
           {errors.root && (
-            <p role="alert" className="text-sm text-red-500">
+            <p role="alert" className="text-sm text-accent-ink">
               {errors.root.message}
             </p>
           )}
-          <Button disabled={isSubmitting || seats.length === 0} className="h-12 w-full bg-red-600 text-white hover:bg-red-700">
+          <Button disabled={isSubmitting || seats.length === 0} className="h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90">
             {isSubmitting ? <Loader2 className="animate-spin" /> : <ShieldCheck />}
             {isSubmitting ? "Reserving your seats…" : `Confirm booking · ${money(seats.reduce((sum, s) => sum + s.price, 0))}`}
           </Button>

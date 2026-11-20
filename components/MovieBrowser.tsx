@@ -14,7 +14,7 @@ export function MovieBrowser({ items }: MovieBrowserType) {
   const [hall, setHall] = useState("all");
   const filtered = items.filter(
     (i) =>
-      i.movie.title.toLowerCase().includes(search.toLowerCase()) &&
+      i.movie.title.toLowerCase().includes(search.trim().toLowerCase()) &&
       (hall === "all" || i.hall === hall),
   );
   return (
@@ -24,13 +24,10 @@ export function MovieBrowser({ items }: MovieBrowserType) {
     >
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.25em] text-red-500">
-            Your next great escape
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-4xl font-medium tracking-tight">
             Now showing
             <span className="ml-3 align-middle text-sm font-normal text-muted-foreground">
-              {items.length} movies
+              {filtered.length} {filtered.length === 1 ? "movie" : "movies"}
             </span>
           </h2>
         </div>
@@ -48,17 +45,18 @@ export function MovieBrowser({ items }: MovieBrowserType) {
           />
         </div>
       </div>
-      <div className="mb-8 flex items-center gap-2">
+      <div className="mb-7 flex flex-wrap items-center gap-2 border-b pb-5">
         <SlidersHorizontal size={16} className="mr-2 text-muted-foreground" />
         {["all", ...hallIds].map((h) => (
           <Button
             key={h}
+            aria-pressed={hall === h}
             size="sm"
             variant={hall === h ? "default" : "outline"}
             onClick={() => setHall(h)}
             className={
               hall === h
-                ? "rounded-full bg-red-600 text-white hover:bg-red-700"
+                ? "rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
                 : "rounded-full"
             }
           >

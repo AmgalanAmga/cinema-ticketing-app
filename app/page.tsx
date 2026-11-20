@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play, Star, Sparkles, Armchair } from "lucide-react";
+import { ArrowRight, CalendarDays, Star, Armchair } from "lucide-react";
 import { getMovies, GENRES } from "@/lib/tmdb";
 import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast, dateLabel } from "@/lib/schedule";
 import { MovieBrowser } from "@/components/MovieBrowser";
@@ -27,7 +27,7 @@ export default async function Home() {
   return (
     <>
       {hero && (
-        <section className="relative isolate min-h-[560px] overflow-hidden bg-zinc-950 text-white md:min-h-[640px]">
+        <section className="relative isolate mx-auto mt-3 max-w-7xl overflow-hidden bg-[#191616] text-white sm:mt-6 sm:w-[calc(100%-3rem)] sm:rounded-3xl">
           {hero.backdrop_path && (
             <Image
               src={`https://image.tmdb.org/t/p/original${hero.backdrop_path}`}
@@ -35,19 +35,19 @@ export default async function Home() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-top opacity-65"
+              className="object-cover object-top opacity-90"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/50 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
-          <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 sm:px-8 md:pt-28">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.2em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-              The spotlight · Now in cinemas
+          <div className="absolute inset-0 bg-linear-to-r from-[#101010] via-[#191616]/70 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#101010]/95 via-transparent to-transparent" />
+          <div className="relative flex min-h-[26rem] justify-end max-w-3xl flex-col items-start px-6 py-12 sm:px-12 md:min-h-[31rem] md:py-16 lg:px-16">
+            <p className="mb-6 inline-flex items-center gap-2 text-stone-100 text-[10px] font-semibold uppercase tracking-[.2em]">
+              <span className="h-0.5 w-8 bg-[#a53434]" />
+              Featured screening
             </p>
-            <h1 className="max-w-2xl text-5xl font-black leading-[1.05] tracking-tighter sm:text-7xl">{hero.title}</h1>
+            <h1 className="max-w-2xl text-5xl font-black leading-[0.98] tracking-[-.055em] sm:text-7xl">{hero.title}</h1>
             <div className="mt-5 flex items-center gap-3 text-sm text-zinc-300">
-              <Star size={15} className="fill-amber-400 text-amber-400" />
+              <Star size={15} className="fill-current text-stone-200" />
               <span className="font-semibold text-white">{hero.vote_average.toFixed(1)}</span>
               <span className="text-zinc-600">|</span>
               <span>
@@ -58,42 +58,23 @@ export default async function Home() {
               </span>
             </div>
             <p className="mt-5 line-clamp-3 max-w-lg text-sm leading-7 text-zinc-300">{hero.overview}</p>
-            <div className="mt-8 flex gap-3">
-              <Button asChild size="lg" className="h-12 bg-red-600 px-7 text-white hover:bg-red-700">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-12 bg-[#852828] px-6 text-white hover:bg-[#6d2020]">
                 <Link href={`/movie/${hero.id}`}>
                   <Armchair size={18} /> Get tickets <ArrowRight size={16} />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-12 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
-                <Link href={`/movie/${hero.id}`}>
-                  <Play size={16} /> Explore movie
+                <Link href="#now-showing">
+                  <CalendarDays size={16} /> Browse lineup
                 </Link>
               </Button>
             </div>
-            <div className="mt-10 flex items-center gap-2 text-xs text-zinc-400">
-              <Sparkles size={14} className="text-amber-400" />
-              Big stories deserve a bigger screen.
-            </div>
-          </div>
-          <div className="absolute bottom-6 right-8 hidden items-center gap-3 text-[10px] uppercase tracking-widest text-white/50 md:flex">
-            <span className="h-px w-10 bg-red-500" />
-            Your seat. Your story.
           </div>
         </section>
       )}
       <MovieBrowser items={items} />
-      <section className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-amber-500/15 bg-amber-500/5 p-8">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-500">A little extra comfort</p>
-            <h2 className="text-2xl font-semibold">Make your night golden.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Discover VIP seats in every hall. The best seat is the one you choose.</p>
-          </div>
-          <span className="text-3xl font-bold text-amber-500">
-            $14 <span className="text-xs font-normal text-muted-foreground">/ VIP seat</span>
-          </span>
-        </div>
-      </section>
+
     </>
   );
 }

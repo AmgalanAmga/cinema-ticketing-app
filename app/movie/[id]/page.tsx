@@ -33,7 +33,7 @@ export default async function MoviePage({ params }: MoviePageType) {
             <HallBadge hall={hall} />
             <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl">{movie.title}</h1>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-zinc-300">
-              <Star size={14} className="fill-amber-400 text-amber-400" />
+              <Star size={14} className="fill-current text-stone-200" />
               {movie.vote_average.toFixed(1)}
               <span className="text-zinc-600">|</span>
               <Clock3 size={14} />

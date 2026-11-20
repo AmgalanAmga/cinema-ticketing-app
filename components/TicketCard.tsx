@@ -52,7 +52,7 @@ export function TicketCard({ ticket, url }: TicketCardType) {
   return (
     <div className="mx-auto max-w-md">
       <div ref={card} className="overflow-hidden rounded-3xl bg-zinc-900 text-white shadow-2xl">
-        <div className="flex items-center justify-between bg-red-600 px-7 py-5">
+        <div className="flex items-center justify-between bg-[#642424] px-7 py-5">
           <div className="flex items-center gap-2 font-bold">
             <Clapperboard size={21} />
             CineSeat
@@ -71,7 +71,7 @@ export function TicketCard({ ticket, url }: TicketCardType) {
               />
             )}
             <div>
-              <p className="text-[9px] uppercase tracking-[.2em] text-red-400">Your next great escape</p>
+              <p className="text-[9px] uppercase tracking-[.2em] text-stone-300">Your next great escape</p>
               <h2 className="mt-2 text-2xl font-bold leading-tight">{ticket.movieTitle}</h2>
               <p className="mt-3 text-xs text-zinc-400">
                 Hall {ticket.hall} · {ticket.seats.length} guests
@@ -107,7 +107,7 @@ export function TicketCard({ ticket, url }: TicketCardType) {
         </div>
       </div>
       <div className="mt-6 flex gap-3">
-        <Button onClick={download} disabled={saving} className="h-12 flex-1 bg-red-600 text-white hover:bg-red-700">
+        <Button onClick={download} disabled={saving} className="h-12 flex-1 bg-primary text-primary-foreground hover:bg-primary/90">
           {saving ? <Loader2 className="animate-spin" /> : <Download size={16} />}
           Download ticket
         </Button>

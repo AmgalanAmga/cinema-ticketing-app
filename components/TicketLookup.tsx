@@ -35,11 +35,10 @@ export function TicketLookup() {
   }
   return (
     <div className="mx-auto max-w-xl px-5 py-16">
-      <Ticket size={36} className="mb-6 text-red-500" />
-      <p className="text-[10px] uppercase tracking-[.2em] text-red-500">Your stories, saved</p>
+      <Ticket size={36} className="mb-6 text-accent-ink" />
       <h1 className="mt-2 text-4xl font-bold tracking-tight">My tickets</h1>
       <p className="mb-8 mt-3 text-sm leading-6 text-muted-foreground">
-        Your next movie night is just a phone number away. Use the number you entered at checkout.
+        Find your bookings with the phone number you used at checkout.
       </p>
       <form onSubmit={search} className="space-y-3 rounded-2xl border bg-card p-6">
         <Label htmlFor="lookup-phone">Phone number</Label>
@@ -54,12 +53,12 @@ export function TicketLookup() {
           required
         />
         <p className="text-xs text-muted-foreground">Include your country code, or enter 8 Mongolian digits.</p>
-        <Button disabled={busy} className="h-11 w-full bg-red-600 text-white hover:bg-red-700">
+        <Button disabled={busy} className="h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90">
           <Search size={16} />
           {busy ? "Finding your tickets…" : "Find my tickets"}
         </Button>
         {error && (
-          <p role="alert" className="text-sm text-red-500">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         )}
@@ -75,14 +74,14 @@ export function TicketLookup() {
           <Link
             key={t.ticketId}
             href={`/ticket/${t.ticketId}`}
-            className="flex items-center justify-between gap-4 rounded-xl border bg-card p-5 transition hover:border-red-500/50"
+            className="flex items-center justify-between gap-4 rounded-xl border bg-card p-5 transition hover:border-primary/50"
           >
             <div>
               <h2 className="font-semibold">{t.movieTitle}</h2>
               <p className="mt-2 text-xs text-muted-foreground">
                 {t.date} · {t.time} – {t.endTime} · Hall {t.hall}
               </p>
-              <p className="mt-2 text-xs text-red-500">Seats {t.seats.map((s) => s.id).join(", ")}</p>
+              <p className="mt-2 text-xs text-accent-ink">Seats {t.seats.map((s) => s.id).join(", ")}</p>
             </div>
             <ArrowRight size={18} />
           </Link>

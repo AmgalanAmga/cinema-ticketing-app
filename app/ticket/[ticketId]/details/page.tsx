@@ -19,11 +19,11 @@ export default async function Details({ params }: DetailsType) {
     <div className="mx-auto max-w-lg px-5 py-14">
       <div className="rounded-2xl border bg-card p-7 shadow-xl">
         <div
-          className={`mb-7 flex items-center gap-2 rounded-xl p-4 text-sm font-semibold ${status === "Valid" ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"}`}
+          className={`mb-7 flex items-center gap-2 rounded-xl p-4 text-sm font-semibold ${status === "Valid" ? "bg-emerald-500/10 text-emerald-500" : "bg-muted text-foreground"}`}
         >
           {status === "Valid" ? <CircleCheck size={20} /> : <Clock3 size={20} />} {status} ticket
         </div>
-        <TicketIcon className="mb-3 text-red-500" />
+        <TicketIcon className="mb-3 text-accent-ink" />
         <h1 className="text-3xl font-bold">{ticket.movieTitle}</h1>
         <dl className="mt-6 space-y-4 text-sm">
           {[
@@ -42,7 +42,7 @@ export default async function Details({ params }: DetailsType) {
         </dl>
         <CheckIn ticketId={ticketId} disabled={status !== "Valid"} />
       </div>
-      <Link href={`/ticket/${ticketId}`} className="mt-6 block text-center text-sm text-red-500">
+      <Link href={`/ticket/${ticketId}`} className="mt-6 block text-center text-sm text-accent-ink">
         View downloadable ticket
       </Link>
     </div>

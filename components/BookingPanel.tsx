@@ -61,7 +61,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
   const summary = (
     <div className="space-y-5">
       <div className="flex items-center gap-2 text-sm font-semibold">
-        <Armchair size={18} className="text-red-500" />
+        <Armchair size={18} className="text-accent-ink" />
         Your selection
       </div>
       <p className="text-sm text-muted-foreground">
@@ -72,7 +72,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
           seats.map((s) => (
             <span
               key={s.id}
-              className={`rounded-lg border px-3 py-2 text-xs ${s.type === "vip" ? "border-amber-500/30 text-amber-500" : "border-red-500/30 text-red-500"}`}
+              className={`rounded-lg border px-3 py-2 text-xs ${s.type === "vip" ? "border-foreground/40 text-foreground" : "border-primary/30 text-accent-ink"}`}
             >
               {s.id} · {money(s.price)}
             </span>
@@ -89,7 +89,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
           {money(total)}
         </strong>
       </div>
-      <Button className="h-12 w-full bg-red-600 text-white hover:bg-red-700" disabled={!ready || seats.length === 0} onClick={() => setCheckout(true)}>
+      <Button className="h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90" disabled={!ready || seats.length === 0} onClick={() => setCheckout(true)}>
         Continue <ArrowRight size={16} />
       </Button>
       <p className="text-center text-[10px] text-muted-foreground">Seats are reserved when you confirm your booking.</p>
@@ -98,7 +98,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
   return (
     <section id="booking" className="scroll-mt-24">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/10 text-xs font-semibold text-red-500">01</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">01</span>
         <h2 className="text-xl font-semibold">Pick your moment</h2>
         <span className="ml-auto text-xs text-muted-foreground">{timezone}</span>
       </div>
@@ -116,7 +116,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
           <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500/10 text-xs font-semibold text-red-500">02</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">02</span>
             <h2 className="text-xl font-semibold">Find your favorite seat</h2>
             <span className="ml-auto text-xs text-muted-foreground">Hall {hall}</span>
           </div>
@@ -130,7 +130,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
             <div className="flex min-h-72 animate-pulse items-center justify-center rounded-2xl bg-muted text-sm">Finding the best seats…</div>
           ) : availability.isError || started ? (
             <div className="rounded-2xl border p-10 text-center">
-              <p role="alert" className="text-sm text-red-500">
+              <p role="alert" className="text-sm text-accent-ink">
                 {started ? "This screening has started. Choose another time." : availability.error?.message}
               </p>
               <Button variant="outline" className="mt-4" onClick={() => availability.refetch()}>
@@ -153,7 +153,7 @@ export function BookingPanel({ movieId, title, hall, days, schedule, timezone }:
         </div>
         <Sheet>
           <SheetTrigger asChild>
-            <Button className="bg-red-600 text-white hover:bg-red-700">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
               Review seats <ArrowRight size={16} />
             </Button>
           </SheetTrigger>

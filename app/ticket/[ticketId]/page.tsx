@@ -14,7 +14,7 @@ export default async function TicketPage({ params }: TicketPageType) {
   return (
     <div className="px-5 py-12">
       <div className="mb-8 text-center">
-        <p className="text-[10px] uppercase tracking-[.2em] text-red-500">The big screen is calling</p>
+        <p className="text-[10px] uppercase tracking-[.2em] text-accent-ink">The big screen is calling</p>
         <h1 className="mt-3 text-3xl font-bold">Your movie night, confirmed.</h1>
         <p className="mt-3 text-sm text-muted-foreground">Save your ticket and we’ll see you at the cinema.</p>
       </div>

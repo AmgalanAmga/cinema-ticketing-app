@@ -23,7 +23,7 @@ export function SeatMap({ hall, selected, taken, onToggle }: SeatMapType) {
       >
         <div className="mx-auto w-max min-w-[400px]">
           <div className="mx-auto mb-10 w-4/5">
-            <div className="h-8 rounded-t-[50%] border-t-2 border-red-400/60 bg-gradient-to-b from-red-500/10 to-transparent" />
+            <div className="h-8 rounded-t-[50%] border-t-2 border-primary/60 bg-gradient-to-b from-primary/10 to-transparent" />
             <p className="text-center text-[9px] uppercase tracking-[.5em] text-muted-foreground">Screen this way</p>
           </div>
           <div className="space-y-3">
@@ -55,9 +55,9 @@ export function SeatMap({ hall, selected, taken, onToggle }: SeatMapType) {
       <div className="mt-5 flex flex-wrap justify-center gap-5 text-[11px] text-muted-foreground">
         {[
           ["Available", "bg-zinc-500/30"],
-          ["Selected", "bg-red-600"],
+          ["Selected", "bg-primary"],
           ["Taken", "bg-zinc-800"],
-          ["VIP · $14", "bg-amber-500/60"],
+          ["VIP · $14", "bg-foreground/15 ring-1 ring-inset ring-foreground/50"],
         ].map(([label, color]) => (
           <span key={label} className="flex items-center gap-2">
             <span className={`h-3 w-3 rounded ${color}`} />

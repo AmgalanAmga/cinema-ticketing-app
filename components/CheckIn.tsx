@@ -44,7 +44,7 @@ export function CheckIn({ ticketId, disabled }: CheckInType) {
         disabled={disabled || busy}
         maxLength={100}
       />
-      <Button disabled={disabled || busy || !pin} className="h-11 w-full bg-red-600 text-white hover:bg-red-700">
+      <Button disabled={disabled || busy || !pin} className="h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90">
         {busy ? "Checking in…" : "Mark as checked-in"}
       </Button>
       <p className="text-xs text-muted-foreground">For cinema staff only. Check-in admits all seats on this ticket.</p>
