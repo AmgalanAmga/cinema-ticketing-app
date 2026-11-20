@@ -27,18 +27,7 @@ export const HALLS = {
     staggered: true,
     description: "An intimate escape",
   },
-} satisfies Record<
-  string,
-  {
-    rows: number;
-    columns: number;
-    aislesAfter: number[];
-    removed: string[];
-    vipRows: string[];
-    staggered: boolean;
-    description: string;
-  }
->;
+} satisfies Record<string, Hall>;
 export const hallIds = Object.keys(HALLS) as HallId[];
 export const getHallSeats = (hall: HallId): SeatInfo[] => {
   const config = HALLS[hall];

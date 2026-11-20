@@ -19,7 +19,7 @@ export const Seat = ({ seat, selected, taken, onClick }: SeatType) => {
           : selected
             ? "border-primary/70 bg-primary text-primary-foreground shadow-md shadow-primary/20"
             : seat.type === "vip"
-              ? "border-foreground/50 bg-foreground/15 text-foreground ring-1 ring-inset ring-foreground/35 hover:bg-foreground/25"
+              ? "border-amber-600/70 bg-amber-500/20 text-amber-950 ring-1 ring-inset ring-amber-600/70 hover:bg-amber-500/35 dark:text-amber-200"
               : "border-zinc-500/40 bg-zinc-500/20 text-foreground hover:bg-zinc-500/40",
       )}
     >

@@ -1,4 +1,4 @@
-import { BookingPanel } from "@/components/BookingPanel";
+import { BookingPanel } from "@/components/booking/BookingPanel";
 import { getBookableMovie } from "@/lib/movie-page";
 import { watchDays, getShowtimesForMovie, isSlotInPast, TIMEZONE } from "@/lib/schedule";
 

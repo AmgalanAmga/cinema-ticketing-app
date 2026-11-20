@@ -4,6 +4,13 @@ import { useRouter } from "next/navigation";
 import { Html5Qrcode } from "html5-qrcode";
 import { Camera, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { isTicketId } from "@/lib/ticket-id";
+
+const isTicketDetailsPath = (pathname: string) => {
+  const parts = pathname.split("/");
+  return parts.length === 4 && parts[1] === "ticket" && isTicketId(parts[2]) && parts[3] === "details";
+};
+
 export const QrScanner = () => {
   const router = useRouter();
   const scanner = useRef<Html5Qrcode | null>(null);
@@ -45,7 +52,7 @@ export const QrScanner = () => {
               ![configured.origin, window.location.origin].includes(url.origin) ||
               url.username ||
               url.password ||
-              !/^\/ticket\/[A-Za-z0-9_-]{1,128}\/details$/.test(url.pathname) ||
+              !isTicketDetailsPath(url.pathname) ||
               url.search ||
               url.hash
             )
@@ -67,14 +74,15 @@ export const QrScanner = () => {
       }
       setActive(true);
     } catch (error) {
-      const text = String(error);
-      setError(
-        /permission|notallowed|denied/i.test(text)
-          ? "Camera permission denied. Allow camera access in your browser settings and try again."
-          : error instanceof Error
-            ? error.message
-            : "Unable to start the camera. Check permissions and try again.",
-      );
+      const message = String(error).toLowerCase();
+      const permissionDenied = ["permission", "notallowed", "denied"].some((word) => message.includes(word));
+      if (permissionDenied) {
+        setError("Camera permission denied. Allow camera access in your browser settings and try again.");
+      } else if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError("Unable to start the camera. Check permissions and try again.");
+      }
     } finally {
       if (mounted.current) setBusy(false);
     }

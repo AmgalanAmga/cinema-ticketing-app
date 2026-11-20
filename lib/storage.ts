@@ -1,4 +1,5 @@
 import "server-only";
+import { isTicketId } from "./ticket-id";
 import { put, head, del, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 import { mkdir, readFile, writeFile, rename, unlink } from "node:fs/promises";
 import path from "node:path";
@@ -78,7 +79,7 @@ const saveJSON = async <T>(name: string, data: T, snapshot?: Snapshot<unknown>) 
   });
 };
 const retryable = (error: unknown) => {
-  return error instanceof BlobPreconditionFailedError || (error instanceof Error && /already exists/i.test(error.message));
+  return error instanceof BlobPreconditionFailedError || (error instanceof Error && error.message.toLowerCase().includes("already exists"));
 };
 const updateJSON = async <T>(name: string, fallback: T, change: (old: T) => T) => {
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -157,7 +158,7 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
   });
 };
 export const getTicket = async (ticketId: string): Promise<Ticket | null> => {
-  if (!/^[A-Za-z0-9_-]{1,128}$/.test(ticketId)) return null;
+  if (!isTicketId(ticketId)) return null;
   const ticket = (await readJSON<Ticket | null>(`tickets/${ticketId}.json`, null)).data;
   if (!ticket) return null;
   // A prepared ticket is not valid until its seats are committed in the showtime file.

@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { dateLabel } from "@/lib/schedule";
 export type Slot = { time: string; endTime: string; started: boolean };
+
 type ShowtimePickerType = {
   days: string[];
   date: string;
@@ -11,14 +12,7 @@ type ShowtimePickerType = {
   onTime: (t: string) => void;
 };
 
-export const ShowtimePicker = ({
-  days,
-  date,
-  time,
-  slots,
-  onDate,
-  onTime,
-}: ShowtimePickerType) => {
+export const ShowtimePicker = ({ days, date, time, slots, onDate, onTime }: ShowtimePickerType) => {
   return (
     <div>
       <div className="mb-5 flex gap-2 overflow-x-auto pb-2" aria-label="Watch date">

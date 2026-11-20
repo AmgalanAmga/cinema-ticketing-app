@@ -23,7 +23,9 @@ export const PATCH = async (request: Request, { params }: PATCHType) => {
     try {
       await markCheckedIn(ticketId);
     } catch (error) {
-      if (error instanceof Error && /already|expired/.test(error.message)) return json({ error: error.message }, 409);
+      if (error instanceof Error && (error.message.includes("already") || error.message.includes("expired"))) {
+        return json({ error: error.message }, 409);
+      }
       throw error;
     }
     return json({ status: "used" });

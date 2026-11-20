@@ -1,5 +1,5 @@
 "use client";
-import { MovieSectionError } from "@/components/MovieSectionError";
+import { MovieSectionError } from "@/components/movies/MovieSectionError";
 
 type ErrorType = { error: Error & { digest?: string }; reset: () => void };
 

@@ -8,7 +8,8 @@ import { getHallSeats } from "@/lib/halls.config";
 import { isSlotInPast } from "@/lib/schedule";
 import { money } from "@/lib/pricing";
 import { ShowtimePicker, type Slot } from "./ShowtimePicker";
-import { SeatMap } from "./SeatMap";
+import { SeatMap } from "./seats/SeatMap";
+import { BookingSummary } from "./BookingSummary";
 import { Checkout } from "./Checkout";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -58,41 +59,7 @@ export const BookingPanel = ({ movieId, title, hall, days, schedule, timezone }:
     toggle(id);
   };
   const summary = (
-    <div className="space-y-5">
-      <div className="flex items-center gap-2 text-sm font-semibold">
-        <Armchair size={18} className="text-accent-ink" />
-        Your selection
-      </div>
-      <p className="text-sm text-muted-foreground">
-        {date} · {time || "Choose a showtime"} · Hall {hall}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {seats.length ? (
-          seats.map((s) => (
-            <span
-              key={s.id}
-              className={`rounded-lg border px-3 py-2 text-xs ${s.type === "vip" ? "border-foreground/40 text-foreground" : "border-primary/30 text-accent-ink"}`}
-            >
-              {s.id} · {money(s.price)}
-            </span>
-          ))
-        ) : (
-          <p className="text-sm text-muted-foreground">Your perfect seats are waiting.</p>
-        )}
-      </div>
-      <div className="flex items-center justify-between border-t pt-4">
-        <span className="text-sm text-muted-foreground">
-          {seats.length} {seats.length === 1 ? "seat" : "seats"}
-        </span>
-        <strong className="text-2xl" aria-live="polite">
-          {money(total)}
-        </strong>
-      </div>
-      <Button className="h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90" disabled={!ready || seats.length === 0} onClick={() => setCheckout(true)}>
-        Continue <ArrowRight size={16} />
-      </Button>
-      <p className="text-center text-[10px] text-muted-foreground">Seats are reserved when you confirm your booking.</p>
-    </div>
+    <BookingSummary date={date} time={time} hall={hall} seats={seats} total={total} ready={ready} onContinue={() => setCheckout(true)} />
   );
   return (
     <section id="booking" className="scroll-mt-24">

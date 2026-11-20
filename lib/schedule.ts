@@ -12,7 +12,10 @@ export const localDate = (now = new Date(), timezone = TIMEZONE) => {
 export const addDays = (date: string, count: number) => {
   return new Date(Date.parse(date + "T12:00:00Z") + count * 86400000).toISOString().slice(0, 10);
 };
-export const watchDays = (now = new Date()) => Array.from({ length: 7 }, (_, i) => addDays(localDate(now), i));
+export const watchDays = (now = new Date()) => {
+  const today = localDate(now);
+  return Array.from({ length: 7 }, (_, day) => addDays(today, day));
+};
 // Convert a cinema wall-clock time to an instant. Recalculate the zone offset for DST zones.
 export const slotInstant = (date: string, time: string, timezone = TIMEZONE) => {
   const target = Date.parse(`${date}T${time}:00Z`);
@@ -35,7 +38,12 @@ export const slotInstant = (date: string, time: string, timezone = TIMEZONE) => 
   return result;
 };
 export const assignHalls = (movies: Movie[]) => {
-  return Object.fromEntries([...movies].sort((a, b) => a.id - b.id).map((m, i) => [m.id, hallIds[i % hallIds.length]])) as Record<number, HallId>;
+  const sortedMovies = [...movies].sort((a, b) => a.id - b.id);
+  const assignments: Record<number, HallId> = {};
+  sortedMovies.forEach((movie, index) => {
+    assignments[movie.id] = hallIds[index % hallIds.length];
+  });
+  return assignments;
 };
 export const slotTimes = () =>
   Array.from({ length: SLOT_CONFIG.count }, (_, s) => `${String((SLOT_CONFIG.startHour + s * SLOT_CONFIG.lengthHours) % 24).padStart(2, "0")}:00`);

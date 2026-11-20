@@ -10,8 +10,8 @@ export const GET = async (request: Request) => {
     const { movieId, date, time } = z
       .object({
         movieId: z.coerce.number().int().positive(),
-        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-        time: z.string().regex(/^\d{2}:\d{2}$/),
+        date: z.iso.date(),
+        time: z.iso.time({ precision: -1 }),
       })
       .parse(query);
     if (!isValidShowtime(movieId, date, time, await getMovies())) return json({ error: "This screening is unavailable or has already started." }, 400);

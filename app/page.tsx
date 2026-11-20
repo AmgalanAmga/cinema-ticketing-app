@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Star, Armchair } from "lucide-react";
 import { getMovies, GENRES } from "@/lib/tmdb";
 import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast, dateLabel } from "@/lib/schedule";
-import { MovieBrowser } from "@/components/MovieBrowser";
+import { MovieBrowser } from "@/components/movies/MovieBrowser";
 import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
 const Home = async () => {

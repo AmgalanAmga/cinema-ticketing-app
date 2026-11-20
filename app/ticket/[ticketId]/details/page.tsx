@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CircleCheck, Clock3, Ticket as TicketIcon } from "lucide-react";
 import { loadTicket } from "@/lib/ticket-page";
 import { hasSlotEnded, dateLabel } from "@/lib/schedule";
-import { CheckIn } from "@/components/CheckIn";
+import { CheckIn } from "@/components/check-in/CheckIn";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Ticket details",

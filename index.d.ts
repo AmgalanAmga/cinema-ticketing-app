@@ -1,6 +1,16 @@
 export {};
 
 declare global {
+  type Hall = {
+    rows: number;
+    columns: number;
+    aislesAfter: number[];
+    removed: string[];
+    vipRows: string[];
+    staggered: boolean;
+    description: string;
+  };
+
   type HallId = keyof typeof import("./lib/halls.config").HALLS;
   type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
   type Movie = {
