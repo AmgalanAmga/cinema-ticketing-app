@@ -1,92 +1,87 @@
 import { hallIds } from "./halls.config";
-export const SLOT_CONFIG = { startHour: 10, lengthHours: 3, count: 5 };
-export const TIMEZONE = process.env.CINEMA_TIMEZONE || "Asia/Ulaanbaatar";
-export const localDate = (now = new Date(), timezone = TIMEZONE) => {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: timezone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-};
-export const addDays = (date: string, count: number) => {
-  return new Date(Date.parse(date + "T12:00:00Z") + count * 86400000).toISOString().slice(0, 10);
-};
+import { addDays, localDate, slotInstant, TIMEZONE } from "./cinema-time";
+
+export { addDays, dateLabel, localDate, slotInstant, TIMEZONE } from "./cinema-time";
+
+const DAILY_START_TIMES = ["10:00", "13:00", "16:00", "19:00", "22:00"];
+const SCREENING_HOURS = 3;
+const hourInMilliseconds = 60 * 60 * 1000;
+
 export const watchDays = (now = new Date()) => {
   const today = localDate(now);
-  return Array.from({ length: 7 }, (_, day) => addDays(today, day));
-};
-// Convert a cinema wall-clock time to an instant. Recalculate the zone offset for DST zones.
-export const slotInstant = (date: string, time: string, timezone = TIMEZONE) => {
-  const target = Date.parse(`${date}T${time}:00Z`);
-  let result = target;
-  for (let i = 0; i < 3; i++) {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: timezone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23",
-    }).formatToParts(new Date(result));
-    const p = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const represented = Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}Z`);
-    result += target - represented;
+  const days: string[] = [];
+  for (let day = 0; day < 7; day++) {
+    days.push(addDays(today, day));
   }
-  return result;
+  return days;
 };
+
+export const endTime = (time: string) => {
+  const startHour = Number(time.slice(0, 2));
+  let endHour = startHour + SCREENING_HOURS;
+  if (endHour >= 24) endHour -= 24;
+  return String(endHour).padStart(2, "0") + ":00";
+};
+
+const byMovieId = (first: Movie, second: Movie) => first.id - second.id;
+
+// Movies take turns using halls A, B, and C in movie ID order.
 export const assignHalls = (movies: Movie[]) => {
-  const sortedMovies = [...movies].sort((a, b) => a.id - b.id);
+  const sortedMovies = [...movies].sort(byMovieId);
   const assignments: Record<number, HallId> = {};
-  sortedMovies.forEach((movie, index) => {
+  for (const [index, movie] of sortedMovies.entries()) {
     assignments[movie.id] = hallIds[index % hallIds.length];
-  });
+  }
   return assignments;
 };
-export const slotTimes = () =>
-  Array.from({ length: SLOT_CONFIG.count }, (_, s) => `${String((SLOT_CONFIG.startHour + s * SLOT_CONFIG.lengthHours) % 24).padStart(2, "0")}:00`);
-export const endTime = (time: string) => {
-  return `${String((Number(time.slice(0, 2)) + SLOT_CONFIG.lengthHours) % 24).padStart(2, "0")}:00`;
+
+// Advance the opening movie by one each day, wrapping back to the first.
+const firstMovieIndex = (date: string, movieCount: number) => {
+  const daysSince1970 = Math.floor(Date.parse(date + "T00:00:00Z") / (24 * hourInMilliseconds));
+  return daysSince1970 % movieCount;
 };
-// Example: a 22:00 screening expires at 01:00 on the following calendar day.
-export const slotEnd = (date: string, time: string, timezone = TIMEZONE) => slotInstant(date, time, timezone) + SLOT_CONFIG.lengthHours * 3600000;
+
 export const getSchedule = (hall: HallId, date: string, movies: Movie[]) => {
   const assignments = assignHalls(movies);
-  const pool = [...movies].filter((m) => assignments[m.id] === hall).sort((a, b) => a.id - b.id);
-  if (!pool.length) return [];
-  // Fixed epoch keeps an existing date's schedule stable when midnight passes.
-  const dayOffset = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
-  return slotTimes().map((time, s) => ({
-    movieId: pool[(s + dayOffset) % pool.length].id,
-    time,
-    endTime: endTime(time),
-    hall,
-    date,
-  }));
+  const belongsToHall = (movie: Movie) => assignments[movie.id] === hall;
+  const hallMovies = movies.filter(belongsToHall).sort(byMovieId);
+  if (hallMovies.length === 0) return [];
+
+  let movieIndex = firstMovieIndex(date, hallMovies.length);
+  const screenings = [];
+  for (const time of DAILY_START_TIMES) {
+    screenings.push({
+      movieId: hallMovies[movieIndex].id,
+      time,
+      endTime: endTime(time),
+      hall,
+      date,
+    });
+    movieIndex++;
+    if (movieIndex === hallMovies.length) movieIndex = 0;
+  }
+  return screenings;
 };
-// Every result belongs to this movie and hall; a movie may have zero slots.
-export const getShowtimesForMovie = (movieId: number, hall: HallId, date: string, movies: Movie[]) =>
-  getSchedule(hall, date, movies).filter((s) => s.movieId === movieId);
-// At exactly the start instant, a screening has already started.
-export const isSlotInPast = (date: string, time: string, now = Date.now(), timezone = TIMEZONE) => slotInstant(date, time, timezone) <= now;
-// Only the seven visible dates and the assigned movie's slots can be booked.
-export const isValidShowtime = (movieId: number, date: string, time: string, movies: Movie[], now = new Date()) => {
-  const hall = assignHalls(movies)[movieId];
-  return (
-    !!hall &&
-    watchDays(now).includes(date) &&
-    getShowtimesForMovie(movieId, hall, date, movies).some((s) => s.time === time) &&
-    !isSlotInPast(date, time, now.getTime())
-  );
+
+export const getShowtimesForMovie = (movieId: number, hall: HallId, date: string, movies: Movie[]) => {
+  const schedule = getSchedule(hall, date, movies);
+  const matchesMovie = (screening: { movieId: number }) => screening.movieId === movieId;
+  return schedule.filter(matchesMovie);
 };
-export const dateLabel = (date: string) =>
-  new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(date + "T12:00:00Z"));
+
+export const slotEnd = (date: string, time: string, timezone = TIMEZONE) => slotInstant(date, time, timezone) + SCREENING_HOURS * hourInMilliseconds;
 
 export const hasSlotEnded = (date: string, time: string) => slotEnd(date, time) <= Date.now();
+
+export const isSlotInPast = (date: string, time: string, now = Date.now(), timezone = TIMEZONE) => slotInstant(date, time, timezone) <= now;
+
+export const isValidShowtime = (movieId: number, date: string, time: string, movies: Movie[], now = new Date()) => {
+  if (!watchDays(now).includes(date)) return false;
+  const hall = assignHalls(movies)[movieId];
+  if (!hall) return false;
+
+  for (const screening of getShowtimesForMovie(movieId, hall, date, movies)) {
+    if (screening.time === time) return !isSlotInPast(date, time, now.getTime());
+  }
+  return false;
+};

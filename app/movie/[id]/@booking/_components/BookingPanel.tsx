@@ -1,0 +1,60 @@
+"use client";
+import { ScreeningSeats } from "./ScreeningSeats";
+import { ShowtimePicker } from "./ShowtimePicker";
+import { BookingSummary } from "./BookingSummary";
+import { Checkout } from "./Checkout";
+import { MobileBookingSummary } from "./MobileBookingSummary";
+import type { BookingPanelType } from "../_hooks/useBookingSelection";
+import { BookingProvider, useBooking } from "./BookingContext";
+
+export const BookingPanel = (props: BookingPanelType) => (
+  <BookingProvider {...props}>
+    <BookingContent {...props} />
+  </BookingProvider>
+);
+
+const BookingContent = ({ movieId, title, hall, days, timezone }: BookingPanelType) => {
+  const { date, chooseDate, time, chooseTime, checkout, setCheckout, availability, slots, seats, total, clear } = useBooking();
+  const summary = <BookingSummary hall={hall} />;
+  const handleSeatConflict = () => {
+    clear();
+    availability.refetch();
+  };
+  return (
+    <section id="booking" className="scroll-mt-24">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">01</span>
+        <h2 className="text-xl font-semibold">Pick your moment</h2>
+        <span className="ml-auto text-xs text-muted-foreground">{timezone}</span>
+      </div>
+      <ShowtimePicker days={days} date={date} time={time} slots={slots} onDate={chooseDate} onTime={chooseTime} />
+      <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">
+        <div className="min-w-0 lg:flex-1">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">02</span>
+            <h2 className="text-xl font-semibold">Find your favorite seat</h2>
+            <span className="ml-auto text-xs text-muted-foreground">Hall {hall}</span>
+          </div>
+          <ScreeningSeats hall={hall} />
+        </div>
+        <aside className="hidden lg:block lg:w-75 lg:shrink-0">
+          <div className="sticky top-28 rounded-2xl border bg-card p-6">{summary}</div>
+        </aside>
+      </div>
+      <MobileBookingSummary total={total} count={seats.length}>
+        {summary}
+      </MobileBookingSummary>
+      <Checkout
+        open={checkout}
+        onOpenChange={setCheckout}
+        movieId={movieId}
+        title={title}
+        date={date}
+        time={time}
+        seats={seats}
+        onConflict={handleSeatConflict}
+        onSuccess={clear}
+      />
+    </section>
+  );
+};

@@ -30,18 +30,17 @@ export const HALLS = {
 } satisfies Record<string, Hall>;
 export const hallIds = Object.keys(HALLS) as HallId[];
 export const getHallSeats = (hall: HallId): SeatInfo[] => {
-  const config = HALLS[hall];
-  return Array.from({ length: config.rows }, (_, row) =>
-    Array.from({ length: config.columns }, (_, column) => {
-      const letter = String.fromCharCode(65 + row);
-      const type = config.vipRows.includes(letter) ? "vip" : "standard";
-      return {
-        id: `${letter}${column + 1}`,
-        type,
-        price: PRICES[type],
-      } as SeatInfo;
-    }),
-  )
-    .flat()
-    .filter((seat) => !(config.removed as readonly string[]).includes(seat.id));
+  const config: Hall = HALLS[hall];
+  const seats: SeatInfo[] = [];
+  for (let row = 0; row < config.rows; row++) {
+    const letter = String.fromCharCode(65 + row);
+    const type = config.vipRows.includes(letter) ? "vip" : "standard";
+    for (let column = 1; column <= config.columns; column++) {
+      const id = letter + column;
+      if (!config.removed.includes(id)) {
+        seats.push({ id, type, price: PRICES[type] });
+      }
+    }
+  }
+  return seats;
 };

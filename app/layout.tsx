@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/layout/Navbar";
-import { Providers } from "@/components/layout/Providers";
+import { Navbar } from "./_components/Navbar";
+import { Providers } from "./_components/Providers";
 
 export const metadata: Metadata = {
   title: {

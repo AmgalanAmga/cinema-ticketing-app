@@ -21,7 +21,7 @@ npm run build
 npm start
 ```
 
-`npm test` checks scheduling, midnight boundaries, hall layouts, validation, booking conflicts, phone lookup, and duplicate check-in. Storage tests create an isolated temporary directory and never write to your Blob store.
+`npm test` checks hall capacity, row order, missing seats, and VIP pricing.
 
 ## Environment variables
 
@@ -75,11 +75,11 @@ Phone-only lookup is intentionally simple for this lesson; knowing a number is n
 2. `lib/pricing.ts`: standard $8 and VIP $14.
 3. `lib/schedule.ts`: movie assignment, seven dates, five three-hour slots, and timezone conversion.
 4. `lib/tmdb.ts`: server-only, hourly-cached TMDB requests.
-5. `stores/seat-store.ts` and `hooks/use-seats.ts`: selection state and 10-second seat polling.
-6. `components/booking/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
+5. `app/movie/[id]/@booking/_components/BookingContext.tsx` and `app/movie/[id]/@booking/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
+6. `app/movie/[id]/@booking/_components/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
 7. `app/api/bookings/route.ts`: validate input and calculate the authoritative price.
 8. `lib/storage.ts`: read and write JSON, handle conflicts.
-9. `components/tickets/TicketCard.tsx` and `components/check-in/QrScanner.tsx`: QR, export, share, and scan.
+9. `app/ticket/[ticketId]/_components/TicketCard.tsx` and `app/scan/_components/QrScanner.tsx`: QR, export, share, and scan.
 
 shadcn components were generated with `npx shadcn@latest init` and `npx shadcn@latest add`. They use the Radix Nova preset. Styling is Tailwind utilities and generated theme variables in `app/globals.css` only.
 
@@ -90,7 +90,7 @@ shadcn components were generated with `npx shadcn@latest init` and `npx shadcn@l
 - `dayOffset` counts days from a fixed calendar epoch. Using “days from today” would change an already-booked date's schedule at midnight.
 - Hall slot `s` uses `(s + dayOffset) % movieCount`. Five slots per day; not every movie plays every day.
 - Slots start at 10:00, 13:00, 16:00, 19:00, and 22:00. The last ends at 01:00 the following day.
-- Change `SLOT_CONFIG` to edit hours or duration. Change hall data to edit seating. Seat totals: A 96, B 134, C 60.
+- Edit `DAILY_START_TIMES` for the daily timetable and `SCREENING_HOURS` for the screening duration. Change hall data to edit seating. Seat totals: A 96, B 134, C 60.
 - Runtime is displayed but does not change the three-hour booking block.
 - The live now-playing roster refreshes hourly. Commercial scheduling should freeze a versioned roster for each advertised date so catalog additions/removals cannot change future assignments. Existing tickets retain their original movie and hall information.
 - Up to eight seats per ticket; staff check-in admits the whole ticket's group. Tickets expire at the end of the slot. Used tickets retain “Already used” status.
@@ -112,7 +112,7 @@ Download uses `html-to-image`; Share uses the Web Share API when available and c
 
 ```bash
 npm run format  # Format the teaching code
-npm test        # Behavioral tests, including concurrent local booking
+npm test        # Hall layout regression test
 npm run lint
 npm run build
 ```
@@ -125,6 +125,6 @@ npm run build
 - `@booking/page.tsx` is the `booking` slot: showtimes, seats, and checkout. The `@booking` folder does not add a URL segment.
 - Each slot has its own `loading.tsx` and `error.tsx`. A failed details request leaves booking usable; a booking render failure leaves details visible. Both depend on the catalog, so a catalog outage can affect both.
 - Retry refreshes server output and resets the error boundary. Seat availability and checkout request errors continue to use their existing inline handling.
-- Both slots validate movie IDs through the request-cached `lib/movie-page.ts`. Invalid or unlisted movies return not-found UI. Each `default.tsx` also returns not-found for unmatched routes.
+- Both slots validate movie IDs through the request-cached `app/movie/[id]/_lib/movie-page.ts`. Invalid or unlisted movies return not-found UI. Each `default.tsx` also returns not-found for unmatched routes.
 
 To manually check isolation, temporarily throw an error inside either slot page after validating the movie, then open a valid movie URL. Only that section should show its retry card. Remove the throw and click Try again. Also check a direct URL reload, navigation between two movies, and an invalid movie ID.

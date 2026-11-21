@@ -1,8 +1,9 @@
+import { getTicketStatus } from "./_lib/ticket-status";
 import Link from "next/link";
 import { CircleCheck, Clock3, Ticket as TicketIcon } from "lucide-react";
-import { loadTicket } from "@/lib/ticket-page";
-import { hasSlotEnded, dateLabel } from "@/lib/schedule";
-import { CheckIn } from "@/components/check-in/CheckIn";
+import { loadTicket } from "../_lib/ticket-page";
+import { dateLabel } from "@/lib/schedule";
+import { CheckIn } from "./_components/CheckIn";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Ticket details",
@@ -13,7 +14,7 @@ type DetailsType = { params: Promise<{ ticketId: string }> };
 const Details = async ({ params }: DetailsType) => {
   const { ticketId } = await params;
   const ticket = await loadTicket(ticketId);
-  const status = ticket.status === "used" ? "Already used" : hasSlotEnded(ticket.date, ticket.time) ? "Expired" : "Valid";
+  const status = getTicketStatus(ticket);
 
   return (
     <div className="mx-auto max-w-lg px-5 py-14">

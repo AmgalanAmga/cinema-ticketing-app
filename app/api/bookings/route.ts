@@ -4,7 +4,8 @@ import { getHallSeats } from "@/lib/halls.config";
 import { publicTicket } from "@/lib/public-ticket";
 import { bookingSchema, phoneSchema } from "@/lib/validation";
 import { createBooking, getTicketsByPhone } from "@/lib/storage";
-import { apiError, json, rateLimited, sameOrigin } from "@/lib/api";
+import { apiError, json } from "@/lib/api";
+import { rateLimited, sameOrigin } from "@/lib/request-checks";
 export const dynamic = "force-dynamic";
 export const POST = async (request: Request) => {
   try {

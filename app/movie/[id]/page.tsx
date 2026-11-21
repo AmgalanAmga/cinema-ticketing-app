@@ -1,6 +1,6 @@
-import { MovieDetails } from "@/components/movies/MovieDetails";
+import { MovieDetails } from "./_components/MovieDetails";
 import { getMovie } from "@/lib/tmdb";
-import { getBookableMovie } from "@/lib/movie-page";
+import { getBookableMovie } from "./_lib/movie-page";
 export const dynamic = "force-dynamic";
 type MoviePageType = { params: Promise<{ id: string }> };
 
