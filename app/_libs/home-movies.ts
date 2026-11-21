@@ -1,33 +1,26 @@
-import { GENRES } from "@/constants";
 import { dateLabel } from "@/utils";
+import { GENRES } from "@/constants";
 import { getMovies } from "@/lib/tmdb";
-import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast } from "@/lib";
-
-const nextShowtimeLabel = (movie: Movie, hall: HallId, days: string[], movies: Movie[]) => {
-  for (const date of days) {
-    for (const slot of getShowtimesForMovie(movie.id, hall, date, movies)) {
-      if (isSlotInPast(date, slot.time)) continue;
-      const day = date === days[0] ? "Today" : dateLabel(date);
-      return day + " · " + slot.time;
-    }
-  }
-  return "More screenings soon";
-};
+import { getWeeklySchedule } from "@/lib";
 
 export const getHomeMovies = async () => {
   const movies = await getMovies();
   const hero = movies[0];
-  const halls = assignHalls(movies);
-  const days = watchDays();
-
+  const { days, halls, screenings } = getWeeklySchedule(movies);
+  
   const genreName = (id: number) => GENRES[id];
 
-  const makeMovieCard = (movie: Movie) => ({
-    movie,
-    hall: halls[movie.id],
-    genre: movie.genre_ids.map(genreName).filter(Boolean).slice(0, 2).join(" · "),
-    nextSlot: nextShowtimeLabel(movie, halls[movie.id], days, movies),
-  });
+  const makeMovieCard = (movie: Movie) => {
+    const upcoming = (slot: (typeof screenings)[number]) => slot.movieId === movie.id && !slot.started;
+    const next = screenings.find(upcoming);
+    const day = next && (next.date === days[0] ? "Today" : dateLabel(next.date));
+    return {
+      movie,
+      hall: halls[movie.id],
+      genre: movie.genre_ids.map(genreName).join(" · "),
+      nextSlot: next ? day + " · " + next.time : "More screenings soon",
+    };
+  };
 
   const items = movies.map(makeMovieCard);
 

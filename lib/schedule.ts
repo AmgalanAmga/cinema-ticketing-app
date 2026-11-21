@@ -1,7 +1,7 @@
 import { tz } from "@date-fns/tz";
 import { calendarDate } from "@/utils";
 import { hallIds, TIMEZONE } from "@/constants";
-import { addDays as addCalendarDays, differenceInCalendarDays, format, parseISO } from "date-fns";
+import { addDays, differenceInCalendarDays, format, parseISO } from "date-fns";
 
 const HOUR_IN_MS = 3_600_000;
 
@@ -9,79 +9,53 @@ const SCREENING_HOURS = 3;
 
 const DAILY_START_TIMES = ["10:00", "13:00", "16:00", "19:00", "22:00"];
 
-const addDays = (date: string, count: number) => format(addCalendarDays(calendarDate(date), count), "yyyy-MM-dd");
-
 const dateTimeToTimestamp = (date: string, time: string) => parseISO(`${date}T${time}`, { in: tz(TIMEZONE) }).getTime();
 
 export const watchDays = (now = new Date()) => {
-  const today = format(now, "yyyy-MM-dd", { in: tz(TIMEZONE) });
-
-  const days: string[] = [];
-
-  for (let day = 0; day < 7; day++) {
-    days.push(addDays(today, day));
-  }
-
-  return days;
+  const zone = { in: tz(TIMEZONE) };
+  const dayAt = (_: unknown, offset: number) => format(addDays(now, offset, zone), "yyyy-MM-dd", zone);
+  return Array.from({ length: 7 }, dayAt);
 };
 
 export const endTime = (time: string) => {
   const startHour = Number(time.slice(0, 2));
 
-  let endHour = startHour + SCREENING_HOURS;
-
-  if (endHour >= 24) endHour -= 24;
-
+  const endHour = (startHour + SCREENING_HOURS) % 24;
   return String(endHour).padStart(2, "0") + ":00";
 };
 
 const byMovieId = (first: Movie, second: Movie) => first.id - second.id;
 
 export const assignHalls = (movies: Movie[]) => {
-  const sortedMovies = [...movies].sort(byMovieId);
-
   const assignments: Record<number, HallId> = {};
 
-  for (const [index, movie] of sortedMovies.entries()) {
+  for (const [index, movie] of movies.entries()) {
     assignments[movie.id] = hallIds[index % hallIds.length];
   }
 
   return assignments;
 };
 
-const firstMovieIndex = (date: string, movieCount: number) => {
-  // Each day, the next movie in the hall gets the first showtime.
-  const daysSince1970 = differenceInCalendarDays(calendarDate(date), calendarDate("1970-01-01"));
+export const getWeeklySchedule = (movies: Movie[], now = new Date()) => {
+  const days = watchDays(now);
+  const halls = assignHalls(movies);
+  const screenings: { movieId: number; date: string; time: string; endTime: string; started: boolean }[] = [];
 
-  return daysSince1970 % movieCount;
-};
+  for (const hall of hallIds) {
+    const inHall = (movie: Movie) => halls[movie.id] === hall;
+    const lineup = movies.filter(inHall).sort(byMovieId);
+    if (lineup.length === 0) continue;
 
-const getSchedule = (hall: HallId, date: string, movies: Movie[]) => {
-  const assignments = assignHalls(movies);
-  const belongsToHall = (movie: Movie) => assignments[movie.id] === hall;
-  const hallMovies = movies.filter(belongsToHall).sort(byMovieId);
-  if (hallMovies.length === 0) return [];
-
-  let movieIndex = firstMovieIndex(date, hallMovies.length);
-  const screenings = [];
-  for (const time of DAILY_START_TIMES) {
-    screenings.push({
-      movieId: hallMovies[movieIndex].id,
-      time,
-      endTime: endTime(time),
-      hall,
-      date,
-    });
-    movieIndex++;
-    if (movieIndex === hallMovies.length) movieIndex = 0;
+    for (const date of days) {
+      // Advance the opening movie by one each day, then cycle through the lineup.
+      const dayNumber = differenceInCalendarDays(calendarDate(date), calendarDate("1970-01-01"));
+      for (const [slot, time] of DAILY_START_TIMES.entries()) {
+        const movie = lineup[(dayNumber + slot) % lineup.length];
+        screenings.push({ movieId: movie.id, date, time, endTime: endTime(time), started: isSlotInPast(date, time, now.getTime()) });
+      }
+    }
   }
-  return screenings;
-};
-
-export const getShowtimesForMovie = (movieId: number, hall: HallId, date: string, movies: Movie[]) => {
-  const schedule = getSchedule(hall, date, movies);
-  const matchesMovie = (screening: { movieId: number }) => screening.movieId === movieId;
-  return schedule.filter(matchesMovie);
+  return { days, halls, screenings };
 };
 
 export const slotEnd = (date: string, time: string) => dateTimeToTimestamp(date, time) + SCREENING_HOURS * HOUR_IN_MS;
@@ -89,12 +63,7 @@ export const slotEnd = (date: string, time: string) => dateTimeToTimestamp(date,
 export const isSlotInPast = (date: string, time: string, now = Date.now()) => dateTimeToTimestamp(date, time) <= now;
 
 export const isValidShowtime = (movieId: number, date: string, time: string, movies: Movie[], now = new Date()) => {
-  if (!watchDays(now).includes(date)) return false;
-  const hall = assignHalls(movies)[movieId];
-  if (!hall) return false;
-
-  for (const screening of getShowtimesForMovie(movieId, hall, date, movies)) {
-    if (screening.time === time) return !isSlotInPast(date, time, now.getTime());
-  }
-  return false;
+  const { screenings } = getWeeklySchedule(movies, now);
+  const matches = (slot: (typeof screenings)[number]) => slot.movieId === movieId && slot.date === date && slot.time === time && !slot.started;
+  return screenings.some(matches);
 };

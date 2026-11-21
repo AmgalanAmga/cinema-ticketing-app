@@ -7,7 +7,7 @@ export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) =
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const search = async (event: React.FormEvent) => {
+  const search = async (event: React.SubmitEvent) => {
     event.preventDefault();
     setError("");
 
