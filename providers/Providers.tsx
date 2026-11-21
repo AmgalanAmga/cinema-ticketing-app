@@ -2,12 +2,12 @@
 
 import { Toaster } from "@/components/ui";
 import { ThemeProvider } from "./ThemeProvider";
-import { useState, type PropsWithChildren } from "react";
+import { useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const createQueryClient = () => new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 
-export const Providers = ({ children }: PropsWithChildren) => {
+export const Providers = ({ children }: { children?: ReactNode }) => {
   const [client] = useState(createQueryClient);
 
   return (

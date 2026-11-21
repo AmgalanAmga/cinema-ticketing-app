@@ -4,5 +4,3 @@ export const money = (value: number) =>
     style: "currency",
     maximumFractionDigits: 0,
   }).format(value);
-
-export const maskPhone = (phone: string) => `•••• ••${phone.slice(-2)}`;

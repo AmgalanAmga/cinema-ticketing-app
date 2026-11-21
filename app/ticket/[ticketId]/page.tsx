@@ -1,4 +1,4 @@
-import { loadTicket } from "./_lib";
+import { loadTicket } from "./_libs";
 export const dynamic = "force-dynamic";
 import { TicketCard } from "./_components";
 
@@ -7,9 +7,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-type TicketPageType = { params: Promise<{ ticketId: string }> };
-
-const TicketPage = async ({ params }: TicketPageType) => {
+const TicketPage = async ({ params }: { params: Promise<{ ticketId: string }> }) => {
   const { ticketId } = await params;
 
   const ticket = await loadTicket(ticketId);

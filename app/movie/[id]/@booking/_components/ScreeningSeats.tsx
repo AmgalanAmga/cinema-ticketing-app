@@ -3,9 +3,7 @@ import { Button } from "@/components/ui";
 import { SeatMap } from "./seats";
 import { useBooking } from "./BookingContext";
 
-type ScreeningSeatsProps = { hall: HallId };
-
-export const ScreeningSeats = ({ hall }: ScreeningSeatsProps) => {
+export const ScreeningSeats = ({ hall }: { hall: HallId }) => {
   const { time, availability, started, selected, selectSeat } = useBooking();
   const retryAvailability = () => availability.refetch();
   if (!time)

@@ -4,11 +4,7 @@ import { GENRES } from "@/constants";
 import { Button } from "@/components/ui";
 import { ArrowRight, CalendarDays, Star, Armchair } from "lucide-react";
 
-type FeaturedMovieType = {
-  hero: Movie;
-};
-
-export const FeaturedMovie = ({ hero }: FeaturedMovieType) => (
+export const FeaturedMovie = ({ hero }: { hero: Movie }) => (
   <section className="relative isolate mx-auto mt-3 max-w-7xl overflow-hidden bg-neutral-900 text-white sm:mt-6 sm:w-11/12 sm:rounded-3xl">
     {hero.backdrop_path && (
       <Image
@@ -50,7 +46,7 @@ export const FeaturedMovie = ({ hero }: FeaturedMovieType) => (
             <Armchair size={18} /> Get tickets <ArrowRight size={16} />
           </Link>
         </Button>
-        
+
         <Button asChild size="lg" variant="outline" className="h-12 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
           <Link href="#now-showing">
             <CalendarDays size={16} /> Browse lineup

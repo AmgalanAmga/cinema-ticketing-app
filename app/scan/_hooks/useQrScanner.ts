@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getCameraError, getTicketPath } from "../_lib";
+import { getCameraError, getTicketPath } from "../_libs";
 
 type CameraStatus = "idle" | "starting" | "scanning" | "stopping" | "failed";
 

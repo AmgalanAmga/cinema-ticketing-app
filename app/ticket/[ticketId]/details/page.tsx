@@ -1,7 +1,7 @@
-import { getTicketStatus } from "./_lib";
+import { getTicketStatus } from "./_libs";
 import Link from "next/link";
 import { CircleCheck, Clock3, Ticket as TicketIcon } from "lucide-react";
-import { loadTicket } from "../_lib";
+import { loadTicket } from "../_libs";
 import { dateLabel } from "@/utils";
 import { CheckIn } from "./_components";
 export const dynamic = "force-dynamic";
@@ -9,9 +9,7 @@ export const metadata = {
   title: "Ticket details",
   robots: { index: false, follow: false },
 };
-type DetailsType = { params: Promise<{ ticketId: string }> };
-
-const Details = async ({ params }: DetailsType) => {
+const Details = async ({ params }: { params: Promise<{ ticketId: string }> }) => {
   const { ticketId } = await params;
   const ticket = await loadTicket(ticketId);
   const status = getTicketStatus(ticket);

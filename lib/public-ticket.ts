@@ -1,4 +1,4 @@
-import { maskPhone } from "@/utils";
+const maskPhone = (phone: string) => `•••• ••${phone.slice(-2)}`;
 
 export const publicTicket = (ticket: Ticket): Ticket => ({
   name: ticket.name,

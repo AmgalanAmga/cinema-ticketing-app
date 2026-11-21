@@ -1,4 +1,4 @@
-import { getHomeMovies } from "./_lib";
+import { getHomeMovies } from "./_libs";
 import { MovieBrowser, FeaturedMovie } from "./_components";
 
 export const dynamic = "force-dynamic";

@@ -42,7 +42,7 @@ Local JSON storage does not need an internet connection. Fetching the TMDB catal
 3. Copy the store ID and read/write token from its environment configuration, or run `vercel env pull .env.local` for a linked project.
 4. Set `BLOB_STORE_ID` and `BLOB_READ_WRITE_TOKEN`. Restart the development server after changing environment variables.
 
-Only `lib/storage.ts` imports `@vercel/blob`. The browser calls our API, never Blob. A private store is intentionally required: guessing a phone-index path must not expose customer data.
+Only the server modules in `storage/` import `@vercel/blob`. The browser calls our API, never Blob. A private store is intentionally required: guessing a phone-index path must not expose customer data.
 
 ## How data is stored
 
@@ -77,7 +77,7 @@ Phone-only lookup is intentionally simple for this lesson; knowing a number is n
 5. `app/movie/[id]/@booking/_components/BookingContext.tsx` and `app/movie/[id]/@booking/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
 6. `app/movie/[id]/@booking/_components/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
 7. `app/api/bookings/route.ts`: validate input and calculate the authoritative price.
-8. `lib/storage.ts`: read and write JSON, handle conflicts.
+8. `storage/files.ts` reads and writes JSON. `storage/update-json.ts` retries conflicting writes.
 9. `app/ticket/[ticketId]/_components/TicketCard.tsx` and `app/scan/_components/QrScanner.tsx`: QR, export, share, and scan.
 
 shadcn components were generated with `npx shadcn@latest init` and `npx shadcn@latest add`. They use the Radix Nova preset. Styling is Tailwind utilities and generated theme variables in `app/globals.css` only.
@@ -124,6 +124,6 @@ npm run build
 - `@booking/page.tsx` is the `booking` slot: showtimes, seats, and checkout. The `@booking` folder does not add a URL segment.
 - Each slot has its own `loading.tsx` and `error.tsx`. A failed details request leaves booking usable; a booking render failure leaves details visible. Both depend on the catalog, so a catalog outage can affect both.
 - Retry refreshes server output and resets the error boundary. Seat availability and checkout request errors continue to use their existing inline handling.
-- Both slots validate movie IDs through the request-cached `app/movie/[id]/_lib/movie-page.ts`. Invalid or unlisted movies return not-found UI. Each `default.tsx` also returns not-found for unmatched routes.
+- Both slots validate movie IDs through the request-cached `app/movie/[id]/_libs/movie-page.ts`. Invalid or unlisted movies return not-found UI. Each `default.tsx` also returns not-found for unmatched routes.
 
 To manually check isolation, temporarily throw an error inside either slot page after validating the movie, then open a valid movie URL. Only that section should show its retry card. Remove the throw and click Try again. Also check a direct URL reload, navigation between two movies, and an invalid movie ID.

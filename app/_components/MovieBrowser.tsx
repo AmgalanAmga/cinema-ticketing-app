@@ -6,9 +6,7 @@ import { HallFilter } from "./HallFilter";
 import { Input, Button } from "@/components/ui";
 import { useMovieFilters, type MovieListItem } from "../_hooks";
 
-type MovieBrowserType = { items: MovieListItem[] };
-
-export const MovieBrowser = ({ items }: MovieBrowserType) => {
+export const MovieBrowser = ({ items }: { items: MovieListItem[] }) => {
   const { hall, setHall, search, filtered, handleSearchChange, clearFilters } = useMovieFilters(items);
 
   return (

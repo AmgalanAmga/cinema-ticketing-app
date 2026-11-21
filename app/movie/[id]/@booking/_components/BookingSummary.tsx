@@ -4,9 +4,7 @@ import { dateLabel, money } from "@/utils";
 
 import { useBooking } from "./BookingContext";
 
-type BookingSummaryProps = { hall: HallId };
-
-export const BookingSummary = ({ hall }: BookingSummaryProps) => {
+export const BookingSummary = ({ hall }: { hall: HallId }) => {
   const { date, time, seats, total, ready, setCheckout } = useBooking();
   const onContinue = () => setCheckout(true);
   return (

@@ -1,5 +1,21 @@
-import { addDays, localDate, dateTimeToTimestamp } from "@/utils";
-import { hallIds, DAILY_START_TIMES, SCREENING_HOURS, HOUR_IN_MS, TIMEZONE } from "@/constants";
+import { tz } from "@date-fns/tz";
+import { addDays as addCalendarDays, format, parseISO } from "date-fns";
+import { calendarDate } from "@/utils";
+import { hallIds, TIMEZONE } from "@/constants";
+
+const MINUTE_IN_MS = 60_000;
+
+const HOUR_IN_MS = 60 * MINUTE_IN_MS;
+
+const SCREENING_HOURS = 3;
+
+const DAILY_START_TIMES = ["10:00", "13:00", "16:00", "19:00", "22:00"];
+
+const localDate = (now: Date, timezone: string) => format(now, "yyyy-MM-dd", { in: tz(timezone) });
+
+const addDays = (date: string, count: number) => format(addCalendarDays(calendarDate(date), count), "yyyy-MM-dd");
+
+const dateTimeToTimestamp = (date: string, time: string, timezone: string) => parseISO(`${date}T${time}`, { in: tz(timezone) }).getTime();
 
 export const watchDays = (now = new Date()) => {
   const today = localDate(now, TIMEZONE);
@@ -64,8 +80,6 @@ export const getShowtimesForMovie = (movieId: number, hall: HallId, date: string
 };
 
 export const slotEnd = (date: string, time: string, timezone = TIMEZONE) => dateTimeToTimestamp(date, time, timezone) + SCREENING_HOURS * HOUR_IN_MS;
-
-export const hasSlotEnded = (date: string, time: string) => slotEnd(date, time) <= Date.now();
 
 export const isSlotInPast = (date: string, time: string, now = Date.now(), timezone = TIMEZONE) => dateTimeToTimestamp(date, time, timezone) <= now;
 

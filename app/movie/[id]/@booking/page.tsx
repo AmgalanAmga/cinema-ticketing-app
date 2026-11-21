@@ -1,13 +1,11 @@
 import { TIMEZONE } from "@/constants";
-import { getBookableMovie } from "../_lib";
-import { getWeeklyShowtimes } from "./_lib";
+import { getBookableMovie } from "../_libs";
+import { getWeeklyShowtimes } from "./_libs";
 import { BookingPanel } from "./_components";
 
 export const dynamic = "force-dynamic";
 
-type BookingPageType = { params: Promise<{ id: string }> };
-
-const BookingPage = async ({ params }: BookingPageType) => {
+const BookingPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
 
   const { movie, movies, hall } = await getBookableMovie(id);

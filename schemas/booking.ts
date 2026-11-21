@@ -6,10 +6,3 @@ export const checkoutSchema = z.object({
   name: z.string().trim().min(2, "Enter your full name.").max(100),
   phone: phoneSchema,
 });
-
-export const bookingSchema = checkoutSchema.extend({
-  movieId: z.number().int().positive(),
-  date: z.string(),
-  time: z.string(),
-  seats: z.array(z.string()),
-});

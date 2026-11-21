@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@/components/ui";
 import { BookingDatePicker } from "./BookingDatePicker";
-import { type BookingSlot } from "../_lib";
+import { type BookingSlot } from "../_libs";
 
 type ShowtimePickerType = {
   days: string[];

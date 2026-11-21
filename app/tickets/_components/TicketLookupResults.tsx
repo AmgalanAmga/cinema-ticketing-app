@@ -2,11 +2,7 @@ import { dateLabel } from "@/utils";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type TicketLookupResultsType = {
-  tickets: Ticket[] | null;
-};
-
-export const TicketLookupResults = ({ tickets }: TicketLookupResultsType) => (
+export const TicketLookupResults = ({ tickets }: { tickets: Ticket[] | null }) => (
   <div className="mt-7 space-y-3">
     {tickets?.length === 0 && (
       <div className="rounded-xl border border-dashed p-10 text-center">

@@ -1,8 +1,4 @@
-type SeatLegendType = {
-  seatCount: number;
-};
-
-export const SeatLegend = ({ seatCount }: SeatLegendType) => (
+export const SeatLegend = ({ seatCount }: { seatCount: number }) => (
   <>
     <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-muted-foreground">
       {[

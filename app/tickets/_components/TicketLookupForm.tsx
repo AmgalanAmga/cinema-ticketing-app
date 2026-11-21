@@ -2,9 +2,7 @@ import { Search } from "lucide-react";
 import { useTicketLookup } from "../_hooks";
 import { Input, Label, Button } from "@/components/ui";
 
-type TicketLookupFormProps = { onResults: (tickets: Ticket[] | null) => void };
-
-export const TicketLookupForm = ({ onResults }: TicketLookupFormProps) => {
+export const TicketLookupForm = ({ onResults }: { onResults: (tickets: Ticket[] | null) => void }) => {
   const { phone, setPhone, busy, error, search } = useTicketLookup(onResults);
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value);
 

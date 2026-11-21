@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSeats } from "./use-seats";
 import { getHallSeats, isSlotInPast } from "@/lib";
-import { type BookingSlot } from "../_lib";
+import { type BookingSlot } from "../_libs";
 export type BookingPanelType = {
   movieId: number;
   title: string;

@@ -1,6 +1,6 @@
 import { ZodError } from "zod";
 import { NextResponse } from "next/server";
-import { SeatConflictError, StorageBusyError } from "./storage";
+import { SeatConflictError, StorageBusyError } from "@/storage";
 
 export const json = (data: unknown, status = 200) =>
   NextResponse.json(data, {
