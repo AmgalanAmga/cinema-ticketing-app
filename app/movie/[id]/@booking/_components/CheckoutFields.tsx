@@ -1,7 +1,6 @@
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Input, Label } from "@/components/ui";
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
-import type { CheckoutFieldsData } from "../_hooks/useCheckout";
+import { type CheckoutFieldsData } from "../_hooks";
 type CheckoutFieldsType = {
   register: UseFormRegister<CheckoutFieldsData>;
   errors: FieldErrors<CheckoutFieldsData>;

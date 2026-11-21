@@ -1,5 +1,7 @@
 "use client";
-import { Button } from "@/components/ui/button";
+
+import { Button } from "@/components/ui";
+
 type ErrorPageType = { error: Error; reset: () => void };
 
 const ErrorPage = ({ reset }: ErrorPageType) => {

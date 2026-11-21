@@ -1,4 +1,4 @@
-import { hasSlotEnded } from "@/lib/schedule";
+import { hasSlotEnded } from "@/lib";
 
 export const getTicketStatus = (ticket: Ticket) => {
   if (ticket.status === "used") return "Already used";

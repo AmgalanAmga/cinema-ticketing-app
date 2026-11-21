@@ -1,7 +1,7 @@
-import { getBookableMovie } from "../_lib/movie-page";
-import { TIMEZONE } from "@/lib/schedule";
-import { getWeeklyShowtimes } from "./_lib/weekly-showtimes";
-import { BookingPanel } from "./_components/BookingPanel";
+import { getBookableMovie } from "../_lib";
+import { TIMEZONE } from "@/lib";
+import { getWeeklyShowtimes } from "./_lib";
+import { BookingPanel } from "./_components";
 
 export const dynamic = "force-dynamic";
 

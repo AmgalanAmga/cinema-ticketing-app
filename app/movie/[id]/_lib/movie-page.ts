@@ -1,8 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import { getMovies } from "@/lib/tmdb";
-import { assignHalls } from "@/lib/schedule";
+import { getMovies } from "@/lib/server";
+import { assignHalls } from "@/lib";
 
 // Both slots validate the URL. React cache shares this work within a request.
 export const getBookableMovie = cache(async (id: string) => {

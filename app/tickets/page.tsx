@@ -1,4 +1,4 @@
-import { TicketLookup } from "./_components/TicketLookup";
+import { TicketLookup } from "./_components";
 
 export const metadata = { title: "My tickets" };
 

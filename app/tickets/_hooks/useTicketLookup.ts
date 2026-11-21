@@ -1,6 +1,6 @@
-import { findTickets } from "../_lib/find-tickets";
+import { findTickets } from "../_lib";
 import { useState } from "react";
-import { phoneSchema } from "@/lib/validation";
+import { phoneSchema } from "@/lib";
 
 export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) => {
   const [phone, setPhone] = useState("");

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Html5Qrcode } from "html5-qrcode";
-import { isTicketDetailsPath } from "../_lib/ticket-path";
+import { isTicketDetailsPath } from "../_lib";
 
 export const useQrScanner = () => {
   const router = useRouter();

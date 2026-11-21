@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Clock3, Star } from "lucide-react";
-import { HallBadge } from "../../../_components/HallBadge";
+import { HallBadge } from "../../../_components";
 import { Trailer } from "./Trailer";
 type MovieDetailsType = {
   movie: MovieDetail;

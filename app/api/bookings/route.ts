@@ -1,11 +1,5 @@
-import { getMovies } from "@/lib/tmdb";
-import { assignHalls, isValidShowtime, endTime } from "@/lib/schedule";
-import { getHallSeats } from "@/lib/halls.config";
-import { publicTicket } from "@/lib/public-ticket";
-import { bookingSchema, phoneSchema } from "@/lib/validation";
-import { createBooking, getTicketsByPhone } from "@/lib/storage";
-import { apiError, json } from "@/lib/api";
-import { rateLimited, sameOrigin } from "@/lib/request-checks";
+import { getMovies, publicTicket, createBooking, getTicketsByPhone, apiError, json, rateLimited, sameOrigin } from "@/lib/server";
+import { assignHalls, isValidShowtime, endTime, getHallSeats, bookingSchema, phoneSchema } from "@/lib";
 export const dynamic = "force-dynamic";
 export const POST = async (request: Request) => {
   try {

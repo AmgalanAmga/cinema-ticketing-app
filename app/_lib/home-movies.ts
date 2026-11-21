@@ -1,5 +1,5 @@
-import { getMovies, GENRES } from "@/lib/tmdb";
-import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast, dateLabel } from "@/lib/schedule";
+import { getMovies } from "@/lib/server";
+import { GENRES, assignHalls, watchDays, getShowtimesForMovie, isSlotInPast, dateLabel } from "@/lib";
 
 const nextShowtimeLabel = (movie: Movie, hall: HallId, days: string[], movies: Movie[]) => {
   for (const date of days) {

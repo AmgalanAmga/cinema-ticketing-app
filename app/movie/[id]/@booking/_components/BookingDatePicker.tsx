@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
-import { dateLabel } from "@/lib/schedule";
+import { Button } from "@/components/ui";
+import { dateLabel } from "@/lib";
 type BookingDatePickerType = {
   days: string[];
   date: string;

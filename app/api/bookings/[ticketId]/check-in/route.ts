@@ -1,9 +1,7 @@
 import { timingSafeEqual, createHash } from "node:crypto";
 import { z } from "zod";
-import { getTicket, markCheckedIn } from "@/lib/storage";
-import { slotEnd } from "@/lib/schedule";
-import { apiError, json } from "@/lib/api";
-import { rateLimited, sameOrigin } from "@/lib/request-checks";
+import { getTicket, markCheckedIn, apiError, json, rateLimited, sameOrigin } from "@/lib/server";
+import { slotEnd } from "@/lib";
 export const dynamic = "force-dynamic";
 type PATCHType = { params: Promise<{ ticketId: string }> };
 

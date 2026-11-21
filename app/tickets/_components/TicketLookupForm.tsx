@@ -1,8 +1,6 @@
 import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { useTicketLookup } from "../_hooks/useTicketLookup";
+import { Input, Label, Button } from "@/components/ui";
+import { useTicketLookup } from "../_hooks";
 
 type TicketLookupFormProps = { onResults: (tickets: Ticket[] | null) => void };
 

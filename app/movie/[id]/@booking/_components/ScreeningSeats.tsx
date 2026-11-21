@@ -1,6 +1,6 @@
 import { Armchair, RefreshCw } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SeatMap } from "./seats/SeatMap";
+import { Button } from "@/components/ui";
+import { SeatMap } from "./seats";
 import { useBooking } from "./BookingContext";
 
 type ScreeningSeatsProps = { hall: HallId };

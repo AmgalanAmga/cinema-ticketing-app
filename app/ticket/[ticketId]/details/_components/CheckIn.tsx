@@ -1,9 +1,7 @@
 "use client";
 
-import { useCheckIn } from "../_hooks/useCheckIn";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { useCheckIn } from "../_hooks";
+import { Input, Label, Button } from "@/components/ui";
 
 type CheckInType = {
   ticketId: string;

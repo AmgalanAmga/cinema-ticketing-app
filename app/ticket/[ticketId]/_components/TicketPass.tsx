@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { money } from "@/lib/pricing";
+import { money, dateLabel } from "@/lib";
 import { QRCodeSVG } from "qrcode.react";
-import { dateLabel } from "@/lib/schedule";
 import { Clapperboard } from "lucide-react";
 
 type TicketPassType = {

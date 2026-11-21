@@ -1,5 +1,5 @@
 "use client";
-import { HALLS, getHallSeats } from "@/lib/halls.config";
+import { HALLS, getHallSeats } from "@/lib";
 import { SeatRow } from "./SeatRow";
 import { SeatLegend } from "./SeatLegend";
 type SeatMapType = {

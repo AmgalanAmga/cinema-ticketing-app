@@ -4,7 +4,7 @@ import { ShowtimePicker } from "./ShowtimePicker";
 import { BookingSummary } from "./BookingSummary";
 import { Checkout } from "./Checkout";
 import { MobileBookingSummary } from "./MobileBookingSummary";
-import type { BookingPanelType } from "../_hooks/useBookingSelection";
+import { type BookingPanelType } from "../_hooks";
 import { BookingProvider, useBooking } from "./BookingContext";
 
 export const BookingPanel = (props: BookingPanelType) => (

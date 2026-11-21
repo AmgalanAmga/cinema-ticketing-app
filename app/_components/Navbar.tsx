@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui";
 import { Clapperboard, ScanLine, Ticket } from "lucide-react";
 
 export const Navbar = () => {

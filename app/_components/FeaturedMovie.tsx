@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { GENRES } from "@/lib/tmdb";
-import { Button } from "@/components/ui/button";
+import { GENRES } from "@/lib";
+import { Button } from "@/components/ui";
 import { ArrowRight, CalendarDays, Star, Armchair } from "lucide-react";
 
 type FeaturedMovieType = {

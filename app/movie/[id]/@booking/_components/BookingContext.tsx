@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { useBookingSelection, type BookingPanelType } from "../_hooks/useBookingSelection";
+import { useBookingSelection, type BookingPanelType } from "../_hooks";
 
 const BookingContext = createContext<ReturnType<typeof useBookingSelection> | null>(null);
 

@@ -1,8 +1,6 @@
 import { z } from "zod";
-import { getBookedSeats } from "@/lib/storage";
-import { getMovies } from "@/lib/tmdb";
-import { isValidShowtime } from "@/lib/schedule";
-import { apiError, json } from "@/lib/api";
+import { getBookedSeats, getMovies, apiError, json } from "@/lib/server";
+import { isValidShowtime } from "@/lib";
 export const dynamic = "force-dynamic";
 export const GET = async (request: Request) => {
   try {

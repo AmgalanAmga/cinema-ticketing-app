@@ -1,8 +1,8 @@
 "use client";
 
-import { useTicketActions } from "../_hooks/useTicketActions";
+import { useTicketActions } from "../_hooks";
 import { TicketPass } from "./TicketPass";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui";
 import { Download, Share2, Loader2 } from "lucide-react";
 
 type TicketCardType = { ticket: Ticket; url: string };

@@ -1,5 +1,5 @@
-import { hallIds } from "@/lib/halls.config";
-import { Button } from "@/components/ui/button";
+import { hallIds } from "@/lib";
+import { Button } from "@/components/ui";
 import { SlidersHorizontal } from "lucide-react";
 
 type HallFilterType = {

@@ -1,8 +1,7 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui";
 
 type TrailerType = { videoKey: string; title: string };
 

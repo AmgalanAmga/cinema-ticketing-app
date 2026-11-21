@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import { money } from "@/lib/pricing";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { money } from "@/lib";
+import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui";
 import type { ReactNode } from "react";
 
 type MobileBookingSummaryType = {

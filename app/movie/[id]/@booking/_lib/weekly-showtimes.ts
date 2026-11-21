@@ -1,4 +1,4 @@
-import { watchDays, getShowtimesForMovie, isSlotInPast } from "@/lib/schedule";
+import { watchDays, getShowtimesForMovie, isSlotInPast } from "@/lib";
 
 export type BookingSlot = { time: string; endTime: string; started: boolean };
 

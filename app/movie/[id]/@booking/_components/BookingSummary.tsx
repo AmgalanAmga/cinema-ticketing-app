@@ -1,6 +1,6 @@
 import { Armchair, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { money } from "@/lib/pricing";
+import { Button } from "@/components/ui";
+import { money } from "@/lib";
 
 import { useBooking } from "./BookingContext";
 

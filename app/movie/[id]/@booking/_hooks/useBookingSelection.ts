@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSeats } from "./use-seats";
-import { getHallSeats } from "@/lib/halls.config";
-import { isSlotInPast } from "@/lib/schedule";
-import type { BookingSlot } from "../_lib/weekly-showtimes";
+import { getHallSeats, isSlotInPast } from "@/lib";
+import { type BookingSlot } from "../_lib";
 export type BookingPanelType = {
   movieId: number;
   title: string;
