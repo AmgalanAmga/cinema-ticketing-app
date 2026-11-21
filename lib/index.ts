@@ -1,2 +1,2 @@
 export { getHallSeats } from "./hall-seats";
-export { assignHalls, endTime, getWeeklySchedule, isSlotInPast, isValidShowtime, slotEnd, watchDays } from "./schedule";
+export { assignHalls, endTime, getSchedule, getWeeklySchedule, isSlotInPast, isValidShowtime, slotEnd, watchDays } from "./schedule";

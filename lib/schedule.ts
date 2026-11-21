@@ -14,9 +14,9 @@ const DAILY_START_TIMES = ["10:00", "13:00", "16:00", "19:00", "22:00"];
 
 const dateTimeToTimestamp = (date: string, time: string) => parseISO(`${date}T${time}`, zone).getTime();
 
-export const watchDays = (now = new Date()) => {
+export const watchDays = (now = new Date(), dayCount = 7) => {
   const dayAt = (_: unknown, offset: number) => format(addDays(now, offset, zone), "yyyy-MM-dd", zone);
-  return Array.from({ length: 7 }, dayAt);
+  return Array.from({ length: dayCount }, dayAt);
 };
 
 export const endTime = (time: string) => {
@@ -36,13 +36,12 @@ export const assignHalls = (movies: Movie[]) => {
   return assignments;
 };
 
-// Each day the next movie opens the hall, then each showtime advances one place.
 const scheduledMovie = (lineup: Movie[], day: number, slot: number) => lineup[(day + slot) % lineup.length];
 
 const rotationDay = (date: string) => differenceInCalendarDays(calendarDate(date), rotationStart);
 
-export const getWeeklySchedule = (movies: Movie[], now = new Date()) => {
-  const days = watchDays(now);
+export const getSchedule = (movies: Movie[], dayCount: number, now = new Date()) => {
+  const days = watchDays(now, dayCount);
   const halls = assignHalls(movies);
   const screenings: Screening[] = [];
   const lineups = new Map<HallId, Movie[]>();
@@ -65,6 +64,8 @@ export const getWeeklySchedule = (movies: Movie[], now = new Date()) => {
   }
   return { days, halls, screenings };
 };
+
+export const getWeeklySchedule = (movies: Movie[], now = new Date()) => getSchedule(movies, 7, now);
 
 export const slotEnd = (date: string, time: string) => dateTimeToTimestamp(date, time) + SCREENING_HOURS * HOUR_IN_MS;
 

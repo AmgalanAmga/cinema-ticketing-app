@@ -1,23 +1,24 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useForm } from "react-hook-form";
 import { checkoutSchema } from "@/schemas";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export type CheckoutType = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  movieId: number;
-  title: string;
   date: string;
   time: string;
+  open: boolean;
+  title: string;
+  movieId: number;
   seats: SeatInfo[];
-  onConflict: () => void;
   onSuccess: () => void;
+  onConflict: () => void;
+  onOpenChange: (open: boolean) => void;
 };
 
 export type CheckoutFieldsData = z.infer<typeof checkoutSchema>;
+
 export const useCheckout = ({ movieId, date, time, seats, onConflict, onSuccess, onOpenChange }: Omit<CheckoutType, "open" | "title">) => {
   const router = useRouter();
   const {
@@ -29,6 +30,7 @@ export const useCheckout = ({ movieId, date, time, seats, onConflict, onSuccess,
     resolver: zodResolver(checkoutSchema),
     defaultValues: { name: "", phone: "" },
   });
+  
   const submit = async (values: CheckoutFieldsData) => {
     try {
       const response = await fetch("/api/bookings", {
@@ -59,5 +61,6 @@ export const useCheckout = ({ movieId, date, time, seats, onConflict, onSuccess,
       toast.error(message);
     }
   };
+
   return { register, handleSubmit, errors, isSubmitting, submit };
 };
