@@ -1,6 +1,7 @@
 import { getBookedSeats } from "./_libs";
 import { seatQuerySchema } from "./_schemas";
-import { getMovies, apiError, json } from "@/lib/server";
+import { getMovies } from "@/lib/tmdb";
+import { apiError, json } from "@/lib/api";
 import { isValidShowtime } from "@/lib";
 export const dynamic = "force-dynamic";
 export const GET = async (request: Request) => {

@@ -1,4 +1,6 @@
-import { getTicket, publicTicket, apiError, json } from "@/lib/server";
+import { getTicket } from "@/storage";
+import { publicTicket } from "@/lib/public-ticket";
+import { apiError, json } from "@/lib/api";
 export const dynamic = "force-dynamic";
 type GETType = { params: Promise<{ ticketId: string }> };
 

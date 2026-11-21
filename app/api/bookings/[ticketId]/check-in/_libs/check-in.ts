@@ -1,5 +1,5 @@
 import { slotEnd } from "@/lib";
-import { getTicket, updateJSON } from "@/lib/server";
+import { getTicket, updateJSON } from "@/storage";
 
 export const markCheckedIn = async (ticketId: string) => {
   const ticket = await getTicket(ticketId);

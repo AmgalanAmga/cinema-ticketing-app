@@ -1,7 +1,8 @@
 import { markCheckedIn } from "./_libs";
 import { timingSafeEqual, createHash } from "node:crypto";
 import { checkInSchema } from "./_schemas";
-import { getTicket, apiError, json } from "@/lib/server";
+import { getTicket } from "@/storage";
+import { apiError, json } from "@/lib/api";
 import { slotEnd } from "@/lib";
 export const dynamic = "force-dynamic";
 type PATCHType = { params: Promise<{ ticketId: string }> };

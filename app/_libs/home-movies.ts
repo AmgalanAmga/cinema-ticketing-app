@@ -1,4 +1,4 @@
-import { getMovies } from "@/lib/server";
+import { getMovies } from "@/lib/tmdb";
 import { GENRES } from "@/constants";
 import { assignHalls, watchDays, getShowtimesForMovie, isSlotInPast } from "@/lib";
 import { dateLabel } from "@/utils";

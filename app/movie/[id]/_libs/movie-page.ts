@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { assignHalls } from "@/lib";
-import { getMovies } from "@/lib/server";
+import { getMovies } from "@/lib/tmdb";
 import { notFound } from "next/navigation";
 
 export const getBookableMovie = cache(async (id: string) => {

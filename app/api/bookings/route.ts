@@ -2,7 +2,9 @@ import { createBooking, getTicketsByPhone } from "./_libs";
 import { assignHalls, isValidShowtime, endTime, getHallSeats } from "@/lib";
 import { phoneSchema } from "@/schemas";
 import { bookingSchema } from "./_schemas";
-import { getMovies, publicTicket, apiError, json } from "@/lib/server";
+import { getMovies } from "@/lib/tmdb";
+import { publicTicket } from "@/lib/public-ticket";
+import { apiError, json } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
