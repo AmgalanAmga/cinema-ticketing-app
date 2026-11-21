@@ -29,7 +29,7 @@ npm start
 | ----------------------- | ----------------------------------------------------------------------------- |
 | `TMDB_API_KEY`          | Server-only TMDB API key. Required to retrieve real movies.                   |
 | `BLOB_STORE_ID`         | Identifies your Vercel Blob store.                                            |
-| `BLOB_READ_WRITE_TOKEN` | Server-only private-store token. Leave empty to use local `data/` JSON files. |
+| `BLOB_READ_WRITE_TOKEN` | Required server-only token for the private Blob store. |
 | `STAFF_PIN`             | Staff check-in secret. Choose a strong value before public deployment.        |
 | `NEXT_PUBLIC_APP_URL`   | Full app origin, used in QR codes. Local default: `http://localhost:3000`.    |
 
@@ -59,8 +59,6 @@ For example, `showtimes/123/2026-11-09/19:00.json` belongs to exactly one movie 
 The booking flow is: read seats → reject conflicts → save ticket → conditionally update seats → update the phone index. A ticket is readable only after its ID appears in the committed screening file. Two simultaneous requests cannot overwrite each other's reservations: existing files use ETag `ifMatch`, and initial creation uses `allowOverwrite: false`. Competing updates retry up to five times.
 
 `fetch` uses `cache: "no-store"` plus Blob's private `cache=0` origin-read query. JSON uploads use `cacheControlMaxAge: 0`. This avoids stale seats and check-in status.
-
-Without a Blob token, the same layout lives under git-ignored `data/`. Writes use temporary files plus rename, and a queue serializes changes within one development process. Do not deploy local storage to Vercel: serverless disk is not persistent.
 
 ### Why a real database eventually matters
 

@@ -5,10 +5,10 @@ export const dynamic = "force-dynamic";
 
 const Home = async () => {
   const { hero, items } = await getHomeMovies();
+
   return (
     <>
       {hero && <FeaturedMovie hero={hero} />}
-
       <MovieBrowser items={items} />
     </>
   );
