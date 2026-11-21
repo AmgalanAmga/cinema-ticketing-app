@@ -1,6 +1,6 @@
 "use client";
 import { Loader2, ShieldCheck } from "lucide-react";
-import { money } from "@/lib";
+import { dateLabel, money } from "@/utils";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Button } from "@/components/ui";
 import { useCheckout, type CheckoutType } from "../_hooks";
 import { CheckoutFields } from "./CheckoutFields";
@@ -27,7 +27,7 @@ export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats
         <div className="rounded-xl border bg-muted/30 p-4">
           <p className="font-semibold">{title}</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            {date} · {time} · Seats {seats.map((s) => s.id).join(", ")}
+            {dateLabel(date, "EEE, MMM d, yyyy")} · {time} · Seats {seats.map((s) => s.id).join(", ")}
           </p>
           <div className="mt-4 flex justify-between border-t pt-3 text-sm">
             <span>{seats.length} tickets</span>

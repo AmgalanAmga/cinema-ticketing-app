@@ -1,7 +1,7 @@
 "use client";
 
-import { ThemeProvider } from "./ThemeProvider";
 import { Toaster } from "@/components/ui";
+import { ThemeProvider } from "./ThemeProvider";
 import { useState, type PropsWithChildren } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 

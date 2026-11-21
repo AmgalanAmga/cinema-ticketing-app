@@ -32,7 +32,6 @@ npm start
 | `BLOB_READ_WRITE_TOKEN` | Server-only private-store token. Leave empty to use local `data/` JSON files. |
 | `STAFF_PIN`             | Staff check-in secret. Choose a strong value before public deployment.        |
 | `NEXT_PUBLIC_APP_URL`   | Full app origin, used in QR codes. Local default: `http://localhost:3000`.    |
-| `CINEMA_TIMEZONE`       | IANA timezone; defaults to `Asia/Ulaanbaatar`.                                |
 
 Local JSON storage does not need an internet connection. Fetching the TMDB catalog, images, and trailers still does.
 
@@ -67,12 +66,12 @@ Without a Blob token, the same layout lives under git-ignored `data/`. Writes us
 
 Conditional writes protect an individual file; they do not make several files one transaction. A process crash can leave an uncommitted ticket. A failed phone-index update can leave a valid ticket accessible by its URL but missing from phone lookup. A network timeout after a committed write can leave the client unsure whether booking succeeded. A commercial service should add transaction-backed storage, idempotency keys, and reconciliation. This app never presents a prepared, uncommitted ticket as valid.
 
-Phone-only lookup is intentionally simple for this lesson; knowing a number is not identity verification. Phone numbers are masked in pages and API responses, but a person who knows the number can retrieve that person's tickets. Before serving real customers, add SMS verification or authenticated accounts, shared rate limiting, and a stronger staff authentication mechanism. Current throttling is per server instance, not a distributed security boundary.
+Phone-only lookup is intentionally simple for this lesson; knowing a number is not identity verification. Phone numbers are masked in pages and API responses, but a person who knows the number can retrieve that person's tickets. Before serving real customers, add SMS verification or authenticated accounts, shared rate limiting, and a stronger staff authentication mechanism.
 
 ## Learn the code in this order
 
-1. `lib/halls.config.ts`: data creates rows, aisles, missing seats, and VIP seating.
-2. `lib/pricing.ts`: standard $8 and VIP $14.
+1. `constants/halls.ts`: data creates rows, aisles, missing seats, and VIP seating.
+2. `constants/pricing.ts`: standard $8 and VIP $14.
 3. `lib/schedule.ts`: movie assignment, seven dates, five three-hour slots, and timezone conversion.
 4. `lib/tmdb.ts`: server-only, hourly-cached TMDB requests.
 5. `app/movie/[id]/@booking/_components/BookingContext.tsx` and `app/movie/[id]/@booking/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.

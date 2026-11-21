@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { phoneSchema } from "@/lib";
+import { phoneSchema } from "@/schemas";
 import { findTickets } from "../_lib";
 
 export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) => {

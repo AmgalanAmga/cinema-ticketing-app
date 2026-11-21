@@ -1,15 +1,13 @@
 import { timingSafeEqual, createHash } from "node:crypto";
-import { z } from "zod";
-import { getTicket, markCheckedIn, apiError, json, rateLimited, sameOrigin } from "@/lib/server";
+import { checkInSchema } from "@/schemas";
+import { getTicket, markCheckedIn, apiError, json } from "@/lib/server";
 import { slotEnd } from "@/lib";
 export const dynamic = "force-dynamic";
 type PATCHType = { params: Promise<{ ticketId: string }> };
 
 export const PATCH = async (request: Request, { params }: PATCHType) => {
   try {
-    if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
-    if (rateLimited(request, "staff", 5)) return json({ error: "Too many attempts. Wait one minute." }, 429);
-    const { pin } = z.object({ pin: z.string().min(1).max(100) }).parse(await request.json());
+    const { pin } = checkInSchema.parse(await request.json());
     const secret = process.env.STAFF_PIN;
     if (!secret) return json({ error: "Staff check-in is not configured." }, 503);
     const hash = (value: string) => createHash("sha256").update(value).digest();

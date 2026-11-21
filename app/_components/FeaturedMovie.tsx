@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { GENRES } from "@/lib";
+import { GENRES } from "@/constants";
 import { Button } from "@/components/ui";
 import { ArrowRight, CalendarDays, Star, Armchair } from "lucide-react";
 

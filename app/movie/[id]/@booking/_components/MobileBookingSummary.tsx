@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { money } from "@/lib";
+import { money } from "@/utils";
 import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui";
 import type { ReactNode } from "react";
 

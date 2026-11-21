@@ -4,13 +4,7 @@ import { Button } from "@/components/ui";
 import { useQrScanner } from "../_hooks";
 import { Camera, ScanLine } from "lucide-react";
 
-const labels = {
-  idle: "Enable camera",
-  scanning: "Stop camera",
-  starting: "Starting camera…",
-  stopping: "Stopping camera…",
-  failed: "Camera unavailable",
-};
+import { CAMERA_LABELS } from "@/constants";
 
 export const QrScanner = () => {
   const { status, error, start, stop } = useQrScanner();
@@ -42,7 +36,7 @@ export const QrScanner = () => {
         className="mt-5 h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90"
       >
         <Camera size={17} />
-        {labels[status]}
+        {CAMERA_LABELS[status]}
       </Button>
 
       <p className="mt-4 text-xs leading-5 text-muted-foreground">

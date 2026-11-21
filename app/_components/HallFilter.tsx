@@ -1,4 +1,4 @@
-import { hallIds } from "@/lib";
+import { hallIds } from "@/constants";
 import { Button } from "@/components/ui";
 import { SlidersHorizontal } from "lucide-react";
 

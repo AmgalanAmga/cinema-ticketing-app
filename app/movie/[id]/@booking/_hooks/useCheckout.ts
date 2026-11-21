@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { checkoutSchema } from "@/lib";
+import { checkoutSchema } from "@/schemas";
 
 export type CheckoutType = {
   open: boolean;

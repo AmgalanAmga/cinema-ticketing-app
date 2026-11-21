@@ -1,14 +1,8 @@
-import { hallIds } from "./halls.config";
-import { addDays, localDate, slotInstant, TIMEZONE } from "./cinema-time";
-
-export { addDays, dateLabel, localDate, slotInstant, TIMEZONE } from "./cinema-time";
-
-const DAILY_START_TIMES = ["10:00", "13:00", "16:00", "19:00", "22:00"];
-const SCREENING_HOURS = 3;
-const hourInMilliseconds = 60 * 60 * 1000;
+import { addDays, localDate, dateTimeToTimestamp } from "@/utils";
+import { hallIds, DAILY_START_TIMES, SCREENING_HOURS, HOUR_IN_MS, TIMEZONE } from "@/constants";
 
 export const watchDays = (now = new Date()) => {
-  const today = localDate(now);
+  const today = localDate(now, TIMEZONE);
   const days: string[] = [];
   for (let day = 0; day < 7; day++) {
     days.push(addDays(today, day));
@@ -37,7 +31,7 @@ export const assignHalls = (movies: Movie[]) => {
 
 // Advance the opening movie by one each day, wrapping back to the first.
 const firstMovieIndex = (date: string, movieCount: number) => {
-  const daysSince1970 = Math.floor(Date.parse(date + "T00:00:00Z") / (24 * hourInMilliseconds));
+  const daysSince1970 = Math.floor(Date.parse(date + "T00:00:00Z") / (24 * HOUR_IN_MS));
   return daysSince1970 % movieCount;
 };
 
@@ -69,11 +63,11 @@ export const getShowtimesForMovie = (movieId: number, hall: HallId, date: string
   return schedule.filter(matchesMovie);
 };
 
-export const slotEnd = (date: string, time: string, timezone = TIMEZONE) => slotInstant(date, time, timezone) + SCREENING_HOURS * hourInMilliseconds;
+export const slotEnd = (date: string, time: string, timezone = TIMEZONE) => dateTimeToTimestamp(date, time, timezone) + SCREENING_HOURS * HOUR_IN_MS;
 
 export const hasSlotEnded = (date: string, time: string) => slotEnd(date, time) <= Date.now();
 
-export const isSlotInPast = (date: string, time: string, now = Date.now(), timezone = TIMEZONE) => slotInstant(date, time, timezone) <= now;
+export const isSlotInPast = (date: string, time: string, now = Date.now(), timezone = TIMEZONE) => dateTimeToTimestamp(date, time, timezone) <= now;
 
 export const isValidShowtime = (movieId: number, date: string, time: string, movies: Movie[], now = new Date()) => {
   if (!watchDays(now).includes(date)) return false;

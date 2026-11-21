@@ -13,5 +13,3 @@ export const bookingSchema = checkoutSchema.extend({
   time: z.string(),
   seats: z.array(z.string()),
 });
-
-export const maskPhone = (phone: string) => `•••• ••${phone.slice(-2)}`;

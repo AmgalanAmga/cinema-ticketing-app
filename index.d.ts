@@ -11,7 +11,8 @@ declare global {
     description: string;
   };
 
-  type HallId = keyof typeof import("./lib/halls.config").HALLS;
+  type HallId = keyof typeof import("./constants").HALLS;
+
   type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
   type Movie = {
     id: number;
@@ -22,6 +23,7 @@ declare global {
     vote_average: number;
     genre_ids: number[];
   };
+
   type MovieDetail = Movie & {
     runtime: number;
     genres: { id: number; name: string }[];
@@ -35,6 +37,7 @@ declare global {
       }[];
     };
   };
+
   type Ticket = {
     ticketId: string;
     name: string;

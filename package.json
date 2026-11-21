@@ -8,14 +8,16 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --conditions=react-server --import tsx --test tests/*.test.ts",
-    "format": "prettier --write app components lib README.md"
+    "format": "prettier --write app components constants lib utils README.md"
   },
   "dependencies": {
+    "@date-fns/tz": "1.4.1",
     "@hookform/resolvers": "^7.0.3",
     "@tanstack/react-query": "^5.107.1",
     "@vercel/blob": "2.4.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "date-fns": "4.1.0",
     "framer-motion": "^14.10.1",
     "html-to-image": "^1.11.13",
     "html5-qrcode": "^2.3.8",

@@ -1,5 +1,6 @@
 "use client";
-import { HALLS, getHallSeats } from "@/lib";
+import { HALLS } from "@/constants";
+import { getHallSeats } from "@/lib";
 import { SeatRow } from "./SeatRow";
 import { SeatLegend } from "./SeatLegend";
 type SeatMapType = {

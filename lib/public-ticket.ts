@@ -1,18 +1,18 @@
-import { maskPhone } from "./validation";
+import { maskPhone } from "@/utils";
 
 export const publicTicket = (ticket: Ticket): Ticket => ({
-  ticketId: ticket.ticketId,
   name: ticket.name,
-  phone: maskPhone(ticket.phone),
-  movieId: ticket.movieId,
-  movieTitle: ticket.movieTitle,
-  poster: ticket.poster,
   hall: ticket.hall,
   date: ticket.date,
   time: ticket.time,
-  endTime: ticket.endTime,
   seats: ticket.seats,
   total: ticket.total,
+  poster: ticket.poster,
   status: ticket.status,
+  movieId: ticket.movieId,
+  endTime: ticket.endTime,
+  ticketId: ticket.ticketId,
   createdAt: ticket.createdAt,
+  movieTitle: ticket.movieTitle,
+  phone: maskPhone(ticket.phone),
 });

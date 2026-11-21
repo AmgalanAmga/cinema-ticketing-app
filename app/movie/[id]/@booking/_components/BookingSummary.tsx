@@ -1,6 +1,6 @@
 import { Armchair, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui";
-import { money } from "@/lib";
+import { dateLabel, money } from "@/utils";
 
 import { useBooking } from "./BookingContext";
 
@@ -16,7 +16,7 @@ export const BookingSummary = ({ hall }: BookingSummaryProps) => {
         Your selection
       </div>
       <p className="text-sm text-muted-foreground">
-        {date} · {time || "Choose a showtime"} · Hall {hall}
+        {dateLabel(date, "EEE, MMM d, yyyy")} · {time || "Choose a showtime"} · Hall {hall}
       </p>
       <div className="flex flex-wrap gap-2">
         {seats.length ? (

@@ -1,12 +1,11 @@
-import { assignHalls, isValidShowtime, endTime, getHallSeats, bookingSchema, phoneSchema } from "@/lib";
-import { getMovies, publicTicket, createBooking, getTicketsByPhone, apiError, json, rateLimited, sameOrigin } from "@/lib/server";
+import { assignHalls, isValidShowtime, endTime, getHallSeats } from "@/lib";
+import { bookingSchema, phoneSchema } from "@/schemas";
+import { getMovies, publicTicket, createBooking, getTicketsByPhone, apiError, json } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
 export const POST = async (request: Request) => {
   try {
-    if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
-    if (rateLimited(request, "book", 10)) return json({ error: "Please wait a minute before trying again." }, 429);
     const data = bookingSchema.parse(await request.json());
     if (data.seats.length < 1 || data.seats.length > 8) return json({ error: "Choose between 1 and 8 seats." }, 400);
     const movies = await getMovies();
@@ -46,7 +45,6 @@ export const POST = async (request: Request) => {
 
 export const GET = async (request: Request) => {
   try {
-    if (rateLimited(request, "lookup", 6)) return json({ error: "Too many lookups. Try again in a minute." }, 429);
     const phone = phoneSchema.parse(new URL(request.url).searchParams.get("phone"));
     const tickets = await getTicketsByPhone(phone);
 

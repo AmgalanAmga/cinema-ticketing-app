@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { money, dateLabel } from "@/lib";
+import { money, dateLabel } from "@/utils";
 import { QRCodeSVG } from "qrcode.react";
 import { Clapperboard } from "lucide-react";
 

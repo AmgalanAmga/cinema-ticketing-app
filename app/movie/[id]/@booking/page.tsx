@@ -1,4 +1,4 @@
-import { TIMEZONE } from "@/lib";
+import { TIMEZONE } from "@/constants";
 import { getBookableMovie } from "../_lib";
 import { getWeeklyShowtimes } from "./_lib";
 import { BookingPanel } from "./_components";
