@@ -31,10 +31,14 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
   if (data.seats.some((s) => initial.data.bookedSeats.includes(s.id))) throw createSeatConflictError();
   await saveJSON(ticketPath, ticket);
   try {
-    await saveJSON(name, {
-      bookedSeats: [...initial.data.bookedSeats, ...data.seats.map((seat) => seat.id)],
-      ticketIds: [...(initial.data.ticketIds || []), ticket.ticketId],
-    }, initial);
+    await saveJSON(
+      name,
+      {
+        bookedSeats: [...initial.data.bookedSeats, ...data.seats.map((seat) => seat.id)],
+        ticketIds: [...(initial.data.ticketIds || []), ticket.ticketId],
+      },
+      initial,
+    );
   } catch (error) {
     // del = delete a ticket whose seat reservation failed. Never delete a newer shared seat file.
     const committed = await readJSON<SeatFile>(name, {
@@ -59,6 +63,8 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
 
 export const getTicketsByPhone = async (phone: string) => {
   const index = await readJSON<{ ticketIds: string[] }>(phoneIndexPath(phone), { ticketIds: [] });
+
   const tickets = await Promise.all(index.data.ticketIds.map(getTicket));
+
   return tickets.filter((t): t is Ticket => t !== null).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 };

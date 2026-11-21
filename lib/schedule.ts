@@ -70,15 +70,3 @@ export const getWeeklySchedule = (movies: Movie[], now = new Date()) => getSched
 export const slotEnd = (date: string, time: string) => dateTimeToTimestamp(date, time) + SCREENING_HOURS * HOUR_IN_MS;
 
 export const isSlotInPast = (date: string, time: string, now = Date.now()) => dateTimeToTimestamp(date, time) <= now;
-
-export const isValidShowtime = (movieId: number, date: string, time: string, movies: Movie[], now = new Date()) => {
-  const slot = DAILY_START_TIMES.indexOf(time);
-  if (slot < 0 || !watchDays(now).includes(date) || isSlotInPast(date, time, now.getTime())) return false;
-
-  const halls = assignHalls(movies);
-  const hall = halls[movieId];
-  if (!hall) return false;
-
-  const inHall = (movie: Movie) => halls[movie.id] === hall;
-  return scheduledMovie(movies.filter(inHall), rotationDay(date), slot).id === movieId;
-};

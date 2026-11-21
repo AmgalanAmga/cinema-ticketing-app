@@ -11,6 +11,7 @@ export type CheckoutType = {
   open: boolean;
   title: string;
   movieId: number;
+  hall: HallId;
   seats: SeatInfo[];
   onSuccess: () => void;
   onConflict: () => void;
@@ -19,7 +20,7 @@ export type CheckoutType = {
 
 export type CheckoutFieldsData = z.infer<typeof checkoutSchema>;
 
-export const useCheckout = ({ movieId, date, time, seats, onConflict, onSuccess, onOpenChange }: Omit<CheckoutType, "open" | "title">) => {
+export const useCheckout = ({ movieId, hall, date, time, seats, onConflict, onSuccess, onOpenChange }: Omit<CheckoutType, "open" | "title">) => {
   const router = useRouter();
   const {
     register,
@@ -41,7 +42,8 @@ export const useCheckout = ({ movieId, date, time, seats, onConflict, onSuccess,
           movieId,
           date,
           time,
-          seats: seats.map((s) => s.id),
+          hall,
+          seats,
         }),
       });
       const data = await response.json();

@@ -46,6 +46,7 @@ const BookingContent = ({ movieId, title, hall, days }: BookingPanelType) => {
         {summary}
       </MobileBookingSummary>
       <Checkout
+        hall={hall}
         open={checkout}
         onOpenChange={setCheckout}
         movieId={movieId}

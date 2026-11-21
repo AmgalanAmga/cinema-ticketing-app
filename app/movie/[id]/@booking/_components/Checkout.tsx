@@ -4,9 +4,10 @@ import { dateLabel, money } from "@/utils";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Button } from "@/components/ui";
 import { useCheckout, type CheckoutType } from "../_hooks";
 import { CheckoutFields } from "./CheckoutFields";
-export const Checkout = ({ open, onOpenChange, movieId, title, date, time, seats, onConflict, onSuccess }: CheckoutType) => {
+export const Checkout = ({ open, onOpenChange, movieId, hall, title, date, time, seats, onConflict, onSuccess }: CheckoutType) => {
   const { register, handleSubmit, errors, isSubmitting, submit } = useCheckout({
     movieId,
+    hall,
     date,
     time,
     seats,

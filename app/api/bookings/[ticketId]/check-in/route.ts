@@ -1,24 +1,26 @@
-import { markCheckedIn } from "./_libs";
-import { timingSafeEqual, createHash } from "node:crypto";
-import { checkInSchema } from "./_schemas";
-import { getTicket } from "@/storage";
-import { apiError, json } from "@/lib/api";
 import { slotEnd } from "@/lib";
-export const dynamic = "force-dynamic";
-type PATCHType = { params: Promise<{ ticketId: string }> };
+import { getTicket } from "@/storage";
+import { markCheckedIn } from "./_libs";
+import { checkInSchema } from "./_schemas";
+import { apiError, json } from "@/lib/api";
 
-export const PATCH = async (request: Request, { params }: PATCHType) => {
+export const dynamic = "force-dynamic";
+
+export const PATCH = async (request: Request, { params }: RouteContext<"/api/bookings/[ticketId]/check-in">) => {
   try {
     const { pin } = checkInSchema.parse(await request.json());
-    const secret = process.env.STAFF_PIN;
-    if (!secret) return json({ error: "Staff check-in is not configured." }, 503);
-    const hash = (value: string) => createHash("sha256").update(value).digest();
-    if (!timingSafeEqual(hash(pin), hash(secret))) return json({ error: "Incorrect staff PIN." }, 403);
+
+    if (pin !== process.env.STAFF_PIN) return json({ error: "Incorrect staff PIN." }, 403);
+
     const { ticketId } = await params;
     const ticket = await getTicket(ticketId);
+
     if (!ticket) return json({ error: "Ticket not found." }, 404);
+
     if (ticket.status === "used") return json({ error: "This ticket has already been checked in." }, 409);
+    
     if (slotEnd(ticket.date, ticket.time) <= Date.now()) return json({ error: "This ticket has expired." }, 400);
+
     try {
       await markCheckedIn(ticketId);
     } catch (error) {
@@ -27,6 +29,7 @@ export const PATCH = async (request: Request, { params }: PATCHType) => {
       }
       throw error;
     }
+
     return json({ status: "used" });
   } catch (error) {
     return apiError(error);
