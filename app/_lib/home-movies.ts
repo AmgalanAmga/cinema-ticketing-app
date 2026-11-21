@@ -17,13 +17,17 @@ export const getHomeMovies = async () => {
   const hero = movies[0];
   const halls = assignHalls(movies);
   const days = watchDays();
+
   const genreName = (id: number) => GENRES[id];
+
   const makeMovieCard = (movie: Movie) => ({
     movie,
     hall: halls[movie.id],
     genre: movie.genre_ids.map(genreName).filter(Boolean).slice(0, 2).join(" · "),
     nextSlot: nextShowtimeLabel(movie, halls[movie.id], days, movies),
   });
+
   const items = movies.map(makeMovieCard);
+
   return { hero, items };
 };

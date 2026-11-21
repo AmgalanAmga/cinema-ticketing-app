@@ -1,1 +1,1 @@
-export { ScannerLoader } from "./ScannerLoader";
+export { QrScanner } from "./QrScanner";

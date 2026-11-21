@@ -1,5 +1,12 @@
-import { isTicketId } from "@/lib";
-export const isTicketDetailsPath = (pathname: string) => {
-  const parts = pathname.split("/");
-  return parts.length === 4 && parts[1] === "ticket" && isTicketId(parts[2]) && parts[3] === "details";
+export const getTicketPath = (text: string) => {
+  try {
+    const { pathname } = new URL(text);
+    const ticketId = pathname.split("/")[2];
+    if (!ticketId) return null;
+
+    const ticketPath = `/ticket/${ticketId}/details`;
+    return pathname === ticketPath ? ticketPath : null;
+  } catch {
+    return null;
+  }
 };

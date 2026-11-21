@@ -1,4 +1,4 @@
-import { ScannerLoader } from "./_components";
+import { QrScanner } from "./_components";
 
 export const metadata = { title: "Scan a ticket" };
 
@@ -9,7 +9,7 @@ const ScanPage = () => {
       <h1 className="mb-3 mt-2 text-4xl font-bold">Scan. Check. Enjoy.</h1>
       <p className="mb-8 text-sm text-muted-foreground">Scan a guest’s ticket to view their booking. Staff PIN is required to check in.</p>
 
-      <ScannerLoader />
+      <QrScanner />
     </div>
   );
 };

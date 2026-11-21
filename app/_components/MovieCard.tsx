@@ -35,6 +35,7 @@ export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {
           <ArrowUpRight size={18} />
         </span>
       </div>
+      
       <p className="mx-3 mt-3 leading-snug text-base font-semibold group-hover:text-accent-ink">{movie.title}</p>
       <p className="mx-3 mb-3 mt-1 text-xs text-muted-foreground">{genre}</p>
       <p className="mx-3 mt-auto flex border-t border-dashed pt-3 items-center gap-1.5 text-xs text-muted-foreground">

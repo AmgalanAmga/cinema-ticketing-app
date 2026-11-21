@@ -1,10 +1,10 @@
 "use client";
 
-import { useMovieFilters, type MovieListItem } from "../_hooks";
 import { Search } from "lucide-react";
 import { MovieCard } from "./MovieCard";
 import { HallFilter } from "./HallFilter";
 import { Input, Button } from "@/components/ui";
+import { useMovieFilters, type MovieListItem } from "../_hooks";
 
 type MovieBrowserType = { items: MovieListItem[] };
 

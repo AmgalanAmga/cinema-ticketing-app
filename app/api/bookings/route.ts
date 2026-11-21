@@ -1,6 +1,8 @@
-import { getMovies, publicTicket, createBooking, getTicketsByPhone, apiError, json, rateLimited, sameOrigin } from "@/lib/server";
 import { assignHalls, isValidShowtime, endTime, getHallSeats, bookingSchema, phoneSchema } from "@/lib";
+import { getMovies, publicTicket, createBooking, getTicketsByPhone, apiError, json, rateLimited, sameOrigin } from "@/lib/server";
+
 export const dynamic = "force-dynamic";
+
 export const POST = async (request: Request) => {
   try {
     if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
@@ -21,6 +23,7 @@ export const POST = async (request: Request) => {
     const seats = allSeats.filter((s) => data.seats.includes(s.id));
     if (seats.length !== data.seats.length) return json({ error: "One or more seats do not exist in this hall." }, 400);
     // Never trust a browser-supplied price, movie title, or hall. Compute them here.
+
     const ticket = await createBooking({
       name: data.name,
       phone: data.phone,
@@ -34,19 +37,20 @@ export const POST = async (request: Request) => {
       seats,
       total: seats.reduce((sum, s) => sum + s.price, 0),
     });
+
     return json({ ticketId: ticket.ticketId }, 201);
   } catch (error) {
     return apiError(error);
   }
 };
+
 export const GET = async (request: Request) => {
   try {
     if (rateLimited(request, "lookup", 6)) return json({ error: "Too many lookups. Try again in a minute." }, 429);
     const phone = phoneSchema.parse(new URL(request.url).searchParams.get("phone"));
     const tickets = await getTicketsByPhone(phone);
-    return json({
-      tickets: tickets.map(publicTicket),
-    });
+
+    return json({ tickets: tickets.map(publicTicket) });
   } catch (error) {
     return apiError(error);
   }

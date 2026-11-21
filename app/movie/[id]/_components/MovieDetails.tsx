@@ -1,15 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Clock3, Star } from "lucide-react";
-import { HallBadge } from "../../../_components";
+import Image from "next/image";
 import { Trailer } from "./Trailer";
+import { HallBadge } from "../../../_components";
+import { ArrowLeft, Clock3, Star } from "lucide-react";
+
 type MovieDetailsType = {
-  movie: MovieDetail;
   hall: HallId;
+  movie: MovieDetail;
 };
 
 export const MovieDetails = ({ movie, hall }: MovieDetailsType) => {
   const video = movie.videos.results.find((v) => v.site === "YouTube" && v.type === "Trailer");
+  
   return (
     <section className="relative overflow-hidden bg-zinc-950 text-white">
       {movie.backdrop_path && (

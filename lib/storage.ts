@@ -1,5 +1,4 @@
 import "server-only";
-import { isTicketId } from "./ticket-id";
 import { put, head, del, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 import { mkdir, readFile, writeFile, rename, unlink } from "node:fs/promises";
 import path from "node:path";
@@ -158,7 +157,8 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
   });
 };
 export const getTicket = async (ticketId: string): Promise<Ticket | null> => {
-  if (!isTicketId(ticketId)) return null;
+  // Ticket IDs become filenames in storage.
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(ticketId)) return null;
   const ticket = (await readJSON<Ticket | null>(`tickets/${ticketId}.json`, null)).data;
   if (!ticket) return null;
   // A prepared ticket is not valid until its seats are committed in the showtime file.

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { Button } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui";
 import { Clapperboard, ScanLine, Ticket } from "lucide-react";
 
 export const Navbar = () => {
@@ -38,7 +38,7 @@ export const Navbar = () => {
               <ScanLine />
             </Link>
           </Button>
-          
+
           <ThemeToggle />
         </div>
       </nav>

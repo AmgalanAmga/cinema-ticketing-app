@@ -1,6 +1,6 @@
-import { TicketCard } from "./_components";
 import { loadTicket } from "./_lib";
 export const dynamic = "force-dynamic";
+import { TicketCard } from "./_components";
 
 export const metadata = {
   title: "Your ticket",
@@ -11,6 +11,7 @@ type TicketPageType = { params: Promise<{ ticketId: string }> };
 
 const TicketPage = async ({ params }: TicketPageType) => {
   const { ticketId } = await params;
+
   const ticket = await loadTicket(ticketId);
   const base = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   const ticketUrl = new URL(`ticket/${ticketId}/details`, base.endsWith("/") ? base : base + "/");
@@ -22,6 +23,7 @@ const TicketPage = async ({ params }: TicketPageType) => {
         <h1 className="mt-3 text-3xl font-bold">Your movie night, confirmed.</h1>
         <p className="mt-3 text-sm text-muted-foreground">Save your ticket and we’ll see you at the cinema.</p>
       </div>
+      
       <TicketCard ticket={ticket} url={ticketUrl.href} />
     </div>
   );

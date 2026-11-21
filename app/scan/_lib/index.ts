@@ -1,1 +1,2 @@
-export { isTicketDetailsPath } from "./ticket-path";
+export { getCameraError } from "./camera-error";
+export { getTicketPath } from "./ticket-path";
