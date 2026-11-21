@@ -1,1 +1,1 @@
-export { type MovieListItem, useMovieFilters } from "./useMovieFilters";
+export { useMovieFilters } from "./useMovieFilters";

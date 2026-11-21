@@ -7,7 +7,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const TicketPage = async ({ params }: { params: Promise<{ ticketId: string }> }) => {
+const TicketPage = async ({ params }: PageProps<"/ticket/[ticketId]">) => {
   const { ticketId } = await params;
 
   const ticket = await loadTicket(ticketId);

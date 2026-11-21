@@ -1,5 +1,5 @@
-import { dateLabel } from "@/utils";
 import Link from "next/link";
+import { dateLabel } from "@/utils";
 import { ArrowRight } from "lucide-react";
 
 export const TicketLookupResults = ({ tickets }: { tickets: Ticket[] | null }) => (

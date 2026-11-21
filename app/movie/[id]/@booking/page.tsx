@@ -4,7 +4,7 @@ import { BookingPanel } from "./_components";
 
 export const dynamic = "force-dynamic";
 
-const BookingPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+const BookingPage = async ({ params }: PageProps<"/movie/[id]">) => {
   const { id } = await params;
 
   const { movie, movies, hall } = await getBookableMovie(id);

@@ -4,49 +4,62 @@ declare global {
   type Hall = {
     rows: number;
     columns: number;
-    aislesAfter: number[];
     removed: string[];
     vipRows: string[];
     staggered: boolean;
+    aislesAfter: number[];
   };
 
   type HallId = keyof typeof import("./constants").HALLS;
 
   type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
-  
+
   type Movie = {
     id: number;
     title: string;
     overview: string;
+    genre_ids: number[];
+    vote_average: number;
     poster_path: string | null;
     backdrop_path: string | null;
-    vote_average: number;
-    genre_ids: number[];
+  };
+
+  type MovieListItem = {
+    movie: Movie;
+    hall: HallId;
+    genre: string;
+    nextSlot: string;
   };
 
   type MovieDetail = Movie & {
     runtime: number;
     genres: { name: string }[];
-    videos: { results: { key: string; site: string; type: string }[] };
+    videos: {
+      results: {
+        key: string;
+        site: string;
+        type: string;
+      }[];
+    };
     credits: {
       cast: { name: string }[];
     };
   };
 
   type Ticket = {
-    ticketId: string;
     name: string;
-    phone: string;
-    movieId: number;
-    movieTitle: string;
-    poster: string | null;
     hall: HallId;
     date: string;
     time: string;
-    endTime: string;
-    seats: SeatInfo[];
+    phone: string;
     total: number;
-    status: "valid" | "used";
+    movieId: number;
+    endTime: string;
+    ticketId: string;
+    seats: SeatInfo[];
     createdAt: string;
+    movieTitle: string;
+    poster: string | null;
+    status: "valid" | "used";
   };
 }

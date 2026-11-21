@@ -1,11 +1,4 @@
-import type { ReactNode } from "react";
-
-type MovieLayoutType = {
-  booking: ReactNode;
-  children: ReactNode;
-};
-
-const MovieLayout = ({ children, booking }: MovieLayoutType) => {
+const MovieLayout = ({ booking, children }: LayoutProps<"/movie/[id]">) => {
   return (
     <div className="pb-20 lg:pb-0">
       {children}

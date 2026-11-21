@@ -1,7 +1,5 @@
 import { useState } from "react";
 
-export type MovieListItem = { movie: Movie; hall: HallId; genre: string; nextSlot: string };
-
 export const useMovieFilters = (items: MovieListItem[]) => {
   const [hall, setHall] = useState("all");
   const [search, setSearch] = useState("");

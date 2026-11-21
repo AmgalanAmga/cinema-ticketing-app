@@ -1,9 +1,9 @@
-import { getBookableMovie, getMovie } from "./_libs";
 import { MovieDetails } from "./_components";
+import { getBookableMovie, getMovie } from "./_libs";
 
 export const dynamic = "force-dynamic";
 
-const MoviePage = async ({ params }: { params: Promise<{ id: string }> }) => {
+const MoviePage = async ({ params }: PageProps<"/movie/[id]">) => {
   const { id } = await params;
 
   const { movie: catalogMovie, hall } = await getBookableMovie(id);

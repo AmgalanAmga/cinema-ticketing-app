@@ -1,11 +1,35 @@
 "use client";
 
-import { MovieSectionError } from "../_components";
+import Link from "next/link";
+import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui";
 
-type ErrorType = { error: Error & { digest?: string }; reset: () => void };
+const ErrorBoundary = ({ reset }: { reset: () => void }) => {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
 
-const Error = ({ reset }: ErrorType) => {
-  return <MovieSectionError title="Booking is temporarily unavailable." description="We couldn’t load the booking section. Please try again." reset={reset} />;
+  const retry = () => {
+    startTransition(() => {
+      router.refresh();
+      reset();
+    });
+  };
+
+  return (
+    <section role="alert" className="mx-auto max-w-3xl rounded-2xl border p-8 text-center">
+      <h2 className="text-2xl font-semibold">Booking is temporarily unavailable.</h2>
+      <p className="my-5 text-sm leading-6 text-muted-foreground">We couldn’t load the booking section. Please try again.</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button onClick={retry} disabled={pending}>
+          {pending ? "Retrying…" : "Try again"}
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/">Back to movies</Link>
+        </Button>
+      </div>
+    </section>
+  );
 };
 
-export default Error;
+export default ErrorBoundary;
