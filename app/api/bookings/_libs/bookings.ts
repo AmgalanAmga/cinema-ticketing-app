@@ -1,5 +1,13 @@
 import { randomUUID } from "node:crypto";
-import { deleteJSON, getTicket, readJSON, saveJSON, SeatConflictError, seatPath, updateJSON, type SeatFile } from "@/lib/server";
+import { deleteJSON, getTicket, readJSON, saveJSON, seatPath, updateJSON, type SeatFile } from "@/lib/server";
+
+const createSeatConflictError = () => {
+  const error = new Error("Some of your seats were just booked. Please choose another seat.");
+
+  error.name = "SeatConflictError";
+
+  return error;
+};
 
 // Keep the existing Mongolian phone index so older tickets remain searchable.
 const phoneIndexPath = (phone: string) => `phones/976${phone}.json`;
@@ -20,16 +28,13 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
   const ticketPath = `tickets/${ticket.ticketId}.json`;
   // Follow the data flow: check seats -> save ticket -> reserve seats -> update phone index.
   const initial = await readJSON<SeatFile>(name, { bookedSeats: [] });
-  if (data.seats.some((s) => initial.data.bookedSeats.includes(s.id))) throw new SeatConflictError();
+  if (data.seats.some((s) => initial.data.bookedSeats.includes(s.id))) throw createSeatConflictError();
   await saveJSON(ticketPath, ticket);
   try {
-    await updateJSON<SeatFile>(name, { bookedSeats: [] }, (old) => {
-      if (data.seats.some((s) => old.bookedSeats.includes(s.id))) throw new SeatConflictError();
-      return {
-        bookedSeats: [...old.bookedSeats, ...data.seats.map((s) => s.id)],
-        ticketIds: [...(old.ticketIds || []), ticket.ticketId],
-      };
-    });
+    await saveJSON(name, {
+      bookedSeats: [...initial.data.bookedSeats, ...data.seats.map((seat) => seat.id)],
+      ticketIds: [...(initial.data.ticketIds || []), ticket.ticketId],
+    }, initial);
   } catch (error) {
     // del = delete a ticket whose seat reservation failed. Never delete a newer shared seat file.
     const committed = await readJSON<SeatFile>(name, {
@@ -42,6 +47,7 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
     // If the network outcome is unknown, preserve the prepared ticket for reconciliation.
     if (committed) {
       await deleteJSON(ticketPath).catch(() => undefined);
+      if (data.seats.some((seat) => committed.data.bookedSeats.includes(seat.id))) throw createSeatConflictError();
     }
     throw error;
   }

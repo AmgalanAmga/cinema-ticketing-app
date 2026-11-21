@@ -9,10 +9,9 @@ export type BookingPanelType = {
   hall: HallId;
   days: string[];
   schedule: Record<string, BookingSlot[]>;
-  timezone: string;
 };
 
-export const useBookingSelection = ({ movieId, hall, days, schedule, timezone }: Omit<BookingPanelType, "title">) => {
+export const useBookingSelection = ({ movieId, hall, days, schedule }: Omit<BookingPanelType, "title">) => {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [checkout, setCheckout] = useState(false);
@@ -45,7 +44,7 @@ export const useBookingSelection = ({ movieId, hall, days, schedule, timezone }:
   useEffect(notifySeatConflict, [selectionChanged]);
   const slots = schedule[date].map((s) => ({
     ...s,
-    started: now === null ? s.started : isSlotInPast(date, s.time, now, timezone),
+    started: now === null ? s.started : isSlotInPast(date, s.time, now),
   }));
   const started = slots.find((s) => s.time === time)?.started;
   const ready = !!time && !started && !availability.isPending && !availability.isError;

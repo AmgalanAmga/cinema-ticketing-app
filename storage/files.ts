@@ -1,6 +1,7 @@
 import "server-only";
-import type { Snapshot } from "./snapshot";
 import { put, head, del, BlobNotFoundError } from "@vercel/blob";
+
+type Snapshot<T> = { data: T; etag?: string; exists: boolean };
 
 export const readJSON = async <T>(name: string, fallback: T): Promise<Snapshot<T>> => {
   try {

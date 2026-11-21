@@ -6,7 +6,6 @@ export const HALLS = {
     removed: [],
     vipRows: ["G", "H"],
     staggered: false,
-    description: "The grand auditorium",
   },
   B: {
     rows: 10,
@@ -15,7 +14,6 @@ export const HALLS = {
     removed: ["A1", "A2", "A13", "A14", "B1", "B14"],
     vipRows: ["E", "F"],
     staggered: false,
-    description: "A bigger picture",
   },
   C: {
     rows: 6,
@@ -24,7 +22,6 @@ export const HALLS = {
     removed: [],
     vipRows: ["A", "F"],
     staggered: true,
-    description: "An intimate escape",
   },
 } satisfies Record<string, Hall>;
 

@@ -8,12 +8,12 @@ declare global {
     removed: string[];
     vipRows: string[];
     staggered: boolean;
-    description: string;
   };
 
   type HallId = keyof typeof import("./constants").HALLS;
 
   type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
+  
   type Movie = {
     id: number;
     title: string;
@@ -26,15 +26,10 @@ declare global {
 
   type MovieDetail = Movie & {
     runtime: number;
-    genres: { id: number; name: string }[];
+    genres: { name: string }[];
     videos: { results: { key: string; site: string; type: string }[] };
     credits: {
-      cast: {
-        id: number;
-        name: string;
-        character: string;
-        profile_path: string | null;
-      }[];
+      cast: { name: string }[];
     };
   };
 

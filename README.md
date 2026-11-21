@@ -56,7 +56,7 @@ Each JSON file is a small JavaScript object saved as text:
 
 For example, `showtimes/123/2026-11-09/19:00.json` belongs to exactly one movie screening. A seat ID like `E4` means row E, seat 4. Ticket IDs are random Nano IDs, not predictable counters.
 
-The booking flow is: read seats → reject conflicts → save ticket → conditionally update seats → update the phone index. A ticket is readable only after its ID appears in the committed screening file. Two simultaneous requests cannot overwrite each other's reservations: existing files use ETag `ifMatch`, and initial creation uses `allowOverwrite: false`. Competing updates retry up to five times.
+The booking flow is: read seats → reject conflicts → save ticket → conditionally update seats → update the phone index. A ticket is readable only after its ID appears in the committed screening file. Two simultaneous requests cannot overwrite each other's reservations: existing files use ETag `ifMatch`, and initial creation uses `allowOverwrite: false`. Each update attempts one conditional write.
 
 `fetch` uses `cache: "no-store"` plus Blob's private `cache=0` origin-read query. JSON uploads use `cacheControlMaxAge: 0`. This avoids stale seats and check-in status.
 
@@ -75,7 +75,7 @@ Phone-only lookup is intentionally simple for this lesson; knowing a number is n
 5. `app/movie/[id]/@booking/_components/BookingContext.tsx` and `app/movie/[id]/@booking/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
 6. `app/movie/[id]/@booking/_components/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
 7. `app/api/bookings/route.ts`: validate input and calculate the authoritative price.
-8. `storage/files.ts` reads and writes JSON. `storage/update-json.ts` retries conflicting writes.
+8. `storage/files.ts` reads and writes JSON. `storage/update-json.ts` reads the current version and saves the updated JSON once.
 9. `app/ticket/[ticketId]/_components/TicketCard.tsx` and `app/scan/_components/QrScanner.tsx`: QR, export, share, and scan.
 
 shadcn components were generated with `npx shadcn@latest init` and `npx shadcn@latest add`. They use the Radix Nova preset. Styling is Tailwind utilities and generated theme variables in `app/globals.css` only.

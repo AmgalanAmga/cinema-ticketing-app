@@ -9,7 +9,6 @@ export const dynamic = "force-dynamic";
 export const POST = async (request: Request) => {
   try {
     const data = bookingSchema.parse(await request.json());
-    if (data.seats.length < 1 || data.seats.length > 8) return json({ error: "Choose between 1 and 8 seats." }, 400);
     const movies = await getMovies();
     if (!isValidShowtime(data.movieId, data.date, data.time, movies))
       return json(

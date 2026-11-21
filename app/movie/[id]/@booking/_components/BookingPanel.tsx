@@ -1,4 +1,5 @@
 "use client";
+import { TIMEZONE } from "@/constants";
 import { ScreeningSeats } from "./ScreeningSeats";
 import { ShowtimePicker } from "./ShowtimePicker";
 import { BookingSummary } from "./BookingSummary";
@@ -13,7 +14,7 @@ export const BookingPanel = (props: BookingPanelType) => (
   </BookingProvider>
 );
 
-const BookingContent = ({ movieId, title, hall, days, timezone }: BookingPanelType) => {
+const BookingContent = ({ movieId, title, hall, days }: BookingPanelType) => {
   const { date, chooseDate, time, chooseTime, checkout, setCheckout, availability, slots, seats, total, clear } = useBooking();
   const summary = <BookingSummary hall={hall} />;
   const handleSeatConflict = () => {
@@ -25,7 +26,7 @@ const BookingContent = ({ movieId, title, hall, days, timezone }: BookingPanelTy
       <div className="mb-6 flex items-center gap-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">01</span>
         <h2 className="text-xl font-semibold">Pick your moment</h2>
-        <span className="ml-auto text-xs text-muted-foreground">{timezone}</span>
+        <span className="ml-auto text-xs text-muted-foreground">{TIMEZONE}</span>
       </div>
       <ShowtimePicker days={days} date={date} time={time} slots={slots} onDate={chooseDate} onTime={chooseTime} />
       <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">

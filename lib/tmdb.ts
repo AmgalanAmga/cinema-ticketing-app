@@ -15,5 +15,3 @@ export const requestMovieData = async <T>(path: string): Promise<T> => {
 };
 
 export const getMovies = cache(async () => (await requestMovieData<{ results: Movie[] }>("/movie/now_playing?language=en-US&page=1")).results);
-
-export const imageUrl = (path: string | null, size = "w500") => (path ? `https://image.tmdb.org/t/p/${size}${path}` : null);
