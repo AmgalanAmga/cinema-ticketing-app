@@ -1,6 +1,6 @@
 export const money = (value: number) =>
-  new Intl.NumberFormat("en-US", {
-    currency: "USD",
+  new Intl.NumberFormat("mn-MN", {
+    currency: "MNT",
     style: "currency",
     maximumFractionDigits: 0,
   }).format(value);

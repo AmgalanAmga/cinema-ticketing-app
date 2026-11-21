@@ -69,7 +69,7 @@ Phone-only lookup is intentionally simple for this lesson; knowing a number is n
 ## Learn the code in this order
 
 1. `constants/halls.ts`: data creates rows, aisles, missing seats, and VIP seating.
-2. `constants/pricing.ts`: standard $8 and VIP $14.
+2. `constants/pricing.ts`: standard ₮20,000 and VIP ₮40,000.
 3. `lib/schedule.ts`: movie assignment, seven dates, five three-hour slots, and timezone conversion.
 4. `lib/tmdb.ts`: server-only, hourly-cached TMDB requests.
 5. `app/movie/[id]/@booking/_components/BookingContext.tsx` and `app/movie/[id]/@booking/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
