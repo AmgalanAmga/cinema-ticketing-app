@@ -19,7 +19,7 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
 
           <footer className="mx-auto mt-20 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t px-6 py-8 text-xs text-muted-foreground">
             <p>© {new Date().getFullYear()} CineSeat. Made for the big screen.</p>
-            <p>Ulaanbaatar · Three halls. Endless stories.</p>
+            <p>Ulaanbaatar · Five halls. Endless stories.</p>
             <p>Movie data by TMDB. Not endorsed by TMDB.</p>
           </footer>
         </Providers>

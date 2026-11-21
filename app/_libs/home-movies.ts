@@ -11,7 +11,7 @@ export const getHomeMovies = async () => {
   const genreName = (id: number) => GENRES[id];
 
   const makeMovieCard = (movie: Movie) => {
-    const upcoming = (slot: (typeof screenings)[number]) => slot.movieId === movie.id && !slot.started;
+    const upcoming = (slot: Screening) => slot.movieId === movie.id && !slot.started;
     const next = screenings.find(upcoming);
     const day = next && (next.date === days[0] ? "Today" : dateLabel(next.date));
     return {

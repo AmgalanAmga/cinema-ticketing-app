@@ -23,6 +23,22 @@ export const HALLS = {
     vipRows: ["A", "F"],
     staggered: true,
   },
+  D: {
+    rows: 8,
+    columns: 10,
+    aislesAfter: [5],
+    removed: [],
+    vipRows: ["G", "H"],
+    staggered: false,
+  },
+  E: {
+    rows: 7,
+    columns: 12,
+    aislesAfter: [6],
+    removed: [],
+    vipRows: ["F", "G"],
+    staggered: false,
+  },
 } satisfies Record<string, Hall>;
 
 export const hallIds = Object.keys(HALLS) as HallId[];

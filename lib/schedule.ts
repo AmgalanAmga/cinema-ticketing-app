@@ -3,16 +3,18 @@ import { calendarDate } from "@/utils";
 import { hallIds, TIMEZONE } from "@/constants";
 import { addDays, differenceInCalendarDays, format, parseISO } from "date-fns";
 
+const zone = { in: tz(TIMEZONE) };
+const rotationStart = calendarDate("1970-01-01");
+
 const HOUR_IN_MS = 3_600_000;
 
 const SCREENING_HOURS = 3;
 
 const DAILY_START_TIMES = ["10:00", "13:00", "16:00", "19:00", "22:00"];
 
-const dateTimeToTimestamp = (date: string, time: string) => parseISO(`${date}T${time}`, { in: tz(TIMEZONE) }).getTime();
+const dateTimeToTimestamp = (date: string, time: string) => parseISO(`${date}T${time}`, zone).getTime();
 
 export const watchDays = (now = new Date()) => {
-  const zone = { in: tz(TIMEZONE) };
   const dayAt = (_: unknown, offset: number) => format(addDays(now, offset, zone), "yyyy-MM-dd", zone);
   return Array.from({ length: 7 }, dayAt);
 };
@@ -24,8 +26,6 @@ export const endTime = (time: string) => {
   return String(endHour).padStart(2, "0") + ":00";
 };
 
-const byMovieId = (first: Movie, second: Movie) => first.id - second.id;
-
 export const assignHalls = (movies: Movie[]) => {
   const assignments: Record<number, HallId> = {};
 
@@ -36,22 +36,30 @@ export const assignHalls = (movies: Movie[]) => {
   return assignments;
 };
 
+// Each day the next movie opens the hall, then each showtime advances one place.
+const scheduledMovie = (lineup: Movie[], day: number, slot: number) => lineup[(day + slot) % lineup.length];
+
+const rotationDay = (date: string) => differenceInCalendarDays(calendarDate(date), rotationStart);
+
 export const getWeeklySchedule = (movies: Movie[], now = new Date()) => {
   const days = watchDays(now);
   const halls = assignHalls(movies);
-  const screenings: { movieId: number; date: string; time: string; endTime: string; started: boolean }[] = [];
+  const screenings: Screening[] = [];
+  const lineups = new Map<HallId, Movie[]>();
+  for (const movie of movies) {
+    const hall = halls[movie.id];
+    const lineup = lineups.get(hall);
+    if (lineup) lineup.push(movie);
+    else lineups.set(hall, [movie]);
+  }
 
-  for (const hall of hallIds) {
-    const inHall = (movie: Movie) => halls[movie.id] === hall;
-    const lineup = movies.filter(inHall).sort(byMovieId);
-    if (lineup.length === 0) continue;
-
-    for (const date of days) {
-      // Advance the opening movie by one each day, then cycle through the lineup.
-      const dayNumber = differenceInCalendarDays(calendarDate(date), calendarDate("1970-01-01"));
-      for (const [slot, time] of DAILY_START_TIMES.entries()) {
-        const movie = lineup[(dayNumber + slot) % lineup.length];
-        screenings.push({ movieId: movie.id, date, time, endTime: endTime(time), started: isSlotInPast(date, time, now.getTime()) });
+  for (const date of days) {
+    const day = rotationDay(date);
+    for (const [slot, time] of DAILY_START_TIMES.entries()) {
+      const showtime = { date, time, endTime: endTime(time), started: isSlotInPast(date, time, now.getTime()) };
+      for (const lineup of lineups.values()) {
+        const movie = scheduledMovie(lineup, day, slot);
+        screenings.push({ movieId: movie.id, ...showtime });
       }
     }
   }
@@ -63,7 +71,13 @@ export const slotEnd = (date: string, time: string) => dateTimeToTimestamp(date,
 export const isSlotInPast = (date: string, time: string, now = Date.now()) => dateTimeToTimestamp(date, time) <= now;
 
 export const isValidShowtime = (movieId: number, date: string, time: string, movies: Movie[], now = new Date()) => {
-  const { screenings } = getWeeklySchedule(movies, now);
-  const matches = (slot: (typeof screenings)[number]) => slot.movieId === movieId && slot.date === date && slot.time === time && !slot.started;
-  return screenings.some(matches);
+  const slot = DAILY_START_TIMES.indexOf(time);
+  if (slot < 0 || !watchDays(now).includes(date) || isSlotInPast(date, time, now.getTime())) return false;
+
+  const halls = assignHalls(movies);
+  const hall = halls[movieId];
+  if (!hall) return false;
+
+  const inHall = (movie: Movie) => halls[movie.id] === hall;
+  return scheduledMovie(movies.filter(inHall), rotationDay(date), slot).id === movieId;
 };
