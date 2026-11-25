@@ -12,7 +12,6 @@ export const readJSON = async <T>(name: string) => {
 };
 
 export const saveJSON = async <T>(name: string, data: T, etag?: string) => {
-  // For an update, only replace the version we read. A missing file must still be new.
   await put(name, JSON.stringify(data), {
     access: "private",
     addRandomSuffix: false,
