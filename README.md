@@ -70,8 +70,8 @@ Conditional writes protect an individual file; they do not make several files on
 2. `constants/pricing.ts`: standard ₮20,000 and VIP ₮40,000.
 3. `lib/schedule.ts`: movie assignment, seven dates, five daily start times, and timezone conversion.
 4. `lib/tmdb.ts`: server-only, hourly-cached TMDB requests.
-5. `app/movie/[id]/@booking/_components/BookingContext.tsx` and `app/movie/[id]/@booking/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
-6. `app/movie/[id]/@booking/_components/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
+5. `app/movie/[id]/_components/panel/BookingContext.tsx` and `app/movie/[id]/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
+6. `app/movie/[id]/_components/panel/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
 7. `actions/book-ticket.ts`: validate the screening and submit the booking.
 8. `storage/files.ts` reads and writes JSON. `storage/update-json.ts` reads the current version and saves the updated JSON once.
 9. `app/ticket/[ticketId]/_components/TicketCard.tsx` and `app/scan/_components/QrScanner.tsx`: QR, export, share, and scan.
@@ -106,15 +106,3 @@ npm test        # Hall layout regression test
 npm run lint
 npm run build
 ```
-
-## Parallel routes on the movie page
-
-`/movie/[id]` combines two independent sections in `app/movie/[id]/layout.tsx`:
-
-- `page.tsx` is the implicit `children` slot: details, cast, and trailer.
-- `@booking/page.tsx` is the `booking` slot: showtimes, seats, and checkout. The `@booking` folder does not add a URL segment.
-- Each slot has its own `loading.tsx` and `error.tsx`. A failed details request leaves booking usable; a booking render failure leaves details visible. Both depend on the catalog, so a catalog outage can affect both.
-- Retry refreshes server output and resets the error boundary. Seat availability and checkout request errors continue to use their existing inline handling.
-- Both slots validate movie IDs through the request-cached `app/movie/[id]/_libs/movie-page.ts`. Invalid or unlisted movies return not-found UI. Each `default.tsx` also returns not-found for unmatched routes.
-
-To manually check isolation, temporarily throw an error inside either slot page after validating the movie, then open a valid movie URL. Only that section should show its retry card. Remove the throw and click Try again. Also check a direct URL reload, navigation between two movies, and an invalid movie ID.
