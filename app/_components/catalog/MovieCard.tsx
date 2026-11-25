@@ -38,10 +38,10 @@ export const MovieCard = ({ movie, hall, genre, nextSlot }: MovieCardType) => {
         </span>
       </div>
 
-      <p className="mx-3 mt-3 leading-snug text-base font-semibold group-hover:text-accent-ink">{movie.title}</p>
+      <p className="mx-3 mt-3 leading-snug text-base font-semibold group-hover:text-primary dark:group-hover:text-stone-200">{movie.title}</p>
       <p className="mx-3 mb-3 mt-1 text-xs text-muted-foreground">{genre}</p>
       <p className="mx-3 mt-auto flex border-t border-dashed pt-3 items-center gap-1.5 text-xs text-muted-foreground">
-        <Clock3 size={14} className="shrink-0 text-accent-ink" />
+        <Clock3 size={14} className="shrink-0 text-primary dark:text-stone-200" />
         {nextSlot}
       </p>
     </Link>

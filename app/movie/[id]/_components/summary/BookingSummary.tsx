@@ -10,7 +10,7 @@ export const BookingSummary = ({ hall }: { hall: HallId }) => {
   return (
     <div className="space-y-5">
       <div className="flex items-center gap-2 text-sm font-semibold">
-        <Armchair size={18} className="text-accent-ink" />
+        <Armchair size={18} className="text-primary dark:text-stone-200" />
         Your selection
       </div>
       <p className="text-sm text-muted-foreground">
@@ -21,7 +21,7 @@ export const BookingSummary = ({ hall }: { hall: HallId }) => {
           seats.map((s) => (
             <span
               key={s.id}
-              className={`rounded-lg border px-3 py-2 text-xs ${s.type === "vip" ? "border-foreground/40 text-foreground" : "border-primary/30 text-accent-ink"}`}
+              className={`rounded-lg border px-3 py-2 text-xs ${s.type === "vip" ? "border-foreground/40 text-foreground" : "border-primary/30 text-primary dark:text-stone-200"}`}
             >
               {s.id} · {money(s.price)}
             </span>

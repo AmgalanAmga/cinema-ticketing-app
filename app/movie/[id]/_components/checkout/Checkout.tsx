@@ -38,7 +38,7 @@ export const Checkout = ({ open, onOpenChange, movieId, hall, title, date, time,
         <form onSubmit={handleSubmit(submit)} className="space-y-4">
           <CheckoutFields register={register} errors={errors} />
           {errors.root && (
-            <p role="alert" className="text-sm text-accent-ink">
+            <p role="alert" className="text-sm text-primary dark:text-stone-200">
               {errors.root.message}
             </p>
           )}

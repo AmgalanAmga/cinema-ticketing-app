@@ -20,7 +20,7 @@ export const ShowtimePicker = ({ days, date, time, dailyTime, started, onDate, o
         disabled={started}
         variant="outline"
         onClick={() => onTime(dailyTime)}
-        className={`h-12 ${time === dailyTime ? "border-primary bg-primary/10 text-accent-ink" : ""}`}
+        className={`h-12 ${time === dailyTime ? "border-primary bg-primary/10 text-primary dark:text-stone-200" : ""}`}
       >
         {dailyTime}
         {started && <span className="text-xs">Started</span>}

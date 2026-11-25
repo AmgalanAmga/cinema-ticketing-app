@@ -17,12 +17,12 @@ export const Navbar = () => {
             <Clapperboard size={22} />
           </span>
           <span>
-            Cine<span className="text-accent-ink">Seat</span>
+            Cine<span className="text-primary dark:text-stone-200">Seat</span>
           </span>
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-4">
-          <Link href="/" className={`hidden text-sm sm:block ${path === "/" ? "text-accent-ink" : "text-muted-foreground"}`}>
+          <Link href="/" className={`hidden text-sm sm:block ${path === "/" ? "text-primary dark:text-stone-200" : "text-muted-foreground"}`}>
             Now showing
           </Link>
 

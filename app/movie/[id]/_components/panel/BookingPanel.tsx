@@ -24,7 +24,7 @@ const BookingContent = ({ movieId, title, hall, days, dailyTime }: BookingPanelT
   return (
     <section id="booking" className="scroll-mt-24">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">01</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary dark:text-stone-200">01</span>
         <h2 className="text-xl font-semibold">Pick your moment</h2>
         <span className="ml-auto text-xs text-muted-foreground">{TIMEZONE}</span>
       </div>
@@ -32,7 +32,7 @@ const BookingContent = ({ movieId, title, hall, days, dailyTime }: BookingPanelT
       <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">
         <div className="min-w-0 lg:flex-1">
           <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-accent-ink">02</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary dark:text-stone-200">02</span>
             <h2 className="text-xl font-semibold">Find your favorite seat</h2>
             <span className="ml-auto text-xs text-muted-foreground">Hall {hall}</span>
           </div>

@@ -29,7 +29,7 @@ export const CheckoutFields = ({ register, errors }: CheckoutFieldsType) => (
       <div key={field.key} className="space-y-2">
         <Label htmlFor={field.key}>
           {field.label}
-          <span className="text-accent-ink"> *</span>
+          <span className="text-primary dark:text-stone-200"> *</span>
         </Label>
         <Input
           id={field.key}
@@ -41,7 +41,7 @@ export const CheckoutFields = ({ register, errors }: CheckoutFieldsType) => (
           placeholder={field.placeholder}
           className="h-11"
         />
-        <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-accent-ink" : "text-muted-foreground"}`}>
+        <p id={`${field.key}-help`} className={`text-xs ${errors[field.key] ? "text-primary dark:text-stone-200" : "text-muted-foreground"}`}>
           {errors[field.key]?.message || (field.key === "phone" ? "Enter your 8-digit phone number." : "")}
         </p>
       </div>

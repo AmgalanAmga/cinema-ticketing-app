@@ -20,7 +20,7 @@ export const QrScanner = () => {
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 text-sm text-accent-ink">
+        <p role="alert" className="mt-4 text-sm text-primary dark:text-stone-200">
           {error}
         </p>
       )}
