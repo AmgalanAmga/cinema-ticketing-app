@@ -1,7 +1,6 @@
 import { toast } from "sonner";
 import { useSeats } from "./use-seats";
 import { useEffect, useState } from "react";
-import { type BookingSlot } from "../_libs/weekly-showtimes";
 import { getHallSeats, isSlotInPast } from "@/lib";
 
 export type BookingPanelType = {
@@ -9,14 +8,15 @@ export type BookingPanelType = {
   title: string;
   hall: HallId;
   days: string[];
-  schedule: Record<string, BookingSlot[]>;
+  dailyTime: string;
+  initialNow: number;
 };
 
-export const useBookingSelection = ({ movieId, hall, days, schedule }: Omit<BookingPanelType, "title">) => {
+export const useBookingSelection = ({ movieId, hall, days, dailyTime, initialNow }: Omit<BookingPanelType, "title">) => {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [checkout, setCheckout] = useState(false);
-  const [now, setNow] = useState<number | null>(null);
+  const [now, setNow] = useState(initialNow);
   const [requestedSeats, setSelected] = useState<string[]>([]);
   const availability = useSeats(movieId, date, time);
   const isAvailable = (id: string) => !availability.data?.bookedSeats.includes(id);
@@ -43,11 +43,7 @@ export const useBookingSelection = ({ movieId, hall, days, schedule }: Omit<Book
     if (selectionChanged) toast.info("A selected seat was just booked. Your selection has been updated.");
   };
   useEffect(notifySeatConflict, [selectionChanged]);
-  const slots = schedule[date].map((s) => ({
-    ...s,
-    started: now === null ? s.started : isSlotInPast(date, s.time, now),
-  }));
-  const started = slots.find((s) => s.time === time)?.started;
+  const started = isSlotInPast(date, dailyTime, now);
   const ready = !!time && !started && !availability.isPending && !availability.isError;
   const selectSeat = (id: string) => {
     if (selected.length === 8 && !selected.includes(id)) {
@@ -69,7 +65,6 @@ export const useBookingSelection = ({ movieId, hall, days, schedule }: Omit<Book
     checkout,
     setCheckout,
     availability,
-    slots,
     started,
     ready,
     selected,

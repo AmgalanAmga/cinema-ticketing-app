@@ -14,4 +14,7 @@ export const requestMovieData = async <T>(path: string): Promise<T> => {
   return response.json();
 };
 
-export const getMovies = cache(async () => (await requestMovieData<{ results: Movie[] }>("/movie/now_playing?language=en-US&page=1")).results);
+export const getMovies = cache(async () => {
+  const { results } = await requestMovieData<{ results: Movie[] }>("/movie/now_playing?language=en-US&page=1");
+  return results.slice(0, 20);
+});

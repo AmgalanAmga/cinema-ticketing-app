@@ -2,7 +2,7 @@
 
 import { getMovies } from "@/lib/tmdb";
 import { actionError } from "@/lib/action-error";
-import { getWeeklySchedule } from "@/lib/schedule";
+import { getMovieSlot, isSlotInPast, watchDays } from "@/lib/schedule";
 import { createBooking } from "@/storage/bookings";
 import { bookingSchema } from "@/schemas/booking-request";
 
@@ -10,17 +10,14 @@ export const bookTicket = async (input: unknown) => {
   try {
     const data = bookingSchema.parse(input);
     const movies = await getMovies();
-    const movie = movies.find((m) => m.id === data.movieId);
+    const index = movies.findIndex((movie) => movie.id === data.movieId);
+    if (index === -1) return { error: "Movie not found." };
 
-    if (!movie) return { error: "Movie not found." };
-
-    const { halls, screenings } = getWeeklySchedule(movies);
-    const available = screenings.some((screening) =>
-      screening.movieId === movie.id && screening.date === data.date &&
-      screening.time === data.time && !screening.started
-    );
-
-    if (halls[movie.id] !== data.hall || !available) {
+    const movie = movies[index];
+    const { hall, time } = getMovieSlot(index);
+    const now = new Date();
+    const validDate = watchDays(now).includes(data.date);
+    if (data.hall !== hall || data.time !== time || !validDate || isSlotInPast(data.date, time, now.getTime())) {
       return { error: "This screening is unavailable. Please choose another showtime." };
     }
 

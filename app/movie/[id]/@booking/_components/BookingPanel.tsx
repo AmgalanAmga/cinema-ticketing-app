@@ -14,8 +14,8 @@ export const BookingPanel = (props: BookingPanelType) => (
   </BookingProvider>
 );
 
-const BookingContent = ({ movieId, title, hall, days }: BookingPanelType) => {
-  const { date, chooseDate, time, chooseTime, checkout, setCheckout, availability, slots, seats, total, clear } = useBooking();
+const BookingContent = ({ movieId, title, hall, days, dailyTime }: BookingPanelType) => {
+  const { date, chooseDate, time, chooseTime, checkout, setCheckout, availability, started, seats, total, clear } = useBooking();
   const summary = <BookingSummary hall={hall} />;
   const handleSeatConflict = () => {
     clear();
@@ -28,7 +28,7 @@ const BookingContent = ({ movieId, title, hall, days }: BookingPanelType) => {
         <h2 className="text-xl font-semibold">Pick your moment</h2>
         <span className="ml-auto text-xs text-muted-foreground">{TIMEZONE}</span>
       </div>
-      <ShowtimePicker days={days} date={date} time={time} slots={slots} onDate={chooseDate} onTime={chooseTime} />
+      <ShowtimePicker days={days} date={date} time={time} dailyTime={dailyTime} started={started} onDate={chooseDate} onTime={chooseTime} />
       <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">
         <div className="min-w-0 lg:flex-1">
           <div className="mb-6 flex items-center gap-3">

@@ -13,13 +13,6 @@ declare global {
 
   type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
 
-  type Screening = {
-    date: string;
-    time: string;
-    movieId: number;
-    started: boolean;
-  };
-
   type Movie = {
     id: number;
     title: string;

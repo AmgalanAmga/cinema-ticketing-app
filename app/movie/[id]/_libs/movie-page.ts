@@ -1,14 +1,14 @@
 import "server-only";
 import { cache } from "react";
-import { assignHalls } from "@/lib";
+import { getMovieSlot } from "@/lib";
 import { getMovies } from "@/lib/tmdb";
 import { notFound } from "next/navigation";
 
 export const getBookableMovie = cache(async (id: string) => {
   const movies = await getMovies();
-  const movie = movies.find((movie) => movie.id === Number(id));
+  const index = movies.findIndex((movie) => movie.id === Number(id));
 
-  if (!movie) notFound();
+  if (index === -1) notFound();
 
-  return { movie, movies, hall: assignHalls(movies)[movie.id] };
+  return { movie: movies[index], ...getMovieSlot(index) };
 });

@@ -1,41 +1,30 @@
 "use client";
 import { Button } from "@/components/ui";
 import { BookingDatePicker } from "./BookingDatePicker";
-import { type BookingSlot } from "../_libs/weekly-showtimes";
 
 type ShowtimePickerType = {
   days: string[];
   date: string;
   time: string;
-  slots: BookingSlot[];
+  dailyTime: string;
+  started: boolean;
   onDate: (d: string) => void;
   onTime: (t: string) => void;
 };
 
-export const ShowtimePicker = ({ days, date, time, slots, onDate, onTime }: ShowtimePickerType) => {
+export const ShowtimePicker = ({ days, date, time, dailyTime, started, onDate, onTime }: ShowtimePickerType) => {
   return (
     <div>
       <BookingDatePicker days={days} date={date} onDate={onDate} />
-      <div className="flex flex-wrap gap-3">
-        {slots.map((slot) => {
-          const selectTime = () => onTime(slot.time);
-          return (
-            <Button
-              key={slot.time}
-              disabled={slot.started}
-              variant="outline"
-              onClick={selectTime}
-              className={`h-12 ${time === slot.time ? "border-primary bg-primary/10 text-accent-ink" : ""}`}
-            >
-              {slot.time}
-              {slot.started && <span className="text-xs">Started</span>}
-            </Button>
-          );
-        })}
-      </div>
-      {slots.length === 0 && (
-        <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">Not showing this day. Try another date for your movie night.</p>
-      )}
+      <Button
+        disabled={started}
+        variant="outline"
+        onClick={() => onTime(dailyTime)}
+        className={`h-12 ${time === dailyTime ? "border-primary bg-primary/10 text-accent-ink" : ""}`}
+      >
+        {dailyTime}
+        {started && <span className="text-xs">Started</span>}
+      </Button>
     </div>
   );
 };

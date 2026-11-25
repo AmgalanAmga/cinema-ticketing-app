@@ -82,12 +82,8 @@ shadcn components were generated with `npx shadcn@latest init` and `npx shadcn@l
 
 ## Schedule assumptions
 
-- All movies on the first TMDB now-playing page are included (usually 20).
-- Movies are sorted by numeric TMDB ID, then assigned to halls A, B, C in a cycle.
-- `dayOffset` counts days from a fixed calendar epoch. Using “days from today” would change an already-booked date's schedule at midnight.
-- Hall slot `s` uses `(s + dayOffset) % movieCount`. Five slots per day; not every movie plays every day.
-- Slots start at 10:00, 13:00, 16:00, and 19:00.
-- Edit `DAILY_START_TIMES` for the daily timetable. Change hall data to edit seating. Seat totals: A 96, B 134, C 60.
+- The first 20 now-playing movies use halls A through E in catalog order. Each group of five shares one daily start time: 10:00, 13:00, 16:00, or 19:00.
+- Each movie has one showing per day. Booking opens for today and the next six Ulaanbaatar dates and closes at the screening start.
 - The live now-playing roster refreshes hourly. Commercial scheduling should freeze a versioned roster for each advertised date so catalog additions/removals cannot change future assignments. Existing tickets retain their original movie and hall information.
 - Up to eight seats per ticket; staff check-in admits the whole ticket's group. Unused tickets remain valid until check-in. Used tickets retain “Already used” status.
 - There is no payment gateway. Confirming checkout reserves seats immediately.
