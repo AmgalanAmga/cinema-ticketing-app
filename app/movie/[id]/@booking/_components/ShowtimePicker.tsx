@@ -28,7 +28,6 @@ export const ShowtimePicker = ({ days, date, time, slots, onDate, onTime }: Show
               className={`h-12 ${time === slot.time ? "border-primary bg-primary/10 text-accent-ink" : ""}`}
             >
               {slot.time}
-              {slot.time === "22:00" && <span className="text-xs">+1 day</span>}
               {slot.started && <span className="text-xs">Started</span>}
             </Button>
           );

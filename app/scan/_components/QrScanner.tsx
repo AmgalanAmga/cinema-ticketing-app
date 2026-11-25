@@ -1,21 +1,17 @@
 "use client";
 
 import { Button } from "@/components/ui";
-import { useQrScanner } from "../_hooks/useQrScanner";
-import { CAMERA_LABELS } from "../_constants/scanner";
 import { Camera, ScanLine } from "lucide-react";
+import { useQrScanner } from "../_hooks/useQrScanner";
 
 export const QrScanner = () => {
-  const { status, error, start, stop } = useQrScanner();
-
-  const active = status === "scanning";
-  const busy = status === "starting" || status === "stopping";
+  const { ref, active, error, start, stop } = useQrScanner();
 
   return (
     <div className="rounded-2xl border bg-card p-6">
       <div className="relative min-h-72 overflow-hidden rounded-xl bg-black">
-        <div id="qr-reader" className="w-full" />
-        {!active && !busy && (
+        <video ref={ref} muted playsInline className="w-full" />
+        {!active && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-zinc-500">
             <ScanLine size={60} strokeWidth={1} />
             <p className="text-xs">Position the ticket QR inside the frame</p>
@@ -31,11 +27,10 @@ export const QrScanner = () => {
 
       <Button
         onClick={active ? stop : start}
-        disabled={busy || status === "failed"}
         className="mt-5 h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90"
       >
         <Camera size={17} />
-        {CAMERA_LABELS[status]}
+        {active ? "Stop camera" : "Enable camera"}
       </Button>
 
       <p className="mt-4 text-xs leading-5 text-muted-foreground">

@@ -1,3 +1,4 @@
+import { getWeeklySchedule } from "@/lib/schedule";
 import { getMovies } from "@/lib/tmdb";
 import { apiError, json } from "@/lib/api";
 import { phoneSchema } from "@/schemas/booking";
@@ -15,6 +16,16 @@ export const POST = async (request: Request) => {
     const movie = movies.find((m) => m.id === data.movieId);
 
     if (!movie) return json({ error: "Movie not found." }, 400);
+
+    const { halls, screenings } = getWeeklySchedule(movies);
+    const available = screenings.some((screening) =>
+      screening.movieId === movie.id && screening.date === data.date &&
+      screening.time === data.time && !screening.started
+    );
+
+    if (halls[movie.id] !== data.hall || !available) {
+      return json({ error: "This screening is unavailable. Please choose another showtime." }, 400);
+    }
 
     const ticket = await createBooking({
       name: data.name,
