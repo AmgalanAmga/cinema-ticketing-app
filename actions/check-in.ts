@@ -1,9 +1,9 @@
 "use server";
 
+import { z } from "zod";
+import { actionError } from "@/lib/action-error";
 import { BlobPreconditionFailedError } from "@vercel/blob";
 import { readReservedTicket, saveJSON, ticketPath } from "@/storage";
-import { actionError } from "@/lib/action-error";
-import { z } from "zod";
 
 export const checkIn = async (ticketId: string, pin: string) => {
   try {

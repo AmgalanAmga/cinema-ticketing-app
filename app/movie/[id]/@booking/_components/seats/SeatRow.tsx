@@ -15,7 +15,7 @@ export const SeatRow = ({ config, rowIndex, seats, selected, taken, onToggle }: 
   return (
     <div
       role="group"
-      className={`flex items-center justify-center gap-2 rounded-lg px-2 py-1 ${isVipRow ? "bg-amber-500/10" : ""} ${config.staggered && rowIndex % 2 ? "translate-x-3" : ""}`}
+      className={`flex items-center justify-center gap-2 rounded-lg px-2 py-1 ${isVipRow ? "bg-amber-500/10" : ""}`}
     >
       <span className="flex w-8 flex-col items-center text-xs text-muted-foreground">
         {row}

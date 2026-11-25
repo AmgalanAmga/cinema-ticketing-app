@@ -6,7 +6,6 @@ declare global {
     columns: number;
     removed: string[];
     vipRows: string[];
-    staggered: boolean;
     aislesAfter: number[];
   };
 

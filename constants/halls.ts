@@ -5,7 +5,6 @@ export const HALLS = {
     aislesAfter: [6],
     removed: [],
     vipRows: ["G", "H"],
-    staggered: false,
   },
   B: {
     rows: 10,
@@ -13,7 +12,6 @@ export const HALLS = {
     aislesAfter: [4, 10],
     removed: ["A1", "A2", "A13", "A14", "B1", "B14"],
     vipRows: ["E", "F"],
-    staggered: false,
   },
   C: {
     rows: 6,
@@ -21,7 +19,6 @@ export const HALLS = {
     aislesAfter: [],
     removed: [],
     vipRows: ["A", "F"],
-    staggered: true,
   },
   D: {
     rows: 8,
@@ -29,7 +26,6 @@ export const HALLS = {
     aislesAfter: [5],
     removed: [],
     vipRows: ["G", "H"],
-    staggered: false,
   },
   E: {
     rows: 7,
@@ -37,7 +33,6 @@ export const HALLS = {
     aislesAfter: [6],
     removed: [],
     vipRows: ["F", "G"],
-    staggered: false,
   },
 } satisfies Record<string, Hall>;
 

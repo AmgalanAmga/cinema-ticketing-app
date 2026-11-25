@@ -1,10 +1,10 @@
 "use server";
 
-import { bookingSchema } from "@/schemas/booking-request";
-import { getWeeklySchedule } from "@/lib/schedule";
 import { getMovies } from "@/lib/tmdb";
-import { createBooking } from "@/storage/bookings";
 import { actionError } from "@/lib/action-error";
+import { getWeeklySchedule } from "@/lib/schedule";
+import { createBooking } from "@/storage/bookings";
+import { bookingSchema } from "@/schemas/booking-request";
 
 export const bookTicket = async (input: unknown) => {
   try {
