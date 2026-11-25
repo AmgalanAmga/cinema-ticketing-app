@@ -1,3 +1,4 @@
+import { bookTicket } from "@/actions/book-ticket";
 import { z } from "zod";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
@@ -34,25 +35,13 @@ export const useCheckout = ({ movieId, hall, date, time, seats, onConflict, onSu
   
   const submit = async (values: CheckoutFieldsData) => {
     try {
-      const response = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          movieId,
-          date,
-          time,
-          hall,
-          seats,
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        if (response.status === 409) {
+      const data = await bookTicket({ ...values, movieId, date, time, hall, seats });
+      if ("error" in data) {
+        if ("conflict" in data && data.conflict) {
           onConflict();
           onOpenChange(false);
         }
-        throw new Error(data.error || "Could not create your booking.");
+        throw new Error(data.error);
       }
       onSuccess();
       toast.success("Your movie night is booked!");

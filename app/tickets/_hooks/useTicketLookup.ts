@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { phoneSchema } from "@/schemas/booking";
-import { findTickets } from "../_libs/find-tickets";
+import { findTickets } from "@/actions/find-tickets";
 
 export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) => {
   const [phone, setPhone] = useState("");
@@ -21,7 +21,9 @@ export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) =
     onResults(null);
 
     try {
-      const tickets = await findTickets(phone);
+      const result = await findTickets(phone);
+      if ("error" in result) throw new Error(result.error);
+      const tickets = result.tickets;
       onResults(tickets);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Please try again.");

@@ -1,3 +1,4 @@
+import { checkIn } from "@/actions/check-in";
 import { toast } from "sonner";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -11,15 +12,8 @@ export const useCheckIn = (ticketId: string) => {
     setBusy(true);
 
     try {
-      const res = await fetch(`/api/bookings/${ticketId}/check-in`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin }),
-      });
-
-      const result = await res.json();
-      
-      if (!res.ok) throw new Error(result.error);
+      const result = await checkIn(ticketId, pin);
+      if ("error" in result) throw new Error(result.error);
       toast.success("Checked in. Enjoy the movie!");
       setPin("");
       router.refresh();

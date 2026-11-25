@@ -1,5 +1,6 @@
 "use client";
 
+import { getSeats } from "@/actions/get-seats";
 import { useQuery } from "@tanstack/react-query";
 
 export const useSeats = (movieId: number, date: string, time: string) => {
@@ -7,9 +8,8 @@ export const useSeats = (movieId: number, date: string, time: string) => {
     queryKey: ["seats", movieId, date, time],
     enabled: !!time,
     queryFn: async () => {
-      const res = await fetch(`/api/seats?${new URLSearchParams({ movieId: String(movieId), date, time })}`, { cache: "no-store" });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not check available seats.");
+      const data = await getSeats(movieId, date, time);
+      if ("error" in data) throw new Error(data.error);
       return data;
     },
     refetchInterval: 10000,
