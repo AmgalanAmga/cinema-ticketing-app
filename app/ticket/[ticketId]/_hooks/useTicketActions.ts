@@ -13,7 +13,7 @@ export const useTicketActions = (ticket: Ticket, url: string) => {
       const data = await toPng(card.current, {
         pixelRatio: 2,
         cacheBust: true,
-        backgroundColor: "#18181b",
+        backgroundColor: getComputedStyle(card.current).backgroundColor,
       });
       const link = document.createElement("a");
       link.download = `CineSeat-${ticket.ticketId}.png`;

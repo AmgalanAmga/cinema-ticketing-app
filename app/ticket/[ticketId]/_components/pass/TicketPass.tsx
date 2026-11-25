@@ -1,61 +1,110 @@
+import { useState } from "react";
 import Image from "next/image";
-import { money, dateLabel } from "@/utils";
+import { Film } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import { Clapperboard } from "lucide-react";
+import { dateLabel, money } from "@/utils";
 
-type TicketPassType = {
-  url: string;
-  ticket: Ticket;
-};
+type TicketPassProps = { ticket: Ticket; url: string; showCode: boolean };
 
-export const TicketPass = ({ ticket, url }: TicketPassType) => (
-  <>
-    <div className="flex items-center justify-between bg-red-950 px-7 py-5">
-      <div className="flex items-center gap-2 font-bold">
-        <Clapperboard size={21} />
-        CineSeat
-      </div>
-      <span className="text-xs uppercase tracking-widest">Admit {ticket.seats.length}</span>
-    </div>
-    <div className="p-7">
-      <div className="flex gap-5">
-        {ticket.poster && (
-          <Image src={`https://image.tmdb.org/t/p/w185${ticket.poster}`} alt={ticket.movieTitle} width={80} height={120} className="rounded-lg object-cover" />
-        )}
-        <div>
-          <p className="text-xs uppercase tracking-widest text-stone-300">Your next great escape</p>
-          <h2 className="mt-2 text-2xl font-bold leading-tight">{ticket.movieTitle}</h2>
-          <p className="mt-3 text-xs text-zinc-400">
-            Hall {ticket.hall} · {ticket.seats.length} guests
-          </p>
+export const TicketPass = ({ ticket, url, showCode }: TicketPassProps) => {
+  const [failedPoster, setFailedPoster] = useState<string | null>(null);
+
+  return (
+    <>
+      <div className="bg-card text-card-foreground">
+        <div className="flex items-center justify-between gap-3 bg-primary px-4 py-2 text-sm text-primary-foreground">
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <Film size={16} /> CineSeat
+          </span>
+          <span className="font-mono text-xs uppercase tracking-wider">
+            Admit {ticket.seats.length}
+          </span>
+        </div>
+        <div className="flex items-center gap-4 p-4">
+          <div className="relative aspect-[2/3] w-20 shrink-0 overflow-hidden rounded bg-muted ring-1 ring-border">
+            {ticket.poster && ticket.poster !== failedPoster ? (
+              <Image
+                src={`https://image.tmdb.org/t/p/w500${ticket.poster}`}
+                alt={`${ticket.movieTitle} poster`}
+                fill
+                sizes="80px"
+                loading="eager"
+                className="object-contain"
+                onError={() => setFailedPoster(ticket.poster)}
+              />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-1 p-1 text-center">
+                <Film aria-hidden size={28} />
+                <span className="line-clamp-3 break-words text-xs">
+                  {ticket.movieTitle}
+                </span>
+              </div>
+            )}
+          </div>
+          <div className="min-w-0">
+            <h2 className="mb-2 break-words font-heading text-lg font-semibold leading-tight">
+              {ticket.movieTitle}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {dateLabel(ticket.date, "EEEE, MMMM d, yyyy")}
+            </p>
+          </div>
+        </div>
+        <div className="border-t border-border px-4 py-3">
+          <dl className="flex flex-wrap gap-x-5 gap-y-2">
+            <div>
+              <dt className="text-xs text-muted-foreground">Showtime</dt>
+              <dd className="text-lg font-semibold tabular-nums">
+                {ticket.time}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">Hall</dt>
+              <dd className="text-lg font-semibold">{ticket.hall}</dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="text-xs text-muted-foreground">Seats</dt>
+              <dd className="mt-1 flex flex-wrap gap-1.5">
+                {ticket.seats.map(({ id }) => (
+                  <span
+                    key={id}
+                    className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-sm"
+                  >
+                    {id}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
-      <div className="mt-7 grid grid-cols-2 gap-6">
-        {[
-          ["Date", dateLabel(ticket.date)],
-          ["Showtime", ticket.time],
-          ["Seats", ticket.seats.map((s) => s.id).join(", ")],
-          ["Total", money(ticket.total)],
-          ["Guest", ticket.name],
-          ["Phone", ticket.phone],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <p className="text-xs uppercase tracking-widest text-zinc-500">{label}</p>
-            <p className="mt-1 wrap-words text-sm font-medium">{value}</p>
-          </div>
-        ))}
+      <div className="flex flex-col gap-3 border-t border-dashed border-border bg-muted/50 p-4 text-card-foreground">
+        <div className="min-w-0">
+          <p className="text-xs text-muted-foreground">Ticket holder</p>
+          <p className="break-words text-base font-semibold">{ticket.name}</p>
+          <p className="text-sm text-muted-foreground">{ticket.phone}</p>
+          <p className="mt-2 text-sm">
+            Total <strong className="ml-2">{money(ticket.total)}</strong>
+          </p>
+          <p className="mt-2 break-all font-mono text-xs text-muted-foreground">
+            {ticket.ticketId}
+          </p>
+        </div>
+        {showCode && (
+          <figure className="flex flex-col items-center border-t border-border pt-3 text-center">
+            <QRCodeSVG
+              value={url}
+              size={164}
+              marginSize={4}
+              level="M"
+              title="Ticket QR code for admission"
+            />
+            <figcaption className="mt-1 text-xs font-medium">
+              Scan at the entrance
+            </figcaption>
+          </figure>
+        )}
       </div>
-    </div>
-    <div className="relative border-t-2 border-dashed border-zinc-700">
-      <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-background" />
-      <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-background" />
-    </div>
-    <div className="flex flex-col items-center px-7 py-7">
-      <div className="rounded-xl bg-white p-3">
-        <QRCodeSVG value={url} size={155} level="M" marginSize={1} />
-      </div>
-      <p className="mt-4 text-xs text-zinc-400">Scan at the entrance. Let the story begin.</p>
-      <p className="mt-2 font-mono text-xs tracking-widest text-zinc-500">{ticket.ticketId}</p>
-    </div>
-  </>
-);
+    </>
+  );
+};

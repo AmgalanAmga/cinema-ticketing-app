@@ -1,6 +1,3 @@
-export const money = (value: number) =>
-  new Intl.NumberFormat("mn-MN", {
-    currency: "MNT",
-    style: "currency",
-    maximumFractionDigits: 0,
-  }).format(value);
+const amountFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+export const money = (value: number) => `₮\u00a0${amountFormat.format(value)}`;
