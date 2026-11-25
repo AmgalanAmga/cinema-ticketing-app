@@ -1,8 +1,8 @@
-export { Badge } from "./badge";
-export { Button } from "./button";
-export { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./dialog";
-export { Input } from "./input";
-export { Label } from "./label";
-export { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./sheet";
-export { Skeleton } from "./skeleton";
-export { Toaster } from "./sonner";
+export * from "./badge";
+export * from "./button";
+export * from "./dialog";
+export * from "./input";
+export * from "./label";
+export * from "./sheet";
+export * from "./skeleton";
+export * from "./sonner";

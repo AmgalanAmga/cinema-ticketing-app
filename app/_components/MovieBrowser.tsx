@@ -3,8 +3,8 @@
 import { Search } from "lucide-react";
 import { MovieCard } from "./MovieCard";
 import { HallFilter } from "./HallFilter";
-import { useMovieFilters } from "../_hooks/useMovieFilters";
 import { Input, Button } from "@/components/ui";
+import { useMovieFilters } from "../_hooks/useMovieFilters";
 
 export const MovieBrowser = ({ items }: { items: MovieListItem[] }) => {
   const { hall, setHall, search, filtered, handleSearchChange, clearFilters } = useMovieFilters(items);

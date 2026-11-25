@@ -1,7 +1,6 @@
 import { z } from "zod";
-import { checkoutSchema } from "@/schemas/booking";
-
 import { hallIds } from "@/constants";
+import { checkoutSchema } from "@/schemas/booking";
 
 const seatSchema = z.object({
   id: z.string(),

@@ -1,6 +1,6 @@
+import { getSchedule } from "@/lib";
 import { GENRES } from "@/constants";
 import { getMovies } from "@/lib/tmdb";
-import { getSchedule } from "@/lib";
 
 export const getHomeMovies = async () => {
   const movies = await getMovies();

@@ -1,6 +1,6 @@
 import "server-only";
 
-export { getTicket } from "./get-ticket";
-export { updateJSON } from "./update-json";
-export { seatPath, type SeatFile } from "./seats";
-export { readJSON, saveJSON, deleteJSON } from "./files";
+export * from "./get-ticket";
+export * from "./update-json";
+export * from "./seats";
+export * from "./files";

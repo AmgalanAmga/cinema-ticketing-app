@@ -1,1 +1,1 @@
-export { SeatMap } from "./SeatMap";
+export * from "./SeatMap";

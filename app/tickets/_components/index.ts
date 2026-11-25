@@ -1,1 +1,1 @@
-export { TicketLookup } from "./TicketLookup";
+export * from "./TicketLookup";
