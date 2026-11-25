@@ -33,7 +33,7 @@ export const TicketPass = ({ ticket, url }: TicketPassType) => (
       <div className="mt-7 grid grid-cols-2 gap-6">
         {[
           ["Date", dateLabel(ticket.date)],
-          ["Showtime", `${ticket.time} – ${ticket.endTime}${ticket.endTime < ticket.time ? " (+1 day)" : ""}`],
+          ["Showtime", ticket.time],
           ["Seats", ticket.seats.map((s) => s.id).join(", ")],
           ["Total", money(ticket.total)],
           ["Guest", ticket.name],

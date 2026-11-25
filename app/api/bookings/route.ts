@@ -1,4 +1,3 @@
-import { endTime } from "@/lib";
 import { getMovies } from "@/lib/tmdb";
 import { apiError, json } from "@/lib/api";
 import { phoneSchema } from "@/schemas/booking";
@@ -27,7 +26,6 @@ export const POST = async (request: Request) => {
       seats: data.seats,
       movieTitle: movie.title,
       poster: movie.poster_path,
-      endTime: endTime(data.time),
       total: data.seats.reduce((sum, s) => sum + s.price, 0),
     });
 

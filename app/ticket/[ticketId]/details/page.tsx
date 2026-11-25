@@ -33,7 +33,7 @@ const Details = async ({ params }: PageProps<"/ticket/[ticketId]/details">) => {
           {[
             ["Hall", ticket.hall],
             ["Date", dateLabel(ticket.date)],
-            ["Showtime", `${ticket.time} – ${ticket.endTime}${ticket.endTime < ticket.time ? " (next day)" : ""}`],
+            ["Showtime", ticket.time],
             ["Seats", ticket.seats.map((s) => s.id).join(", ")],
             ["Guest", ticket.name],
             ["Phone", ticket.phone],

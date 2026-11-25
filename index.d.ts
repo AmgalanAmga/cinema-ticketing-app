@@ -18,7 +18,6 @@ declare global {
     date: string;
     time: string;
     movieId: number;
-    endTime: string;
     started: boolean;
   };
 
@@ -62,7 +61,6 @@ declare global {
     phone: string;
     total: number;
     movieId: number;
-    endTime: string;
     ticketId: string;
     seats: SeatInfo[];
     createdAt: string;

@@ -1,6 +1,5 @@
-import { slotEnd } from "@/lib";
-import { getTicket } from "@/storage";
-import { markCheckedIn } from "./_libs/check-in";
+import { readReservedTicket, saveJSON, ticketPath } from "@/storage";
+import { BlobPreconditionFailedError } from "@vercel/blob";
 import { checkInSchema } from "./_schemas/check-in";
 import { apiError, json } from "@/lib/api";
 
@@ -13,19 +12,18 @@ export const PATCH = async (request: Request, { params }: RouteContext<"/api/boo
     if (pin !== process.env.STAFF_PIN) return json({ error: "Incorrect staff PIN." }, 403);
 
     const { ticketId } = await params;
-    const ticket = await getTicket(ticketId);
+    const file = await readReservedTicket(ticketId);
 
-    if (!ticket) return json({ error: "Ticket not found." }, 404);
+    if (!file) return json({ error: "Ticket not found." }, 404);
 
+    const ticket = file.data;
     if (ticket.status === "used") return json({ error: "This ticket has already been checked in." }, 409);
-    
-    if (slotEnd(ticket.date, ticket.time) <= Date.now()) return json({ error: "This ticket has expired." }, 400);
 
     try {
-      await markCheckedIn(ticketId);
+      await saveJSON(ticketPath(ticketId), { ...ticket, status: "used" }, file.etag);
     } catch (error) {
-      if (error instanceof Error && (error.message.includes("already") || error.message.includes("expired"))) {
-        return json({ error: error.message }, 409);
+      if (error instanceof BlobPreconditionFailedError) {
+        return json({ error: "Ticket changed during check-in. Please scan again." }, 409);
       }
       throw error;
     }

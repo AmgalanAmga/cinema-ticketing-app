@@ -20,7 +20,7 @@ export const TicketLookupResults = ({ tickets }: { tickets: Ticket[] | null }) =
         <div>
           <h2 className="font-semibold">{ticket.movieTitle}</h2>
           <p className="mt-2 text-xs text-muted-foreground">
-            {dateLabel(ticket.date, "EEE, MMM d, yyyy")} · {ticket.time} – {ticket.endTime} · Hall {ticket.hall}
+            {dateLabel(ticket.date, "EEE, MMM d, yyyy")} · {ticket.time} · Hall {ticket.hall}
           </p>
           <p className="mt-2 text-xs text-accent-ink">Seats {ticket.seats.map((seat) => seat.id).join(", ")}</p>
         </div>

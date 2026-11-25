@@ -5,8 +5,6 @@ import { getMovies } from "@/lib/tmdb";
 import { notFound } from "next/navigation";
 
 export const getBookableMovie = cache(async (id: string) => {
-  if (!/^\d+$/.test(id) || !Number.isSafeInteger(Number(id))) notFound();
-
   const movies = await getMovies();
   const movie = movies.find((movie) => movie.id === Number(id));
 

@@ -10,7 +10,6 @@ export const publicTicket = (ticket: Ticket): Ticket => ({
   poster: ticket.poster,
   status: ticket.status,
   movieId: ticket.movieId,
-  endTime: ticket.endTime,
   ticketId: ticket.ticketId,
   createdAt: ticket.createdAt,
   movieTitle: ticket.movieTitle,
