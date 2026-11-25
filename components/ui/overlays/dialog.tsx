@@ -25,12 +25,6 @@ const DialogPortal = ({
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
 };
 
-const DialogClose = ({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Close>) => {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
-};
-
 const DialogOverlay = ({
   className,
   ...props
@@ -95,35 +89,6 @@ const DialogHeader = ({ className, ...props }: React.ComponentProps<"div">) => {
   );
 };
 
-type DialogFooterType = React.ComponentProps<"div"> & {
-  showCloseButton?: boolean;
-};
-
-const DialogFooter = ({
-  className,
-  showCloseButton = false,
-  children,
-  ...props
-}: DialogFooterType) => {
-  return (
-    <div
-      data-slot="dialog-footer"
-      className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      {showCloseButton && (
-        <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
-        </DialogPrimitive.Close>
-      )}
-    </div>
-  );
-};
-
 const DialogTitle = ({
   className,
   ...props
@@ -158,13 +123,9 @@ const DialogDescription = ({
 
 export {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
-  DialogOverlay,
-  DialogPortal,
   DialogTitle,
   DialogTrigger,
 };

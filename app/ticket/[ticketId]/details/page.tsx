@@ -46,7 +46,7 @@ const Details = async ({ params }: PageProps<"/ticket/[ticketId]/details">) => {
         </dl>
         <CheckIn ticketId={ticketId} disabled={status !== "Valid"} />
       </div>
-      
+
       <Link href={`/ticket/${ticketId}`} className="mt-6 block text-center text-sm text-accent-ink">
         View downloadable ticket
       </Link>

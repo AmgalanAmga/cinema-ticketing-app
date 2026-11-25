@@ -42,7 +42,7 @@ Local JSON storage does not need an internet connection. Fetching the TMDB catal
 3. Copy the store ID and read/write token from its environment configuration, or run `vercel env pull .env.local` for a linked project.
 4. Set `BLOB_STORE_ID` and `BLOB_READ_WRITE_TOKEN`. Restart the development server after changing environment variables.
 
-The form and ticket controls call server actions in `actions/`. These actions use the private Blob helpers in `storage/`. A private store is intentionally required: guessing a phone-index path must not expose customer data.
+The form and ticket controls call server actions in `actions/`. These actions use the private Blob helpers in `storage/`.
 
 ## How data is stored
 
@@ -52,19 +52,17 @@ Each JSON file is a small JavaScript object saved as text:
 | ---------------------------------------- | ------------------------------------------------------------------------- |
 | `showtimes/{movieId}/{date}/{time}.json` | `bookedSeats` and the IDs of committed tickets.                           |
 | `tickets/{ticketId}.json`                | Guest, movie, hall, slot, priced seats, total, status, and creation time. |
-| `phones/{normalizedPhone}.json`          | `ticketIds` for a phone lookup.                                           |
 
 For example, `showtimes/123/2026-11-09/19:00.json` belongs to exactly one movie screening. A seat ID like `E4` means row E, seat 4. Ticket IDs are random Nano IDs, not predictable counters.
 
-The booking flow is: read seats → reject conflicts → save ticket → conditionally update seats → update the phone index. A ticket is readable only after its ID appears in the committed screening file. Two simultaneous requests cannot overwrite each other's reservations: existing files use ETag `ifMatch`, and initial creation uses `allowOverwrite: false`. Each update attempts one conditional write.
+The booking flow is: read seats → reject conflicts → save ticket → conditionally update seats. A ticket is readable only after its ID appears in the committed screening file. Two simultaneous requests cannot overwrite each other's reservations: existing files use ETag `ifMatch`, and initial creation uses `allowOverwrite: false`. Each update attempts one conditional write.
 
 `fetch` uses `cache: "no-store"` plus Blob's private `cache=0` origin-read query. JSON uploads use `cacheControlMaxAge: 0`. This avoids stale seats and check-in status.
 
 ### Why a real database eventually matters
 
-Conditional writes protect an individual file; they do not make several files one transaction. A process crash can leave an uncommitted ticket. A failed phone-index update can leave a valid ticket accessible by its URL but missing from phone lookup. A network timeout after a committed write can leave the client unsure whether booking succeeded. A commercial service should add transaction-backed storage, idempotency keys, and reconciliation. This app never presents a prepared, uncommitted ticket as valid.
+Conditional writes protect an individual file; they do not make several files one transaction. A process crash can leave an uncommitted ticket. A network timeout after a committed write can leave the client unsure whether booking succeeded. A commercial service should add transaction-backed storage, idempotency keys, and reconciliation. This app never presents a prepared, uncommitted ticket as valid.
 
-Phone-only lookup is intentionally simple for this lesson; knowing a number is not identity verification. Phone numbers are masked in pages and ticket lookup results, but a person who knows the number can retrieve that person's tickets. Before serving real customers, add SMS verification or authenticated accounts, shared rate limiting, and a stronger staff authentication mechanism.
 
 ## Learn the code in this order
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
-import { Clapperboard, ScanLine, Ticket } from "lucide-react";
+import { Clapperboard, ScanLine } from "lucide-react";
 
 export const Navbar = () => {
   const path = usePathname();
@@ -25,13 +25,6 @@ export const Navbar = () => {
           <Link href="/" className={`hidden text-sm sm:block ${path === "/" ? "text-accent-ink" : "text-muted-foreground"}`}>
             Now showing
           </Link>
-
-          <Button variant="ghost" asChild>
-            <Link href="/tickets" className={path === "/tickets" ? "bg-accent text-accent-ink" : undefined}>
-              <Ticket size={17} />
-              <span className="hidden sm:inline">My tickets</span>
-            </Link>
-          </Button>
 
           <Button variant="ghost" size="icon" asChild>
             <Link href="/scan">
