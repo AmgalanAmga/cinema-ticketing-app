@@ -1,4 +1,2 @@
-export * from "./Navbar";
-export * from "./HallBadge";
-export * from "./MovieBrowser";
-export * from "./FeaturedMovie";
+export * from "./catalog/MovieBrowser";
+export * from "./catalog/FeaturedMovie";

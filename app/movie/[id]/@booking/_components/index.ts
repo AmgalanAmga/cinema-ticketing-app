@@ -1,1 +1,1 @@
-export * from "./BookingPanel";
+export * from "./panel/BookingPanel";

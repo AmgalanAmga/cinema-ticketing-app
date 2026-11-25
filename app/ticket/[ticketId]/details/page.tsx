@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { dateLabel } from "@/utils";
 import { loadTicket } from "../_libs/ticket-page";
-import { CheckIn } from "./_components/CheckIn";
+import { CheckIn } from "./_components/check-in/CheckIn";
 import { getTicketStatus } from "./_libs/ticket-status";
 import { CircleCheck, Clock3, Ticket as TicketIcon } from "lucide-react";
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { HallBadge } from "./HallBadge";
+import { HallBadge } from "../../../components/halls/HallBadge";
 import { ArrowUpRight, Star, Clock3, Film } from "lucide-react";
 
 type MovieCardType = { movie: Movie; hall: HallId; genre: string; nextSlot: string };

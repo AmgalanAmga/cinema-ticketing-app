@@ -2,7 +2,7 @@ import { Armchair, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui";
 import { dateLabel, money } from "@/utils";
 
-import { useBooking } from "./BookingContext";
+import { useBooking } from "../panel/BookingContext";
 
 export const BookingSummary = ({ hall }: { hall: HallId }) => {
   const { date, time, seats, total, ready, setCheckout } = useBooking();

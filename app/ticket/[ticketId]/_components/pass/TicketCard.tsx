@@ -1,6 +1,6 @@
 "use client";
 
-import { useTicketActions } from "../_hooks/useTicketActions";
+import { useTicketActions } from "../../_hooks/useTicketActions";
 import { TicketPass } from "./TicketPass";
 import { Button } from "@/components/ui";
 import { Download, Share2, Loader2 } from "lucide-react";

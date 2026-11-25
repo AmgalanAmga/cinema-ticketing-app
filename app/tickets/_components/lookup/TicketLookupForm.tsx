@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { useTicketLookup } from "../_hooks/useTicketLookup";
+import { useTicketLookup } from "../../_hooks/useTicketLookup";
 import { Input, Label, Button } from "@/components/ui";
 
 export const TicketLookupForm = ({ onResults }: { onResults: (tickets: Ticket[] | null) => void }) => {

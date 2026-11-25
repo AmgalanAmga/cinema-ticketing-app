@@ -1,6 +1,6 @@
 "use client";
 
-import { useCheckIn } from "../_hooks/useCheckIn";
+import { useCheckIn } from "../../_hooks/useCheckIn";
 import { Input, Label, Button } from "@/components/ui";
 
 type CheckInType = {

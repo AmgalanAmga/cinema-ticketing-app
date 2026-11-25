@@ -2,7 +2,7 @@
 import { Loader2, ShieldCheck } from "lucide-react";
 import { dateLabel, money } from "@/utils";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Button } from "@/components/ui";
-import { useCheckout, type CheckoutType } from "../_hooks";
+import { useCheckout, type CheckoutType } from "../../_hooks";
 import { CheckoutFields } from "./CheckoutFields";
 export const Checkout = ({ open, onOpenChange, movieId, hall, title, date, time, seats, onConflict, onSuccess }: CheckoutType) => {
   const { register, handleSubmit, errors, isSubmitting, submit } = useCheckout({

@@ -1,11 +1,11 @@
 "use client";
 import { TIMEZONE } from "@/constants";
-import { ScreeningSeats } from "./ScreeningSeats";
-import { ShowtimePicker } from "./ShowtimePicker";
-import { BookingSummary } from "./BookingSummary";
-import { Checkout } from "./Checkout";
-import { MobileBookingSummary } from "./MobileBookingSummary";
-import { type BookingPanelType } from "../_hooks";
+import { ScreeningSeats } from "../seats/ScreeningSeats";
+import { ShowtimePicker } from "../showtime/ShowtimePicker";
+import { BookingSummary } from "../summary/BookingSummary";
+import { Checkout } from "../checkout/Checkout";
+import { MobileBookingSummary } from "../summary/MobileBookingSummary";
+import { type BookingPanelType } from "../../_hooks";
 import { BookingProvider, useBooking } from "./BookingContext";
 
 export const BookingPanel = (props: BookingPanelType) => (

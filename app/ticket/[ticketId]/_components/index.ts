@@ -1,1 +1,1 @@
-export * from "./TicketCard";
+export * from "./pass/TicketCard";

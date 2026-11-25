@@ -1,1 +1,1 @@
-export * from "./MovieDetails";
+export * from "./details/MovieDetails";

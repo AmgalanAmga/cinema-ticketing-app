@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui";
 import { Camera, ScanLine } from "lucide-react";
-import { useQrScanner } from "../_hooks/useQrScanner";
+import { useQrScanner } from "../../_hooks/useQrScanner";
 
 export const QrScanner = () => {
   const { ref, active, error, start, stop } = useQrScanner();

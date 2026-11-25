@@ -1,4 +1,4 @@
-import { QrScanner } from "./_components/QrScanner";
+import { QrScanner } from "./_components/scanner/QrScanner";
 
 export const metadata = { title: "Scan a ticket" };
 
