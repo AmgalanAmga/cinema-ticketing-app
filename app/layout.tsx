@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Navbar } from "./_components";
-import { Providers } from "@/providers";
+import { Providers } from "@/providers/Providers";
 
 export const metadata: Metadata = {
   title: { default: "CineSeat — Make it a movie night", template: "%s | CineSeat" },

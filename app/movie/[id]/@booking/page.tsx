@@ -1,5 +1,5 @@
 import { getBookableMovie } from "../_libs";
-import { getWeeklyShowtimes } from "./_libs";
+import { getWeeklyShowtimes } from "./_libs/weekly-showtimes";
 import { BookingPanel } from "./_components";
 
 export const dynamic = "force-dynamic";

@@ -1,4 +1,4 @@
-import { loadTicket } from "./_libs";
+import { loadTicket } from "./_libs/ticket-page";
 export const dynamic = "force-dynamic";
 import { TicketCard } from "./_components";
 

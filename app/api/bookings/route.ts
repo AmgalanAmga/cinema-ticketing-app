@@ -1,10 +1,10 @@
 import { endTime } from "@/lib";
 import { getMovies } from "@/lib/tmdb";
-import { phoneSchema } from "@/schemas";
-import { bookingSchema } from "./_schemas";
+import { phoneSchema } from "@/schemas/booking";
+import { bookingSchema } from "./_schemas/booking";
 import { apiError, json } from "@/lib/api";
 import { publicTicket } from "@/lib/public-ticket";
-import { createBooking, getTicketsByPhone } from "./_libs";
+import { createBooking, getTicketsByPhone } from "./_libs/bookings";
 
 export const dynamic = "force-dynamic";
 

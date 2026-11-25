@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import { useSeats } from "./use-seats";
 import { useEffect, useState } from "react";
-import { type BookingSlot } from "../_libs";
+import { type BookingSlot } from "../_libs/weekly-showtimes";
 import { getHallSeats, isSlotInPast } from "@/lib";
 
 export type BookingPanelType = {

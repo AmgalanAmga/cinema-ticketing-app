@@ -1,6 +1,6 @@
-import { getBookedSeats } from "./_libs";
+import { getBookedSeats } from "./_libs/get-booked-seats";
 import { apiError, json } from "@/lib/api";
-import { seatQuerySchema } from "./_schemas";
+import { seatQuerySchema } from "./_schemas/seats";
 
 export const dynamic = "force-dynamic";
 

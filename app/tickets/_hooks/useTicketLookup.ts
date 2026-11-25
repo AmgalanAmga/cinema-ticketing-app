@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { phoneSchema } from "@/schemas";
-import { findTickets } from "../_libs";
+import { phoneSchema } from "@/schemas/booking";
+import { findTickets } from "../_libs/find-tickets";
 
 export const useTicketLookup = (onResults: (tickets: Ticket[] | null) => void) => {
   const [phone, setPhone] = useState("");

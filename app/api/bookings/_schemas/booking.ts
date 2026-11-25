@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { checkoutSchema } from "@/schemas";
+import { checkoutSchema } from "@/schemas/booking";
 
 import { hallIds } from "@/constants";
 

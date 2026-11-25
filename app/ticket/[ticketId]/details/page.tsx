@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { dateLabel } from "@/utils";
-import { loadTicket } from "../_libs";
-import { CheckIn } from "./_components";
-import { getTicketStatus } from "./_libs";
+import { loadTicket } from "../_libs/ticket-page";
+import { CheckIn } from "./_components/CheckIn";
+import { getTicketStatus } from "./_libs/ticket-status";
 import { CircleCheck, Clock3, Ticket as TicketIcon } from "lucide-react";
 
 export const dynamic = "force-dynamic";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Toaster } from "@/components/ui";
-import { ThemeProvider } from "./ThemeProvider";
+import { ThemeProvider } from "next-themes";
 import { useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -11,7 +11,7 @@ export const Providers = ({ children }: { children?: ReactNode }) => {
   const [client] = useState(createQueryClient);
 
   return (
-    <ThemeProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <QueryClientProvider client={client}>
         {children}
         <Toaster richColors position="top-center" />

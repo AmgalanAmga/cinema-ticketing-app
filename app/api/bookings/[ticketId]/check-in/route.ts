@@ -1,7 +1,7 @@
 import { slotEnd } from "@/lib";
 import { getTicket } from "@/storage";
-import { markCheckedIn } from "./_libs";
-import { checkInSchema } from "./_schemas";
+import { markCheckedIn } from "./_libs/check-in";
+import { checkInSchema } from "./_schemas/check-in";
 import { apiError, json } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
