@@ -2,8 +2,8 @@
 
 import { getMovies } from "@/lib/tmdb";
 import { actionError } from "@/lib/action-error";
-import { isSlotInPast, watchDays } from "@/lib/schedule";
 import { createBooking } from "@/storage/bookings";
+import { isSlotInPast, watchDays } from "@/lib/schedule";
 import { bookingSchema } from "@/schemas/booking-request";
 
 export const bookTicket = async (input: unknown) => {

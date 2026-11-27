@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/navigation/Navbar";
 import { Providers } from "@/providers/Providers";
+import { Navbar } from "@/components/navigation/Navbar";
 
 export const metadata: Metadata = {
   title: { default: "CineSeat — Make it a movie night", template: "%s | CineSeat" },
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body className="min-h-screen bg-background font-sans text-foreground">
         <Providers>
           <Navbar />
 

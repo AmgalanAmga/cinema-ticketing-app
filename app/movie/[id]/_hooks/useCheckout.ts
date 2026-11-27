@@ -1,27 +1,14 @@
 import { bookTicket } from "@/actions/book-ticket";
-import { z } from "zod";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { checkoutSchema } from "@/schemas/booking";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-export type CheckoutType = {
-  date: string;
-  time: string;
-  open: boolean;
-  title: string;
-  movieId: number;
-  hall: HallId;
-  seats: SeatInfo[];
-  onSuccess: () => void;
-  onConflict: () => void;
-  onOpenChange: (open: boolean) => void;
-};
+import { useBooking } from "../_components/panel/BookingContext";
 
-export type CheckoutFieldsData = z.infer<typeof checkoutSchema>;
-
-export const useCheckout = ({ movieId, hall, date, time, seats, onConflict, onSuccess, onOpenChange }: Omit<CheckoutType, "open" | "title">) => {
+export const useCheckout = () => {
+  const { movieId, hall, date, time, seats, availability, clear, setCheckout } = useBooking();
   const router = useRouter();
   const {
     register,
@@ -32,18 +19,26 @@ export const useCheckout = ({ movieId, hall, date, time, seats, onConflict, onSu
     resolver: zodResolver(checkoutSchema),
     defaultValues: { name: "", phone: "" },
   });
-  
+
   const submit = async (values: CheckoutFieldsData) => {
     try {
-      const data = await bookTicket({ ...values, movieId, date, time, hall, seats });
+      const data = await bookTicket({
+        ...values,
+        movieId,
+        date,
+        time,
+        hall,
+        seats,
+      });
       if ("error" in data) {
         if ("conflict" in data && data.conflict) {
-          onConflict();
-          onOpenChange(false);
+          clear();
+          void availability.refetch();
+          setCheckout(false);
         }
         throw new Error(data.error);
       }
-      onSuccess();
+      clear();
       toast.success("Your movie night is booked!");
       router.push(`/ticket/${data.ticketId}`);
     } catch (error) {

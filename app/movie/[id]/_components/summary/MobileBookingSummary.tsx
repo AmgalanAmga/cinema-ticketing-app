@@ -1,32 +1,42 @@
 import { ArrowRight } from "lucide-react";
 import { money } from "@/utils";
-import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui";
-import type { ReactNode } from "react";
+import {
+  Button,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui";
+import { useBooking } from "../panel/BookingContext";
+import { BookingSummary } from "./BookingSummary";
 
-type MobileBookingSummaryType = {
-  total: number;
-  count: number;
-  children: ReactNode;
-};
+export const MobileBookingSummary = () => {
+  const { total, seats } = useBooking();
 
-export const MobileBookingSummary = ({ total, count, children }: MobileBookingSummaryType) => (
-  <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-background/95 px-5 py-4 backdrop-blur lg:hidden">
-    <div>
-      <strong>{money(total)}</strong>
-      <p className="text-xs text-muted-foreground">{count} seats selected</p>
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-background/95 px-5 py-4 backdrop-blur lg:hidden">
+      <div>
+        <strong>{money(total)}</strong>
+        <p className="text-xs text-muted-foreground">
+          {seats.length} seats selected
+        </p>
+      </div>
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+            Review seats <ArrowRight size={16} />
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="bottom" className="rounded-t-2xl">
+          <SheetHeader>
+            <SheetTitle>Your movie night</SheetTitle>
+          </SheetHeader>
+          <div className="p-6">
+            <BookingSummary />
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
-    <Sheet>
-      <SheetTrigger asChild>
-        <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-          Review seats <ArrowRight size={16} />
-        </Button>
-      </SheetTrigger>
-      <SheetContent side="bottom" className="rounded-t-2xl">
-        <SheetHeader>
-          <SheetTitle>Your movie night</SheetTitle>
-        </SheetHeader>
-        <div className="p-6">{children}</div>
-      </SheetContent>
-    </Sheet>
-  </div>
-);
+  );
+};

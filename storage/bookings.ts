@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { deleteJSON, readJSON, saveJSON, seatPath, type SeatFile } from "@/storage";
+import { deleteJSON, readJSON, saveJSON, seatPath } from "@/storage";
 
 const createSeatConflictError = () => {
   const error = new Error("Some of your seats were just booked. Please choose another seat.");

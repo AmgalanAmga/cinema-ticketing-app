@@ -4,8 +4,8 @@ import { dateLabel, money } from "@/utils";
 
 import { useBooking } from "../panel/BookingContext";
 
-export const BookingSummary = ({ hall }: { hall: HallId }) => {
-  const { date, time, seats, total, ready, setCheckout } = useBooking();
+export const BookingSummary = () => {
+  const { hall, date, time, seats, total, ready, setCheckout } = useBooking();
   const onContinue = () => setCheckout(true);
   return (
     <div className="space-y-5">
@@ -14,7 +14,8 @@ export const BookingSummary = ({ hall }: { hall: HallId }) => {
         Your selection
       </div>
       <p className="text-sm text-muted-foreground">
-        {dateLabel(date, "EEE, MMM d, yyyy")} · {time || "Choose a showtime"} · Hall {hall}
+        {dateLabel(date, "EEE, MMM d, yyyy")} · {time || "Choose a showtime"} ·
+        Hall {hall}
       </p>
       <div className="flex flex-wrap gap-2">
         {seats.length ? (

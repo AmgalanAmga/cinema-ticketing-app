@@ -3,16 +3,7 @@ import { useSeats } from "./use-seats";
 import { useEffect, useState } from "react";
 import { getHallSeats, isSlotInPast } from "@/lib";
 
-export type BookingPanelType = {
-  movieId: number;
-  title: string;
-  hall: HallId;
-  days: string[];
-  dailyTime: string;
-  initialNow: number;
-};
-
-export const useBookingSelection = ({ movieId, hall, days, dailyTime, initialNow }: Omit<BookingPanelType, "title">) => {
+export const useBookingSelection = ({ movieId, title, hall, days, dailyTime, initialNow }: BookingPanelProps) => {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [checkout, setCheckout] = useState(false);
@@ -58,6 +49,11 @@ export const useBookingSelection = ({ movieId, hall, days, dailyTime, initialNow
     }
   };
   return {
+    movieId,
+    title,
+    hall,
+    days,
+    dailyTime,
     date,
     chooseDate,
     time,

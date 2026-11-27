@@ -1,8 +1,8 @@
 "use server";
 
+import { readJSON, seatPath } from "@/storage";
 import { actionError } from "@/lib/action-error";
 import { seatQuerySchema } from "@/schemas/seat-query";
-import { readJSON, seatPath, type SeatFile } from "@/storage";
 
 export const getSeats = async (movieId: number, date: string, time: string) => {
   try {

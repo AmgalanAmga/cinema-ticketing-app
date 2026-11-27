@@ -1,25 +1,17 @@
 "use client";
 import { Button } from "@/components/ui";
+import { useBooking } from "../panel/BookingContext";
 import { BookingDatePicker } from "./BookingDatePicker";
 
-type ShowtimePickerType = {
-  days: string[];
-  date: string;
-  time: string;
-  dailyTime: string;
-  started: boolean;
-  onDate: (d: string) => void;
-  onTime: (t: string) => void;
-};
-
-export const ShowtimePicker = ({ days, date, time, dailyTime, started, onDate, onTime }: ShowtimePickerType) => {
+export const ShowtimePicker = () => {
+  const { days, date, time, dailyTime, started, chooseDate, chooseTime } = useBooking();
   return (
     <div>
-      <BookingDatePicker days={days} date={date} onDate={onDate} />
+      <BookingDatePicker days={days} date={date} onDate={chooseDate} />
       <Button
         disabled={started}
         variant="outline"
-        onClick={() => onTime(dailyTime)}
+        onClick={() => chooseTime(dailyTime)}
         className={`h-12 ${time === dailyTime ? "border-primary bg-primary/10 text-primary dark:text-stone-200" : ""}`}
       >
         {dailyTime}

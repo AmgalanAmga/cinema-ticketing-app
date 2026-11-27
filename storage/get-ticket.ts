@@ -1,5 +1,5 @@
 import { readJSON } from "./files";
-import { seatPath, type SeatFile } from "./seats";
+import { seatPath } from "./seats";
 
 export const ticketPath = (id: string) => `tickets/${id}.json`;
 

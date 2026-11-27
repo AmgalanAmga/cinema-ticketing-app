@@ -4,8 +4,9 @@ import { SeatLoading } from "./SeatLoading";
 import { SeatMap } from "./SeatMap";
 import { SeatSelectionPrompt } from "./SeatSelectionPrompt";
 
-export const ScreeningSeats = ({ hall }: { hall: HallId }) => {
-  const { time, availability, started, selected, selectSeat } = useBooking();
+export const ScreeningSeats = () => {
+  const { hall, time, availability, started, selected, selectSeat } =
+    useBooking();
 
   if (!time) return <SeatSelectionPrompt />;
   if (availability.isPending) return <SeatLoading />;
@@ -13,9 +14,21 @@ export const ScreeningSeats = ({ hall }: { hall: HallId }) => {
   if (availability.isError || started) {
     const message = started
       ? "This screening has started. Choose another time."
-      : availability.error?.message ?? "Could not check available seats.";
-    return <SeatAvailabilityError message={message} onRetry={() => availability.refetch()} />;
+      : (availability.error?.message ?? "Could not check available seats.");
+    return (
+      <SeatAvailabilityError
+        message={message}
+        onRetry={() => availability.refetch()}
+      />
+    );
   }
 
-  return <SeatMap hall={hall} selected={selected} taken={availability.data.bookedSeats} onToggle={selectSeat} />;
+  return (
+    <SeatMap
+      hall={hall}
+      selected={selected}
+      taken={availability.data.bookedSeats}
+      onToggle={selectSeat}
+    />
+  );
 };

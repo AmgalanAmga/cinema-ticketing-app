@@ -8,12 +8,12 @@ export const FeaturedMovie = ({ hero }: { hero: Movie }) => (
   <section className="relative isolate mx-auto mt-3 max-w-7xl overflow-hidden bg-neutral-900 text-white sm:mt-6 sm:w-11/12 sm:rounded-3xl">
     {hero.backdrop_path && (
       <Image
-        src={`https://image.tmdb.org/t/p/original${hero.backdrop_path}`}
         alt=""
         fill
         priority
         sizes="100vw"
         className="object-cover object-top opacity-90"
+        src={`https://image.tmdb.org/t/p/original${hero.backdrop_path}`}
       />
     )}
 

@@ -1,6 +1,21 @@
-export {};
+import type { z } from "zod";
+import type { HALLS } from "./constants";
+import type { checkoutSchema } from "./schemas/booking";
 
 declare global {
+  type SeatFile = { bookedSeats: string[]; ticketIds?: string[] };
+
+  type BookingPanelProps = {
+    movieId: number;
+    title: string;
+    hall: HallId;
+    days: string[];
+    dailyTime: string;
+    initialNow: number;
+  };
+
+  type CheckoutFieldsData = z.infer<typeof checkoutSchema>;
+
   type Hall = {
     rows: number;
     columns: number;
@@ -9,7 +24,7 @@ declare global {
     aislesAfter: number[];
   };
 
-  type HallId = keyof typeof import("./constants").HALLS;
+  type HallId = keyof typeof HALLS;
 
   type SeatInfo = { id: string; type: "standard" | "vip"; price: number };
 
@@ -30,16 +45,16 @@ declare global {
     nextSlot: string;
   };
 
+  type MovieVideo = {
+    key: string;
+    site: string;
+    type: string;
+  };
+
   type MovieDetail = Movie & {
     runtime: number;
     genres: { name: string }[];
-    videos: {
-      results: {
-        key: string;
-        site: string;
-        type: string;
-      }[];
-    };
+    videos: { results: MovieVideo[] };
     credits: {
       cast: { name: string }[];
     };

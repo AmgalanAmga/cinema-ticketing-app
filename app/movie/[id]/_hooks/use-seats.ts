@@ -8,9 +8,15 @@ export const useSeats = (movieId: number, date: string, time: string) => {
     queryKey: ["seats", movieId, date, time],
     enabled: !!time,
     queryFn: async () => {
-      const data = await getSeats(movieId, date, time);
-      if ("error" in data) throw new Error(data.error);
-      return data;
+      try {
+        const data = await getSeats(movieId, date, time);
+        if ("error" in data) throw new Error(data.error);
+        return data;
+      } catch (error) {
+        throw error instanceof Error
+          ? error
+          : new Error("Could not check available seats.");
+      }
     },
     refetchInterval: 10000,
     refetchOnWindowFocus: true,
