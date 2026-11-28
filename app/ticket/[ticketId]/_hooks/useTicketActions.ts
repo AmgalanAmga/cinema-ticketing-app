@@ -16,7 +16,7 @@ export const useTicketActions = (ticket: Ticket, url: string) => {
         backgroundColor: getComputedStyle(card.current).backgroundColor,
       });
       const link = document.createElement("a");
-      link.download = `Framehouse-${ticket.ticketId}.png`;
+      link.download = `Box-Office-${ticket.ticketId}.png`;
       link.href = data;
       link.click();
     } catch {
@@ -30,7 +30,7 @@ export const useTicketActions = (ticket: Ticket, url: string) => {
     try {
       if (navigator.share)
         await navigator.share({
-          title: `Framehouse · ${ticket.movieTitle}`,
+          title: `Box Office · ${ticket.movieTitle}`,
           url,
         });
       else {

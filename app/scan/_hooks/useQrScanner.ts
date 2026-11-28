@@ -16,7 +16,7 @@ export const useQrScanner = () => {
       if (handled.current) return;
       const path = getTicketPath(result.rawValue);
       if (!path) {
-        setError("This is not a Framehouse ticket QR. Please scan a ticket from this app.");
+        setError("This is not a Box Office ticket QR. Please scan a ticket from this app.");
         return;
       }
       handled.current = true;

@@ -1,4 +1,4 @@
-# Framehouse
+# Box Office
 
 A cinematic, mobile-first ticket booking app built with Next.js App Router and TypeScript. Beginners can follow JSON files instead of learning a database first.
 
@@ -94,7 +94,7 @@ Import this repository, choose Next.js, and set the environment variables above.
 
 For browsing over LAN, start with `npm run dev -- --hostname 0.0.0.0` and set the public app URL to `http://YOUR_LAN_IP:3000`. Connect both devices to the same Wi-Fi. A ticket QR can open that URL, but browsers generally block camera access over plain LAN HTTP.
 
-For the in-app scanner, use an HTTPS deployment or a tunnel such as `ngrok http 3000`. Set `NEXT_PUBLIC_APP_URL` to the tunnel's HTTPS origin, restart/rebuild, and generate the ticket QR again. Open `/scan`, grant camera permission, and scan a Framehouse ticket. The scanner reads the ticket path from the URL and opens it inside this app. The QR opens details; staff still need the PIN to mark it used.
+For the in-app scanner, use an HTTPS deployment or a tunnel such as `ngrok http 3000`. Set `NEXT_PUBLIC_APP_URL` to the tunnel's HTTPS origin, restart/rebuild, and generate the ticket QR again. Open `/scan`, grant camera permission, and scan a Box Office ticket. The scanner reads the ticket path from the URL and opens it inside this app. The QR opens details; staff still need the PIN to mark it used.
 
 Download uses `html-to-image`; Share uses the Web Share API when available and clipboard otherwise. Camera behavior depends on device/browser permissions and needs a physical-device check before an event.
 

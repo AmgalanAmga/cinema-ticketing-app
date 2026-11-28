@@ -18,7 +18,7 @@ export const Navbar = () => {
             <Clapperboard size={22} />
           </span>
           <span>
-            Frame<span className="text-primary dark:text-stone-200">house</span>
+            Box{" "}<span className="text-primary dark:text-stone-200">Office</span>
           </span>
         </Link>
 

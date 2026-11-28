@@ -11,7 +11,7 @@ export const TicketPass = ({ ticket, url, showCode }: TicketPassProps) => {
       <div className="bg-card text-card-foreground">
         <div className="flex items-center justify-between gap-3 bg-primary px-4 py-2 text-sm text-primary-foreground">
           <span className="inline-flex items-center gap-2 font-semibold">
-            <Film size={16} /> Framehouse
+            <Film size={16} /> Box Office
           </span>
           <span className="font-mono text-xs uppercase tracking-wider">
             Admit {ticket.seats.length}

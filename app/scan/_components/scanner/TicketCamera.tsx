@@ -34,7 +34,7 @@ export const TicketCamera = () => {
       </Button>
 
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
-        Camera access requires HTTPS or localhost. Scan only Framehouse tickets. The camera stops after a successful scan.
+        Camera access requires HTTPS or localhost. Scan only Box Office tickets. The camera stops after a successful scan.
       </p>
     </div>
   );
