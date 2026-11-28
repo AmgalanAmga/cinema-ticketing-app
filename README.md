@@ -1,4 +1,4 @@
-# CineSeat
+# Framehouse
 
 A cinematic, mobile-first ticket booking app built with Next.js App Router and TypeScript. Beginners can follow JSON files instead of learning a database first.
 
@@ -29,7 +29,7 @@ npm start
 | ----------------------- | ----------------------------------------------------------------------------- |
 | `TMDB_API_KEY`          | Server-only TMDB API key. Required to retrieve real movies.                   |
 | `BLOB_STORE_ID`         | Identifies your Vercel Blob store.                                            |
-| `BLOB_READ_WRITE_TOKEN` | Required server-only token for the private Blob store. |
+| `BLOB_READ_WRITE_TOKEN` | Required token for server access to the private Blob store. |
 | `STAFF_PIN`             | Staff check-in secret. Choose a strong value before public deployment.        |
 | `NEXT_PUBLIC_APP_URL`   | Full app origin, used in QR codes. Local default: `http://localhost:3000`.    |
 
@@ -69,7 +69,7 @@ Conditional writes protect an individual file; they do not make several files on
 1. `constants/halls.ts`: data creates rows, aisles, missing seats, and VIP seating.
 2. `constants/pricing.ts`: standard ₮20,000 and VIP ₮40,000.
 3. `lib/schedule.ts`: movie assignment, seven dates, five daily start times, and timezone conversion.
-4. `lib/tmdb.ts`: server-only, hourly-cached TMDB requests.
+4. `lib/tmdb.ts`: TMDB requests made on the server and cached for one hour.
 5. `app/movie/[id]/_components/panel/BookingContext.tsx` and `app/movie/[id]/_hooks/use-seats.ts`: the provider shares one booking selection between the seat picker, summary, and checkout. The query polls booked seats every ten seconds.
 6. `app/movie/[id]/_components/panel/BookingPanel.tsx`: combine showtime, seats, summary, and checkout.
 7. `actions/book-ticket.ts`: validate the screening and submit the booking.
@@ -94,7 +94,7 @@ Import this repository, choose Next.js, and set the environment variables above.
 
 For browsing over LAN, start with `npm run dev -- --hostname 0.0.0.0` and set the public app URL to `http://YOUR_LAN_IP:3000`. Connect both devices to the same Wi-Fi. A ticket QR can open that URL, but browsers generally block camera access over plain LAN HTTP.
 
-For the in-app scanner, use an HTTPS deployment or a tunnel such as `ngrok http 3000`. Set `NEXT_PUBLIC_APP_URL` to the tunnel's HTTPS origin, restart/rebuild, and generate the ticket QR again. Open `/scan`, grant camera permission, and scan a CineSeat ticket. The scanner reads the ticket path from the URL and opens it inside this app. The QR opens details; staff still need the PIN to mark it used.
+For the in-app scanner, use an HTTPS deployment or a tunnel such as `ngrok http 3000`. Set `NEXT_PUBLIC_APP_URL` to the tunnel's HTTPS origin, restart/rebuild, and generate the ticket QR again. Open `/scan`, grant camera permission, and scan a Framehouse ticket. The scanner reads the ticket path from the URL and opens it inside this app. The QR opens details; staff still need the PIN to mark it used.
 
 Download uses `html-to-image`; Share uses the Web Share API when available and clipboard otherwise. Camera behavior depends on device/browser permissions and needs a physical-device check before an event.
 

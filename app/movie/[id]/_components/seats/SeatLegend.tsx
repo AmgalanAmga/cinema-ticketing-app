@@ -1,5 +1,5 @@
 import { PRICES } from "@/constants";
-import { money } from "@/utils";
+import { cn, money } from "@/utils";
 
 export const SeatLegend = ({ seatCount }: { seatCount: number }) => (
   <>
@@ -11,7 +11,7 @@ export const SeatLegend = ({ seatCount }: { seatCount: number }) => (
         [`VIP · ${money(PRICES.vip)}`, "bg-amber-500/20 ring-1 ring-inset ring-amber-600/70"],
       ].map(([label, color]) => (
         <span key={label} className="flex items-center gap-2">
-          <span className={`h-3 w-3 rounded ${color}`} />
+          <span className={cn("h-3 w-3 rounded", color)} />
           {label}
         </span>
       ))}

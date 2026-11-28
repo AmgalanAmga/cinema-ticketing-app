@@ -1,9 +1,9 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { MovieCard } from "./MovieCard";
+import { MovieResults } from "./MovieResults";
 import { HallFilter } from "./HallFilter";
-import { Input, Button } from "@/components/ui";
+import { Input } from "@/components/ui/input";
 import { useMovieFilters } from "../../_hooks/useMovieFilters";
 
 export const MovieBrowser = ({ items }: { items: MovieListItem[] }) => {
@@ -29,21 +29,7 @@ export const MovieBrowser = ({ items }: { items: MovieListItem[] }) => {
 
       <HallFilter hall={hall} onChange={setHall} />
 
-      {filtered.length ? (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
-          {filtered.map((i) => (
-            <MovieCard key={i.movie.id} {...i} />
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-2xl border border-dashed py-20 text-center">
-          <p className="text-lg font-semibold">No movies found</p>
-          <p className="mt-2 text-sm text-muted-foreground">Try a different title or hall.</p>
-          <Button variant="link" onClick={clearFilters}>
-            Clear filters
-          </Button>
-        </div>
-      )}
+      <MovieResults movies={filtered} onClear={clearFilters} />
     </section>
   );
 };

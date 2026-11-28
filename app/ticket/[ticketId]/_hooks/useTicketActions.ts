@@ -16,7 +16,7 @@ export const useTicketActions = (ticket: Ticket, url: string) => {
         backgroundColor: getComputedStyle(card.current).backgroundColor,
       });
       const link = document.createElement("a");
-      link.download = `CineSeat-${ticket.ticketId}.png`;
+      link.download = `Framehouse-${ticket.ticketId}.png`;
       link.href = data;
       link.click();
     } catch {
@@ -30,7 +30,7 @@ export const useTicketActions = (ticket: Ticket, url: string) => {
     try {
       if (navigator.share)
         await navigator.share({
-          title: `CineSeat · ${ticket.movieTitle}`,
+          title: `Framehouse · ${ticket.movieTitle}`,
           url,
         });
       else {
@@ -38,7 +38,8 @@ export const useTicketActions = (ticket: Ticket, url: string) => {
         toast.success("Ticket link copied. Share only with your guests.");
       }
     } catch (error) {
-      if ((error as Error).name !== "AbortError") toast.error("Sharing is unavailable. Copy the URL from your browser.");
+      if (error instanceof Error && error.name === "AbortError") return;
+      toast.error("Sharing is unavailable. Copy the URL from your browser.");
     }
   };
 

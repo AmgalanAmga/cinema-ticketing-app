@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { GENRES } from "@/constants";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, CalendarDays, Star, Armchair } from "lucide-react";
 
 export const FeaturedMovie = ({ hero }: { hero: Movie }) => (

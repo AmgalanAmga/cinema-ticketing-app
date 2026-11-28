@@ -1,14 +1,12 @@
 "use server";
 
 import { getMovies } from "@/lib/tmdb";
-import { actionError } from "@/lib/action-error";
 import { createBooking } from "@/storage/bookings";
 import { isSlotInPast, watchDays } from "@/lib/schedule";
-import { bookingSchema } from "@/schemas/booking-request";
+import type { BookingInput } from "@/schemas/booking-request";
 
-export const bookTicket = async (input: unknown) => {
+export const bookTicket = async (data: BookingInput) => {
   try {
-    const data = bookingSchema.parse(input);
     const movies = await getMovies();
     const movie = movies.find((movie) => movie.id === data.movieId);
     if (!movie) return { error: "Movie not found." };
@@ -33,8 +31,9 @@ export const bookTicket = async (input: unknown) => {
       total: data.seats.reduce((sum, s) => sum + s.price, 0),
     });
 
+    if (!ticket) return { error: "Some of your seats were just booked. Please choose another seat.", conflict: true };
     return { ticketId: ticket.ticketId };
-  } catch (error) {
-    return actionError(error);
+  } catch (cause) {
+    throw new Error("Could not book your ticket.", { cause });
   }
 };

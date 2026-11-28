@@ -1,5 +1,6 @@
+import { cn } from "@/utils";
 import { hallIds } from "@/constants";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/button";
 import { SlidersHorizontal } from "lucide-react";
 
 type HallFilterType = {
@@ -20,7 +21,7 @@ export const HallFilter = ({ hall, onChange }: HallFilterType) => (
           size="sm"
           onClick={selectHall}
           variant={hall === h ? "default" : "outline"}
-          className={hall === h ? "rounded-full bg-primary text-primary-foreground hover:bg-primary/90" : "rounded-full"}
+          className={cn("rounded-full", hall === h && "bg-primary text-primary-foreground hover:bg-primary/90")}
         >
           {h === "all" ? "All halls" : `Hall ${h}`}
         </Button>

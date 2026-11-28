@@ -1,4 +1,3 @@
-import "server-only";
 import { getTicket } from "@/storage";
 import { notFound } from "next/navigation";
 import { publicTicket } from "@/lib/public-ticket";

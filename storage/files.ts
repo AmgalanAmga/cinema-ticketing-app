@@ -1,4 +1,3 @@
-import "server-only";
 import { del, get, put } from "@vercel/blob";
 
 export const readJSON = async <T>(name: string) => {

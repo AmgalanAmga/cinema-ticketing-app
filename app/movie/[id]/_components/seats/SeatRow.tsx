@@ -1,3 +1,4 @@
+import { cn } from "@/utils";
 import { Seat } from "./Seat";
 
 type SeatRowProps = {
@@ -15,7 +16,7 @@ export const SeatRow = ({ config, rowIndex, seats, selected, taken, onToggle }: 
   return (
     <div
       role="group"
-      className={`flex items-center justify-center gap-2 rounded-lg px-2 py-1 ${isVipRow ? "bg-amber-500/10" : ""}`}
+      className={cn("flex items-center justify-center gap-2 rounded-lg px-2 py-1", isVipRow && "bg-amber-500/10")}
     >
       <span className="flex w-8 flex-col items-center text-xs text-muted-foreground">
         {row}
@@ -26,7 +27,7 @@ export const SeatRow = ({ config, rowIndex, seats, selected, taken, onToggle }: 
         const seat = seats.find((s) => s.id === id);
         const toggleSeat = () => onToggle(id);
         return (
-          <div key={id} className={config.aislesAfter.includes(c + 1) ? "mr-5" : ""}>
+          <div key={id} className={cn(config.aislesAfter.includes(c + 1) && "mr-5")}>
             {seat ? <Seat seat={seat} selected={selected.includes(id)} taken={taken.includes(id)} onClick={toggleSeat} /> : <div className="h-8 w-8" />}
           </div>
         );

@@ -1,9 +1,10 @@
 "use client";
 
+import { cn } from "@/utils";
 import Link from "next/link";
-import { Button } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { Clapperboard, ScanLine } from "lucide-react";
 
 export const Navbar = () => {
@@ -17,12 +18,12 @@ export const Navbar = () => {
             <Clapperboard size={22} />
           </span>
           <span>
-            Cine<span className="text-primary dark:text-stone-200">Seat</span>
+            Frame<span className="text-primary dark:text-stone-200">house</span>
           </span>
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-4">
-          <Link href="/" className={`hidden text-sm sm:block ${path === "/" ? "text-primary dark:text-stone-200" : "text-muted-foreground"}`}>
+          <Link href="/" className={cn("hidden text-sm sm:block", path === "/" ? "text-primary dark:text-stone-200" : "text-muted-foreground")}>
             Now showing
           </Link>
 

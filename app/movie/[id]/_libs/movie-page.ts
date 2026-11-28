@@ -1,4 +1,3 @@
-import "server-only";
 import { cache } from "react";
 import { getMovies } from "@/lib/tmdb";
 import { notFound } from "next/navigation";

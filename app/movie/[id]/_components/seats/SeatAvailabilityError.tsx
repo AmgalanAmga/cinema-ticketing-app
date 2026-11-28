@@ -1,5 +1,5 @@
 import { RefreshCw } from "lucide-react";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/button";
 
 export const SeatAvailabilityError = ({ message, onRetry }: { message: string; onRetry: () => void }) => (
   <div className="rounded-2xl border p-10 text-center">

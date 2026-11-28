@@ -15,3 +15,5 @@ export const bookingSchema = checkoutSchema.extend({
   hall: z.enum(hallIds),
   seats: z.array(seatSchema).min(1, "Choose between 1 and 8 seats.").max(8, "Choose between 1 and 8 seats."),
 });
+
+export type BookingInput = z.input<typeof bookingSchema>;

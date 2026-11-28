@@ -9,7 +9,6 @@ export const readReservedTicket = async (ticketId: string) => {
   const file = await readJSON<Ticket>(ticketPath(ticketId));
   if (!file) return null;
 
-  // Booking creates the ticket before reserving its seats.
   const ticket = file.data;
   const path = seatPath(ticket.movieId, ticket.date, ticket.time);
   const seats = await readJSON<SeatFile>(path);

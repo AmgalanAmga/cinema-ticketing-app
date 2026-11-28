@@ -4,7 +4,7 @@ import { Providers } from "@/providers/Providers";
 import { Navbar } from "@/components/navigation/Navbar";
 
 export const metadata: Metadata = {
-  title: { default: "CineSeat — Make it a movie night", template: "%s | CineSeat" },
+  title: { default: "Framehouse — Make it a movie night", template: "%s | Framehouse" },
   description: "The big screen. Your perfect seat. Discover movies and reserve your next cinema experience.",
 };
 
@@ -18,7 +18,7 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
           <main id="main-content">{children}</main>
 
           <footer className="mx-auto mt-20 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t px-6 py-8 text-xs text-muted-foreground">
-            <p>© {new Date().getFullYear()} CineSeat. Made for the big screen.</p>
+            <p>© {new Date().getFullYear()} Framehouse. Made for the big screen.</p>
           </footer>
         </Providers>
       </body>

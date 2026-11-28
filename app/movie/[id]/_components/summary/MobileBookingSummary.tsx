@@ -1,13 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { money } from "@/utils";
-import {
-  Button,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useBooking } from "../panel/BookingContext";
 import { BookingSummary } from "./BookingSummary";
 

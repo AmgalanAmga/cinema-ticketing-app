@@ -1,14 +1,12 @@
 "use server";
 
-import { z } from "zod";
-import { actionError } from "@/lib/action-error";
 import { BlobPreconditionFailedError } from "@vercel/blob";
 import { readReservedTicket, saveJSON, ticketPath } from "@/storage";
 
 export const checkIn = async (ticketId: string, pin: string) => {
   try {
-    z.string().min(1).max(100).parse(pin);
-    if (pin !== process.env.STAFF_PIN) return { error: "Incorrect staff PIN." };
+    const staffPin = process.env.STAFF_PIN;
+    if (!staffPin || pin !== staffPin) return { error: "Incorrect staff PIN." };
 
     const file = await readReservedTicket(ticketId);
 
@@ -17,17 +15,10 @@ export const checkIn = async (ticketId: string, pin: string) => {
     const ticket = file.data;
     if (ticket.status === "used") return { error: "This ticket has already been checked in." };
 
-    try {
-      await saveJSON(ticketPath(ticketId), { ...ticket, status: "used" }, file.etag);
-    } catch (error) {
-      if (error instanceof BlobPreconditionFailedError) {
-        return { error: "Ticket changed during check-in. Please scan again." };
-      }
-      throw error;
-    }
-
+    await saveJSON(ticketPath(ticketId), { ...ticket, status: "used" }, file.etag);
     return { status: "used" };
-  } catch (error) {
-    return actionError(error);
+  } catch (cause) {
+    if (cause instanceof BlobPreconditionFailedError) return { error: "Ticket changed during check-in. Please scan again." };
+    throw new Error("Could not check in this ticket.", { cause });
   }
 };

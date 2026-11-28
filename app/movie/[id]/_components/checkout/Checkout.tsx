@@ -1,7 +1,8 @@
 "use client";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { dateLabel, money } from "@/utils";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Button } from "@/components/ui";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { useCheckout } from "../../_hooks";
 import { CheckoutFields } from "./CheckoutFields";
 import { useBooking } from "../panel/BookingContext";

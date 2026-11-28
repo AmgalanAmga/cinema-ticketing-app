@@ -9,9 +9,7 @@ export const useSeats = (movieId: number, date: string, time: string) => {
     enabled: !!time,
     queryFn: async () => {
       try {
-        const data = await getSeats(movieId, date, time);
-        if ("error" in data) throw new Error(data.error);
-        return data;
+        return await getSeats(movieId, date, time);
       } catch (error) {
         throw error instanceof Error
           ? error

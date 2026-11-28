@@ -2,7 +2,7 @@
 
 import { useTicketActions } from "../../_hooks/useTicketActions";
 import { TicketPass } from "./TicketPass";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/button";
 import { Download, Share2, Loader2 } from "lucide-react";
 
 type TicketCardType = { ticket: Ticket; url: string; showActions: boolean };

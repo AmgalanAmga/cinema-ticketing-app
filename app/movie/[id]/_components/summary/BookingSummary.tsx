@@ -1,6 +1,6 @@
 import { Armchair, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui";
-import { dateLabel, money } from "@/utils";
+import { Button } from "@/components/ui/button";
+import { cn, dateLabel, money } from "@/utils";
 
 import { useBooking } from "../panel/BookingContext";
 
@@ -22,7 +22,7 @@ export const BookingSummary = () => {
           seats.map((s) => (
             <span
               key={s.id}
-              className={`rounded-lg border px-3 py-2 text-xs ${s.type === "vip" ? "border-foreground/40 text-foreground" : "border-primary/30 text-primary dark:text-stone-200"}`}
+              className={cn("rounded-lg border px-3 py-2 text-xs", s.type === "vip" ? "border-foreground/40 text-foreground" : "border-primary/30 text-primary dark:text-stone-200")}
             >
               {s.id} · {money(s.price)}
             </span>
