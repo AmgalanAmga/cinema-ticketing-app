@@ -4,8 +4,6 @@ import { seatPath } from "./seats";
 export const ticketPath = (id: string) => `tickets/${id}.json`;
 
 export const readReservedTicket = async (ticketId: string) => {
-  if (!/^[A-Za-z0-9_-]{1,128}$/.test(ticketId)) return null;
-
   const file = await readJSON<Ticket>(ticketPath(ticketId));
   if (!file) return null;
 
