@@ -14,10 +14,7 @@ export const SeatRow = ({ config, rowIndex, seats, selected, taken, onToggle }: 
   const row = String.fromCharCode(65 + rowIndex);
   const isVipRow = config.vipRows.includes(row);
   return (
-    <div
-      role="group"
-      className={cn("flex items-center justify-center gap-2 rounded-lg px-2 py-1", isVipRow && "bg-amber-500/10")}
-    >
+    <div role="group" className={cn("flex items-center justify-center gap-2 rounded-lg px-2 py-1", isVipRow && "bg-amber-500/10")}>
       <span className="flex w-8 flex-col items-center text-xs text-muted-foreground">
         {row}
         {isVipRow && <span className="font-bold text-amber-800 dark:text-amber-300">VIP</span>}

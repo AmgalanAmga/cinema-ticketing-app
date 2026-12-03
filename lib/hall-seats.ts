@@ -10,7 +10,7 @@ export const getHallSeats = (hall: HallId): SeatInfo[] => {
 
     for (let column = 1; column <= config.columns; column++) {
       const id = letter + column;
-      
+
       if (!config.removed.includes(id)) {
         seats.push({ id, type, price: PRICES[type] });
       }

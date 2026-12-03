@@ -3,6 +3,7 @@ import { HALLS } from "@/constants";
 import { getHallSeats } from "@/lib";
 import { SeatRow } from "./SeatRow";
 import { SeatLegend } from "./SeatLegend";
+
 type SeatMapType = {
   hall: HallId;
   selected: string[];
@@ -13,6 +14,7 @@ type SeatMapType = {
 export const SeatMap = ({ hall, selected, taken, onToggle }: SeatMapType) => {
   const config = HALLS[hall];
   const seats = getHallSeats(hall);
+  
   const handleSeatKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const steps: Record<string, number> = {
       ArrowLeft: -1,
@@ -28,6 +30,7 @@ export const SeatMap = ({ hall, selected, taken, onToggle }: SeatMapType) => {
     const delta = steps[event.key];
     buttons[Math.max(0, Math.min(buttons.length - 1, index + delta))]?.focus();
   };
+
   return (
     <div>
       <div className="overflow-x-auto rounded-2xl border bg-card px-4 py-10" onKeyDown={handleSeatKeyDown}>
