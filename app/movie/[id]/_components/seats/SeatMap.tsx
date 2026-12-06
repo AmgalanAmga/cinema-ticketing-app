@@ -1,4 +1,5 @@
 "use client";
+import { useMemo } from "react";
 import { HALLS } from "@/constants";
 import { getHallSeats } from "@/lib";
 import { SeatRow } from "./SeatRow";
@@ -13,7 +14,12 @@ type SeatMapProps = {
 
 export const SeatMap = ({ hall, selectedSeatIds, bookedSeatIds, onToggleSeat }: SeatMapProps) => {
   const hallConfig = HALLS[hall];
-  const allSeats = getHallSeats(hall);
+  const { seatById, seatCount } = useMemo(() => {
+    const seats = getHallSeats(hall);
+    const seatById = new Map(seats.map((seat) => [seat.id, seat] as const));
+
+    return { seatById, seatCount: seats.length };
+  }, [hall]);
 
   return (
     <div>
@@ -29,7 +35,7 @@ export const SeatMap = ({ hall, selectedSeatIds, bookedSeatIds, onToggleSeat }: 
                 key={rowIndex}
                 hallConfig={hallConfig}
                 rowIndex={rowIndex}
-                allSeats={allSeats}
+                seatById={seatById}
                 selectedSeatIds={selectedSeatIds}
                 bookedSeatIds={bookedSeatIds}
                 onToggleSeat={onToggleSeat}
@@ -38,7 +44,7 @@ export const SeatMap = ({ hall, selectedSeatIds, bookedSeatIds, onToggleSeat }: 
           </div>
         </div>
       </div>
-      <SeatLegend seatCount={allSeats.length} />
+      <SeatLegend seatCount={seatCount} />
     </div>
   );
 };

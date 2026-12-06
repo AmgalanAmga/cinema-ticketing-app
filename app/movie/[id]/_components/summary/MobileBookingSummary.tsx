@@ -8,11 +8,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useBooking } from "../panel/BookingContext";
+import type { BookingSelection } from "../../_hooks/useBookingSelection";
 import { BookingSummary } from "./BookingSummary";
 
-export const MobileBookingSummary = () => {
-  const { total, selectedSeats } = useBooking();
+type MobileBookingSummaryProps = { booking: BookingSelection };
+
+export const MobileBookingSummary = ({
+  booking,
+}: MobileBookingSummaryProps) => {
+  const { total, selectedSeats } = booking;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-background/95 px-5 py-4 backdrop-blur lg:hidden">
@@ -33,7 +37,7 @@ export const MobileBookingSummary = () => {
             <SheetTitle>Your movie night</SheetTitle>
           </SheetHeader>
           <div className="p-6">
-            <BookingSummary />
+            <BookingSummary booking={booking} />
           </div>
         </SheetContent>
       </Sheet>

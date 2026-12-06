@@ -9,9 +9,7 @@ declare global {
     movieId: number;
     title: string;
     hall: HallId;
-    days: string[];
     dailyTime: string;
-    initialNow: number;
   };
 
   type CheckoutFieldsData = z.infer<typeof checkoutSchema>;

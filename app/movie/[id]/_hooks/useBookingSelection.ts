@@ -1,21 +1,44 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { isSlotInPast } from "@/lib";
+import { watchDays } from "@/lib/schedule";
 import { useSeatSelection } from "./useSeatSelection";
 import { useSeats } from "./use-seats";
 
-export const useBookingSelection = ({ movieId, title, hall, days, dailyTime, initialNow }: BookingPanelProps) => {
-  const [date, setDate] = useState(days[0]);
+export type BookingSelection = {
+  movieId: number;
+  title: string;
+  hall: HallId;
+  dailyTime: string;
+  date: string;
+  selectDate: (date: string) => void;
+  time: string;
+  selectTime: (time: string) => void;
+  isCheckoutOpen: boolean;
+  setIsCheckoutOpen: (isOpen: boolean) => void;
+  availability: {
+    bookedSeatIds: string[];
+    isLoading: boolean;
+    refresh: () => void;
+  };
+  screeningHasStarted: boolean;
+  canContinue: boolean;
+  selectedSeatIds: string[];
+  selectedSeats: SeatInfo[];
+  total: number;
+  toggleSeat: (seatId: string) => void;
+  clearSeats: () => void;
+};
+
+export const useBookingSelection = ({
+  movieId,
+  title,
+  hall,
+  dailyTime,
+}: BookingPanelProps) => {
+  const now = Date.now();
+  const [date, setDate] = useState(watchDays(new Date(now))[0]);
   const [time, setTime] = useState("");
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [currentTime, setCurrentTime] = useState(initialNow);
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      setCurrentTime(Date.now());
-    }, 10_000);
-
-    return () => window.clearInterval(intervalId);
-  }, []);
 
   const seatQuery = useSeats(movieId, date, time);
   const bookedSeatIds = seatQuery.data?.bookedSeats ?? [];
@@ -23,8 +46,6 @@ export const useBookingSelection = ({ movieId, title, hall, days, dailyTime, ini
   const availability = {
     bookedSeatIds,
     isLoading: seatQuery.isPending,
-    hasError: seatQuery.isError,
-    errorMessage: seatQuery.error?.message,
     refresh: () => {
       void seatQuery.refetch();
     },
@@ -45,14 +66,17 @@ export const useBookingSelection = ({ movieId, title, hall, days, dailyTime, ini
     seatSelection.clearSeats();
   };
 
-  const screeningHasStarted = isSlotInPast(date, dailyTime, currentTime);
-  const canContinue = Boolean(time) && !screeningHasStarted && !seatQuery.isPending && !seatQuery.isError;
+  const screeningHasStarted = isSlotInPast(date, dailyTime, now);
+  const canContinue =
+    Boolean(time) &&
+    !screeningHasStarted &&
+    !seatQuery.isPending &&
+    !seatQuery.isError;
 
   return {
     movieId,
     title,
     hall,
-    days,
     dailyTime,
     date,
     selectDate,
