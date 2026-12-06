@@ -42,17 +42,8 @@ export const CheckoutFields = ({ register, errors }: CheckoutFieldsType) => (
           placeholder={field.placeholder}
           className="h-11"
         />
-        <p
-          id={`${field.key}-help`}
-          className={cn(
-            "text-xs",
-            errors[field.key]
-              ? "text-primary dark:text-stone-200"
-              : "text-muted-foreground",
-          )}
-        >
-          {errors[field.key]?.message ||
-            (field.key === "phone" ? "Enter your 8-digit phone number." : "")}
+        <p id={`${field.key}-help`} className={cn("text-xs", errors[field.key] ? "text-primary dark:text-stone-200" : "text-muted-foreground")}>
+          {errors[field.key]?.message || (field.key === "phone" ? "Enter your 8-digit phone number." : "")}
         </p>
       </div>
     ))}

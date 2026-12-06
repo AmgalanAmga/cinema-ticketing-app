@@ -3,14 +3,7 @@ import { isSlotInPast } from "@/lib";
 import { useSeatSelection } from "./useSeatSelection";
 import { useSeats } from "./use-seats";
 
-export const useBookingSelection = ({
-  movieId,
-  title,
-  hall,
-  days,
-  dailyTime,
-  initialNow,
-}: BookingPanelProps) => {
+export const useBookingSelection = ({ movieId, title, hall, days, dailyTime, initialNow }: BookingPanelProps) => {
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState("");
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -53,11 +46,7 @@ export const useBookingSelection = ({
   };
 
   const screeningHasStarted = isSlotInPast(date, dailyTime, currentTime);
-  const canContinue =
-    Boolean(time) &&
-    !screeningHasStarted &&
-    !seatQuery.isPending &&
-    !seatQuery.isError;
+  const canContinue = Boolean(time) && !screeningHasStarted && !seatQuery.isPending && !seatQuery.isError;
 
   return {
     movieId,
