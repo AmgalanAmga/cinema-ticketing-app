@@ -5,44 +5,27 @@ import { getHallSeats } from "@/lib/hall-seats";
 const MAX_SEATS_PER_BOOKING = 8;
 
 export const useSeatSelection = (hall: HallId, bookedSeats: string[]) => {
-  const [requestedSeatIds, setRequestedSeatIds] = useState<string[]>([]);
+  const [chosenSeatIds, setChosenSeatIds] = useState<string[]>([]);
 
-  const availableSeatIds = requestedSeatIds.filter(
-    (seatId) => !bookedSeats.includes(seatId),
-  );
-
-  const allSeats = getHallSeats(hall);
-  const selectedSeats = allSeats.filter((seat) =>
-    availableSeatIds.includes(seat.id),
-  );
+  const selectedSeats = getHallSeats(hall).filter((seat) => chosenSeatIds.includes(seat.id) && !bookedSeats.includes(seat.id));
+  const selectedSeatIds = selectedSeats.map((seat) => seat.id);
   const total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
 
-  const clearSeats = () => setRequestedSeatIds([]);
+  const clearSeats = () => setChosenSeatIds([]);
 
   const toggleSeat = (seatId: string) => {
-    const isSelected = availableSeatIds.includes(seatId);
-
-    if (isSelected) {
-      const remainingSeatIds = availableSeatIds.filter(
-        (selectedSeatId) => selectedSeatId !== seatId,
-      );
-      setRequestedSeatIds(remainingSeatIds);
+    if (selectedSeatIds.includes(seatId)) {
+      setChosenSeatIds(selectedSeatIds.filter((id) => id !== seatId));
       return;
     }
 
-    if (availableSeatIds.length >= MAX_SEATS_PER_BOOKING) {
+    if (selectedSeatIds.length >= MAX_SEATS_PER_BOOKING) {
       toast.info("You can choose up to 8 seats per booking.");
       return;
     }
 
-    setRequestedSeatIds([...availableSeatIds, seatId]);
+    setChosenSeatIds([...selectedSeatIds, seatId]);
   };
 
-  return {
-    selectedSeatIds: availableSeatIds,
-    selectedSeats,
-    total,
-    toggleSeat,
-    clearSeats,
-  };
+  return { selectedSeatIds, selectedSeats, total, toggleSeat, clearSeats };
 };
