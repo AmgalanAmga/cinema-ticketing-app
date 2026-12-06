@@ -2,34 +2,65 @@ import { cn } from "@/utils";
 import { Seat } from "./Seat";
 
 type SeatRowProps = {
-  config: Hall;
+  hallConfig: Hall;
   rowIndex: number;
-  seats: SeatInfo[];
-  selected: string[];
-  taken: string[];
-  onToggle: (id: string) => void;
+  allSeats: SeatInfo[];
+  selectedSeatIds: string[];
+  bookedSeatIds: string[];
+  onToggleSeat: (seatId: string) => void;
 };
 
-export const SeatRow = ({ config, rowIndex, seats, selected, taken, onToggle }: SeatRowProps) => {
-  const row = String.fromCharCode(65 + rowIndex);
-  const isVipRow = config.vipRows.includes(row);
+export const SeatRow = ({
+  hallConfig,
+  rowIndex,
+  allSeats,
+  selectedSeatIds,
+  bookedSeatIds,
+  onToggleSeat,
+}: SeatRowProps) => {
+  const rowLabel = String.fromCharCode(65 + rowIndex);
+  const isVipRow = hallConfig.vipRows.includes(rowLabel);
   return (
-    <div role="group" className={cn("flex items-center justify-center gap-2 rounded-lg px-2 py-1", isVipRow && "bg-amber-500/10")}>
+    <div
+      role="group"
+      className={cn(
+        "flex items-center justify-center gap-2 rounded-lg px-2 py-1",
+        isVipRow && "bg-amber-500/10",
+      )}
+    >
       <span className="flex w-8 flex-col items-center text-xs text-muted-foreground">
-        {row}
-        {isVipRow && <span className="font-bold text-amber-800 dark:text-amber-300">VIP</span>}
+        {rowLabel}
+        {isVipRow && (
+          <span className="font-bold text-amber-800 dark:text-amber-300">
+            VIP
+          </span>
+        )}
       </span>
-      {Array.from({ length: config.columns }, (_, c) => {
-        const id = `${row}${c + 1}`;
-        const seat = seats.find((s) => s.id === id);
-        const toggleSeat = () => onToggle(id);
+      {Array.from({ length: hallConfig.columns }, (_, columnIndex) => {
+        const seatId = `${rowLabel}${columnIndex + 1}`;
+        const seatInfo = allSeats.find((seat) => seat.id === seatId);
+        const toggleSeat = () => onToggleSeat(seatId);
         return (
-          <div key={id} className={cn(config.aislesAfter.includes(c + 1) && "mr-5")}>
-            {seat ? <Seat seat={seat} selected={selected.includes(id)} taken={taken.includes(id)} onClick={toggleSeat} /> : <div className="h-8 w-8" />}
+          <div
+            key={seatId}
+            className={cn(
+              hallConfig.aislesAfter.includes(columnIndex + 1) && "mr-5",
+            )}
+          >
+            {seatInfo ? (
+              <Seat
+                seat={seatInfo}
+                isSelected={selectedSeatIds.includes(seatId)}
+                isBooked={bookedSeatIds.includes(seatId)}
+                onClick={toggleSeat}
+              />
+            ) : (
+              <div className="h-8 w-8" />
+            )}
           </div>
         );
       })}
-      <span className="ml-4 w-3 text-xs text-muted-foreground">{row}</span>
+      <span className="ml-4 w-3 text-xs text-muted-foreground">{rowLabel}</span>
     </div>
   );
 };

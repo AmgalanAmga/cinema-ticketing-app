@@ -45,19 +45,9 @@ declare global {
     nextSlot: string;
   };
 
-  type MovieVideo = {
-    key: string;
-    site: string;
-    type: string;
-  };
-
   type MovieDetail = Movie & {
     runtime: number;
     genres: { name: string }[];
-    videos: { results: MovieVideo[] };
-    credits: {
-      cast: { name: string }[];
-    };
   };
 
   type Ticket = {

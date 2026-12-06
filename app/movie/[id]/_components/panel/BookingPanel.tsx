@@ -15,11 +15,19 @@ export const BookingPanel = (props: BookingPanelProps) => {
   return (
     <BookingContext.Provider value={booking}>
       <section id="booking" className="scroll-mt-24">
-        <BookingStepHeading step="01" title="Pick your moment" detail={TIMEZONE} />
+        <BookingStepHeading
+          step="01"
+          title="Pick your moment"
+          detail={TIMEZONE}
+        />
         <ShowtimePicker />
         <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">
           <div className="min-w-0 lg:flex-1">
-            <BookingStepHeading step="02" title="Find your favorite seat" detail={`Hall ${booking.hall}`} />
+            <BookingStepHeading
+              step="02"
+              title="Find your favorite seat"
+              detail={`Hall ${booking.hall}`}
+            />
             <ScreeningSeats />
           </div>
           <aside className="hidden lg:block lg:w-75 lg:shrink-0">

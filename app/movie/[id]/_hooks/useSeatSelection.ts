@@ -1,33 +1,59 @@
-import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { getHallSeats } from "@/lib/hall-seats";
 
+const MAX_SEATS_PER_BOOKING = 8;
+
 export const useSeatSelection = (hall: HallId, bookedSeats: string[]) => {
-  const [requestedSeats, setSelected] = useState<string[]>([]);
-  const isAvailable = (id: string) => !bookedSeats.includes(id);
-  const selected = requestedSeats.filter(isAvailable);
-  const selectionChanged = selected.length < requestedSeats.length;
-  const seats = getHallSeats(hall).filter((s) => selected.includes(s.id));
-  const total = seats.reduce((sum, s) => sum + s.price, 0);
-  const clear = () => setSelected([]);
-  const notifySeatConflict = () => {
-    if (selectionChanged)
+  const [requestedSeatIds, setRequestedSeatIds] = useState<string[]>([]);
+
+  // A seat can become unavailable while this page is open.
+  const availableSeatIds = requestedSeatIds.filter(
+    (seatId) => !bookedSeats.includes(seatId),
+  );
+  const hasUnavailableSelection =
+    availableSeatIds.length < requestedSeatIds.length;
+
+  useEffect(() => {
+    if (hasUnavailableSelection) {
       toast.info(
         "A selected seat was just booked. Your selection has been updated.",
       );
-  };
-  useEffect(notifySeatConflict, [selectionChanged]);
-  const selectSeat = (id: string) => {
-    if (selected.length === 8 && !selected.includes(id)) {
+    }
+  }, [hasUnavailableSelection]);
+
+  const allSeats = getHallSeats(hall);
+  const selectedSeats = allSeats.filter((seat) =>
+    availableSeatIds.includes(seat.id),
+  );
+  const total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+
+  const clearSeats = () => setRequestedSeatIds([]);
+
+  const toggleSeat = (seatId: string) => {
+    const isSelected = availableSeatIds.includes(seatId);
+
+    if (isSelected) {
+      const remainingSeatIds = availableSeatIds.filter(
+        (selectedSeatId) => selectedSeatId !== seatId,
+      );
+      setRequestedSeatIds(remainingSeatIds);
+      return;
+    }
+
+    if (availableSeatIds.length >= MAX_SEATS_PER_BOOKING) {
       toast.info("You can choose up to 8 seats per booking.");
       return;
     }
-    if (selected.includes(id)) {
-      const keepOtherSeats = (seatId: string) => seatId !== id;
-      setSelected(selected.filter(keepOtherSeats));
-    } else {
-      setSelected([...selected, id]);
-    }
+
+    setRequestedSeatIds([...availableSeatIds, seatId]);
   };
-  return { selected, seats, total, selectSeat, clear };
+
+  return {
+    selectedSeatIds: availableSeatIds,
+    selectedSeats,
+    total,
+    toggleSeat,
+    clearSeats,
+  };
 };

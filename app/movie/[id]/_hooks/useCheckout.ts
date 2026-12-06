@@ -1,52 +1,69 @@
-import { bookTicket } from "@/actions/book-ticket";
-import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { checkoutSchema } from "@/schemas/booking";
-import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { bookTicket } from "@/actions/book-ticket";
+import { checkoutSchema } from "@/schemas/booking";
 import { useBooking } from "../_components/panel/BookingContext";
 
 export const useCheckout = () => {
-  const { movieId, hall, date, time, seats, availability, clear, setCheckout } = useBooking();
-  const router = useRouter();
   const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    setError,
-  } = useForm<CheckoutFieldsData>({
+    movieId,
+    hall,
+    date,
+    time,
+    selectedSeats,
+    availability,
+    clearSeats,
+    setIsCheckoutOpen,
+  } = useBooking();
+
+  const router = useRouter();
+  const form = useForm<CheckoutFieldsData>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: { name: "", phone: "" },
   });
 
-  const submit = async (values: CheckoutFieldsData) => {
+  const submitBooking = async (values: CheckoutFieldsData) => {
     try {
-      const data = await bookTicket({
+      const result = await bookTicket({
         ...values,
         movieId,
         date,
         time,
         hall,
-        seats,
+        seats: selectedSeats,
       });
-      if ("error" in data) {
-        if ("conflict" in data && data.conflict) {
-          clear();
-          void availability.refetch();
-          setCheckout(false);
+
+      if ("error" in result) {
+        if ("conflict" in result && result.conflict) {
+          clearSeats();
+          availability.refresh();
+          setIsCheckoutOpen(false);
         }
-        throw new Error(data.error);
+
+        throw new Error(result.error);
       }
-      clear();
+
+      clearSeats();
       toast.success("Your movie night is booked!");
-      router.push(`/ticket/${data.ticketId}`);
+      router.push(`/ticket/${result.ticketId}`);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Connection lost. Please try again.";
-      setError("root", { message });
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Connection lost. Please try again.";
+
+      form.setError("root", { message });
       toast.error(message);
     }
   };
 
-  return { register, handleSubmit, errors, isSubmitting, submit };
+  return {
+    register: form.register,
+    handleSubmit: form.handleSubmit,
+    errors: form.formState.errors,
+    isSubmitting: form.formState.isSubmitting,
+    submitBooking,
+  };
 };
