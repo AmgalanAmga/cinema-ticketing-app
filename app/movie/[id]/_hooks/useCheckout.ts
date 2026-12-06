@@ -7,16 +7,7 @@ import { checkoutSchema } from "@/schemas/booking";
 import type { BookingSelection } from "./useBookingSelection";
 
 export const useCheckout = (booking: BookingSelection) => {
-  const {
-    movieId,
-    hall,
-    date,
-    time,
-    selectedSeats,
-    availability,
-    clearSeats,
-    setIsCheckoutOpen,
-  } = booking;
+  const { movieId, hall, date, time, selectedSeats, availability, clearSeats, setIsCheckoutOpen } = booking;
 
   const router = useRouter();
   const form = useForm<CheckoutFieldsData>({
@@ -49,10 +40,7 @@ export const useCheckout = (booking: BookingSelection) => {
       toast.success("Your movie night is booked!");
       router.push(`/ticket/${result.ticketId}`);
     } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : "Connection lost. Please try again.";
+      const message = error instanceof Error ? error.message : "Connection lost. Please try again.";
 
       form.setError("root", { message });
       toast.error(message);

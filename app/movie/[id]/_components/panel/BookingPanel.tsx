@@ -1,4 +1,5 @@
 "use client";
+
 import { BookingStepHeading } from "./BookingStepHeading";
 import { TIMEZONE } from "@/constants";
 import { ScreeningSeats } from "../seats/ScreeningSeats";

@@ -16,7 +16,7 @@ export const createBooking = async (data: Omit<Ticket, "ticketId" | "status" | "
   const bookedSeats = initial?.data.bookedSeats ?? [];
   if (data.seats.some((s) => bookedSeats.includes(s.id))) return null;
   await saveJSON(ticketFile, ticket);
-  
+
   try {
     await saveJSON(
       name,

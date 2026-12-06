@@ -1,6 +1,8 @@
 "use client";
-import { motion } from "framer-motion";
+
 import { cn } from "@/utils";
+import { motion } from "framer-motion";
+
 type SeatProps = {
   seat: SeatInfo;
   isSelected: boolean;

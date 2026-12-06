@@ -2,6 +2,7 @@ import { cn } from "@/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
+
 type CheckoutFieldsType = {
   register: UseFormRegister<CheckoutFieldsData>;
   errors: FieldErrors<CheckoutFieldsData>;

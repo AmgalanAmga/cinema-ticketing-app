@@ -29,12 +29,7 @@ export type BookingSelection = {
   clearSeats: () => void;
 };
 
-export const useBookingSelection = ({
-  movieId,
-  title,
-  hall,
-  dailyTime,
-}: BookingPanelProps) => {
+export const useBookingSelection = ({ movieId, title, hall, dailyTime }: BookingPanelProps) => {
   const now = Date.now();
   const [date, setDate] = useState(watchDays(new Date(now))[0]);
   const [time, setTime] = useState("");
@@ -67,11 +62,7 @@ export const useBookingSelection = ({
   };
 
   const screeningHasStarted = isSlotInPast(date, dailyTime, now);
-  const canContinue =
-    Boolean(time) &&
-    !screeningHasStarted &&
-    !seatQuery.isPending &&
-    !seatQuery.isError;
+  const canContinue = Boolean(time) && !screeningHasStarted && !seatQuery.isPending && !seatQuery.isError;
 
   return {
     movieId,
