@@ -42,7 +42,14 @@ const MoviePage = async ({ params }: PageProps<"/movie/[id]">) => {
     <div className="pb-20 lg:pb-0">
       <MovieDetails movie={movie} hall={catalogMovie.hall} />
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-        <BookingPanel key={catalogMovie.id} movieId={catalogMovie.id} title={catalogMovie.title} hall={catalogMovie.hall} dailyTime={catalogMovie.time} />
+        <BookingPanel
+          key={catalogMovie.id}
+          movieId={catalogMovie.id}
+          title={catalogMovie.title}
+          poster={catalogMovie.poster_path}
+          hall={catalogMovie.hall}
+          dailyTime={catalogMovie.time}
+        />
       </div>
     </div>
   );

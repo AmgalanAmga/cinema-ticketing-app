@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { getHallSeats } from "@/lib/hall-seats";
 
@@ -7,17 +7,14 @@ const MAX_SEATS_PER_BOOKING = 8;
 export const useSeatSelection = (hall: HallId, bookedSeats: string[]) => {
   const [requestedSeatIds, setRequestedSeatIds] = useState<string[]>([]);
 
-  const availableSeatIds = requestedSeatIds.filter((seatId) => !bookedSeats.includes(seatId));
-  const hasUnavailableSelection = availableSeatIds.length < requestedSeatIds.length;
-
-  useEffect(() => {
-    if (hasUnavailableSelection) {
-      toast.info("A selected seat was just booked. Your selection has been updated.");
-    }
-  }, [hasUnavailableSelection]);
+  const availableSeatIds = requestedSeatIds.filter(
+    (seatId) => !bookedSeats.includes(seatId),
+  );
 
   const allSeats = getHallSeats(hall);
-  const selectedSeats = allSeats.filter((seat) => availableSeatIds.includes(seat.id));
+  const selectedSeats = allSeats.filter((seat) =>
+    availableSeatIds.includes(seat.id),
+  );
   const total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
 
   const clearSeats = () => setRequestedSeatIds([]);
@@ -26,7 +23,9 @@ export const useSeatSelection = (hall: HallId, bookedSeats: string[]) => {
     const isSelected = availableSeatIds.includes(seatId);
 
     if (isSelected) {
-      const remainingSeatIds = availableSeatIds.filter((selectedSeatId) => selectedSeatId !== seatId);
+      const remainingSeatIds = availableSeatIds.filter(
+        (selectedSeatId) => selectedSeatId !== seatId,
+      );
       setRequestedSeatIds(remainingSeatIds);
       return;
     }

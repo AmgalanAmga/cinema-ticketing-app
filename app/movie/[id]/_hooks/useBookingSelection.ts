@@ -1,14 +1,9 @@
 import { useState } from "react";
-import { isSlotInPast } from "@/lib";
-import { watchDays } from "@/lib/schedule";
+import { getTodayDate, isSlotInPast } from "@/lib";
 import { useSeatSelection } from "./useSeatSelection";
 import { useSeats } from "./use-seats";
 
-export type BookingSelection = {
-  movieId: number;
-  title: string;
-  hall: HallId;
-  dailyTime: string;
+export type BookingSelection = BookingPanelProps & {
   date: string;
   selectDate: (date: string) => void;
   time: string;
@@ -29,9 +24,9 @@ export type BookingSelection = {
   clearSeats: () => void;
 };
 
-export const useBookingSelection = ({ movieId, title, hall, dailyTime }: BookingPanelProps) => {
-  const now = Date.now();
-  const [date, setDate] = useState(watchDays(new Date(now))[0]);
+export const useBookingSelection = (props: BookingPanelProps): BookingSelection => {
+  const { movieId, hall, dailyTime } = props;
+  const [date, setDate] = useState(getTodayDate);
   const [time, setTime] = useState("");
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
@@ -61,14 +56,11 @@ export const useBookingSelection = ({ movieId, title, hall, dailyTime }: Booking
     seatSelection.clearSeats();
   };
 
-  const screeningHasStarted = isSlotInPast(date, dailyTime, now);
+  const screeningHasStarted = isSlotInPast(date, dailyTime);
   const canContinue = Boolean(time) && !screeningHasStarted && !seatQuery.isPending && !seatQuery.isError;
 
   return {
-    movieId,
-    title,
-    hall,
-    dailyTime,
+    ...props,
     date,
     selectDate,
     time,

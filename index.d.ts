@@ -8,6 +8,7 @@ declare global {
   type BookingPanelProps = {
     movieId: number;
     title: string;
+    poster: string | null;
     hall: HallId;
     dailyTime: string;
   };

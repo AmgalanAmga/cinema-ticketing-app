@@ -1,30 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { money } from "@/utils";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import type { BookingSelection } from "../../_hooks/useBookingSelection";
 import { BookingSummary } from "./BookingSummary";
 
 type MobileBookingSummaryProps = { booking: BookingSelection };
 
-export const MobileBookingSummary = ({
-  booking,
-}: MobileBookingSummaryProps) => {
+export const MobileBookingSummary = ({ booking }: MobileBookingSummaryProps) => {
   const { total, selectedSeats } = booking;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-background/95 px-5 py-4 backdrop-blur lg:hidden">
       <div>
         <strong>{money(total)}</strong>
-        <p className="text-xs text-muted-foreground">
-          {selectedSeats.length} seats selected
-        </p>
+        <p className="text-xs text-muted-foreground">{selectedSeats.length} seats selected</p>
       </div>
       <Sheet>
         <SheetTrigger asChild>

@@ -5,6 +5,9 @@ import { addDays, format, parseISO } from "date-fns";
 const zone = { in: tz(TIMEZONE) };
 const SHOWTIMES = ["10:00", "13:00", "16:00", "19:00"];
 
+export const getTodayDate = (now = new Date()) =>
+  format(now, "yyyy-MM-dd", zone);
+
 export const watchDays = (now = new Date(), dayCount = 7) => {
   return Array.from({ length: dayCount }, (_, index) => {
     const date = addDays(now, index, zone);
