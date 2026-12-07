@@ -50,10 +50,19 @@ declare global {
     type: string;
   };
 
+  type MovieCredit = {
+    id: number;
+    name: string;
+    character: string;
+    order: number;
+    profile_path: string | null;
+  };
+
   type MovieDetail = Movie & {
     runtime: number;
     genres: { name: string }[];
     videos: { results: MovieVideo[] };
+    credits: { cast: MovieCredit[] };
   };
 
   type Ticket = {

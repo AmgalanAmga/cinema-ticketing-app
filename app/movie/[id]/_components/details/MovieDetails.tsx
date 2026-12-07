@@ -11,6 +11,7 @@ type MovieDetailsType = {
 
 export const MovieDetails = ({ movie, hall }: MovieDetailsType) => {
   const trailer = movie.videos.results.find((video) => video.site === "YouTube" && video.type === "Trailer");
+  const castNames = movie.credits.cast.slice(0, 5).map((person) => person.name);
 
   return (
     <section className="relative overflow-hidden bg-zinc-950 text-white">
@@ -46,6 +47,12 @@ export const MovieDetails = ({ movie, hall }: MovieDetailsType) => {
             </div>
 
             <p className="mt-5 text-sm leading-7 text-zinc-300">{movie.overview}</p>
+            {castNames.length > 0 && (
+              <p className="mt-4 text-xs leading-5">
+                <span className="font-semibold text-zinc-200">Starring </span>
+                <span className="text-zinc-400">{castNames.join(" · ")}</span>
+              </p>
+            )}
             {trailer && (
               <div className="mt-5">
                 <Trailer videoKey={trailer.key} title={movie.title} />
