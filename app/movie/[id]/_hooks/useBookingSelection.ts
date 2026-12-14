@@ -57,7 +57,7 @@ export const useBookingSelection = (props: BookingPanelProps): BookingSelection 
   };
 
   const screeningHasStarted = isSlotInPast(date, dailyTime);
-  const canContinue = Boolean(time) && !screeningHasStarted && !seatQuery.isPending && !seatQuery.isError;
+  const canContinue = Boolean(time) && !screeningHasStarted && !seatQuery.isPending;
 
   return {
     ...props,

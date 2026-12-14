@@ -3,12 +3,15 @@ import { Button } from "@/components/ui/button";
 import { cn, dateLabel, money } from "@/utils";
 import type { BookingSelection } from "../../_hooks/useBookingSelection";
 
-type BookingSummaryProps = { booking: BookingSelection };
+type BookingSummaryProps = {
+  booking: BookingSelection;
+  onContinue?: () => void;
+};
 
-export const BookingSummary = ({ booking }: BookingSummaryProps) => {
+export const BookingSummary = ({ booking, onContinue }: BookingSummaryProps) => {
   const { hall, date, time, selectedSeats, total, canContinue, setIsCheckoutOpen } = booking;
 
-  const openCheckout = () => setIsCheckoutOpen(true);
+  const openCheckout = () => (onContinue ? onContinue() : setIsCheckoutOpen(true));
 
   return (
     <div className="space-y-5">
@@ -43,6 +46,7 @@ export const BookingSummary = ({ booking }: BookingSummaryProps) => {
         <strong className="text-2xl">{money(total)}</strong>
       </div>
       <Button
+        type="button"
         className="h-12 w-full bg-primary text-primary-foreground hover:bg-primary/90"
         disabled={!canContinue || selectedSeats.length === 0}
         onClick={openCheckout}
